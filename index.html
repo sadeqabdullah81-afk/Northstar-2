@@ -39,7 +39,6 @@ html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);c
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
 button{cursor:pointer;touch-action:manipulation}
 
-/* Seitenleiste links fixiert + normaler Seitenfluss rechts */
 .app{min-height:100dvh;display:grid;grid-template-columns:minmax(240px,275px) minmax(0,1fr);align-items:start}
 .sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-right:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 10px 14px;display:flex;flex-direction:column;gap:10px;z-index:15}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--line)}
@@ -121,7 +120,6 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .badge.amber{color:var(--amber);border-color:var(--amber);background:rgba(227,180,94,.16)}
 .badge.red{color:var(--red);border-color:var(--red);background:rgba(228,119,119,.16)}
 
-/* Fächer-Weltkarte */
 .worldmap-box{background:var(--input);border:1px solid var(--line);border-radius:var(--radius);padding:12px;overflow:hidden}
 .worldmap-svg{width:100%;height:auto;max-height:360px;display:block}
 .continent-group{cursor:pointer;transition:.15s}
@@ -181,7 +179,6 @@ textarea{min-height:78px;resize:vertical}
 .mobilemenu{display:none}
 footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 
-/* Optionales unteres Dock nur wenn navMode === 'dock' */
 .app.dock-mode{grid-template-columns:1fr;padding-bottom:76px}
 .app.dock-mode .sidebar{
  position:fixed;left:50%;bottom:10px;top:auto;right:auto;transform:translateX(-50%);
@@ -335,7 +332,6 @@ function clonePrefs(){
  return Object.assign({},defaultPrefs);
 }
 
-/* Stundenplan aus Bild (5 WFOSWI 11.1) – Do & Fr leer (Praktikum) */
 function buildSchoolPreset(){
  const subjects=[
   {id:'NS-FACH-2026-001',name:'MAT',teacher:'Geb',room:'D 1.09',schedule:'Mo 1.–2. Std',notes:'Mathematik · 5 WFOSWI 11.1',active:true},
@@ -632,7 +628,6 @@ function render(){
  wire();
 }
 
-/* WELTKARTE MIT FÄCHERN STATT LÄNDERN */
 function worldmapPage(){
  const regions=[
   {code:'MAT',label:'MAT',sub:'Mathematik · D 1.09',path:'M 90,72 L 195,55 L 225,95 L 185,135 L 105,125 Z',tx:152,ty:95},
