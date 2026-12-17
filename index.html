@@ -45,7 +45,7 @@ button{cursor:pointer;touch-action:manipulation}
  box-shadow:0 0 0 4px var(--accent-soft),var(--glow)!important;
 }
 
-/* VIRTUELLER MAUSZEIGER (´-MODUS) */
+/* FLÜSSIGER KREUZ-CURSER (´-MODUS) */
 .v-mouse-pill{
  display:none;align-items:center;gap:6px;
  padding:5px 10px;border-radius:999px;
@@ -55,32 +55,42 @@ button{cursor:pointer;touch-action:manipulation}
 }
 .v-mouse-pill.active{display:inline-flex}
 
-.v-cursor{
- position:fixed;left:0;top:0;width:28px;height:28px;
- margin-left:-14px;margin-top:-14px;
- border-radius:50%;
- border:2px solid var(--accent);
- background:rgba(77,163,217,.18);
- box-shadow:0 0 0 3px rgba(0,0,0,.45), 0 0 18px var(--accent);
+.v-crosshair{
+ position:fixed;left:0;top:0;width:36px;height:36px;
+ margin-left:-18px;margin-top:-18px;
  pointer-events:none;z-index:95;display:none;
- transition:transform .08s ease, background .12s ease;
+ will-change:transform;
+ filter:drop-shadow(0 0 4px rgba(0,0,0,.85)) drop-shadow(0 0 8px var(--accent));
 }
-.v-cursor.show{display:block}
-.v-cursor::before{
- content:"";position:absolute;left:50%;top:50%;
- width:6px;height:6px;margin:-3px 0 0 -3px;
+.v-crosshair.show{display:block}
+.v-crosshair .ch-ring{
+ position:absolute;left:50%;top:50%;
+ width:18px;height:18px;margin:-9px 0 0 -9px;
+ border-radius:50%;
+ border:1.5px solid var(--accent);
+ background:rgba(77,163,217,.10);
+ transition:transform .1s ease, background .1s ease, border-color .1s ease;
+}
+.v-crosshair .ch-h{
+ position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;
+ background:var(--accent);border-radius:2px;
+}
+.v-crosshair .ch-v{
+ position:absolute;top:2px;bottom:2px;left:50%;width:2px;margin-left:-1px;
+ background:var(--accent);border-radius:2px;
+}
+.v-crosshair .ch-dot{
+ position:absolute;left:50%;top:50%;
+ width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
  border-radius:50%;background:#ffffff;
 }
-.v-cursor::after{
- content:"🖱";position:absolute;left:13px;top:11px;
- font-size:15px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7));
-}
-.v-cursor.clicking{
- transform:scale(0.76);
+.v-crosshair.clicking .ch-ring{
+ transform:scale(0.62);
  background:var(--accent);
+ border-color:#ffffff;
 }
 .v-hover-ring{
- outline:2px dashed var(--accent)!important;
+ outline:2px solid var(--accent)!important;
  outline-offset:2px!important;
 }
 
@@ -367,7 +377,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 
 @media print{
  body{background:#fff!important;color:#111!important;font-size:12px}
- .app,.modalback,.pdf-bar,.jane-overlay,.v-cursor{display:none!important}
+ .app,.modalback,.pdf-bar,.jane-overlay,.v-crosshair{display:none!important}
  .pdf-overlay{position:static!important;display:block!important;background:#fff!important}
  .pdf-scroll{padding:0!important;background:#fff!important;overflow:visible!important}
  .pdf-sheet{box-shadow:none!important;max-width:100%!important;padding:10px!important}
@@ -386,7 +396,12 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 </style>
 </head>
 <body>
-<div class="v-cursor" id="vCursor" aria-hidden="true"></div>
+<div class="v-crosshair" id="vCrosshair" aria-hidden="true">
+ <span class="ch-h"></span>
+ <span class="ch-v"></span>
+ <span class="ch-ring"></span>
+ <span class="ch-dot"></span>
+</div>
 
 <div class="app" id="appRoot">
 <aside class="sidebar" id="sidebar">
@@ -421,9 +436,9 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
  </div>
  <div class="cmdbar">
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
-  <span id="cmdHintText">´ Maus-Modus · ↑↓←→ Zeiger · Enter Klick · U Plan</span>
+  <span id="cmdHintText">´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan</span>
  </div>
- <div class="sidefoot">VERSION 2.5.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.5.1 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -436,7 +451,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
    <div class="searchpop" id="globalSearchPop"></div>
   </div>
   <div class="topright">
-   <span class="v-mouse-pill" id="vMousePill">🖱 MAUS-MODUS (´) · ENTER KLICK</span>
+   <span class="v-mouse-pill" id="vMousePill">✚ KREUZ-MAUS (´) · ENTER KLICK</span>
    <button type="button" class="kbd-item timerpill" id="timerBtn" title="Fokus-Timer starten / verwalten">⏱ <span id="timerDisplay">25:00</span></button>
    <button type="button" class="kbd-item btn sm ghost" id="quickStyleBtn" title="Schrift & Design anpassen">✦ Stil</button>
    <span class="badge" id="topProfileBadge">PROFIL 1</span>
@@ -604,59 +619,131 @@ let globeRotX=0.25,globeRotY=0,selectedGlobeSubId='';
 let kbdCurrentEl=null,kbdActive=true,commandSession='Bereit';
 let timerState={durationMin:25,remainingSec:25*60,running:false,subjectId:'',intervalId:null};
 
-/* ==================== ´-MAUS-MODUS ==================== */
+/* ==================== FLÜSSIGE ´-KREUZ-MAUS ==================== */
 let vMouseActive=false;
 let vMouseX=Math.round(window.innerWidth*0.55);
 let vMouseY=Math.round(window.innerHeight*0.35);
 let vHoveredEl=null;
+const heldDirs={ArrowUp:false,ArrowDown:false,ArrowLeft:false,ArrowRight:false};
+let dirHoldFrames=0;
+let rafMouseId=null;
+let lastRafTime=0;
+let lastHoverCheckTime=0;
+
+function positionCrosshairImmediate(){
+ const cur=document.getElementById('vCrosshair');
+ if(!cur)return;
+ cur.style.transform=`translate3d(${vMouseX.toFixed(1)}px, ${vMouseY.toFixed(1)}px, 0)`;
+}
+
+function updateVirtualMouseHover(){
+ const cur=document.getElementById('vCrosshair');
+ if(cur)cur.style.pointerEvents='none';
+ const elAt=document.elementFromPoint(vMouseX,vMouseY);
+ const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
+ const nextHit=(hit&&hit!==document.body&&hit!==document.documentElement)?hit:null;
+ if(nextHit!==vHoveredEl){
+  if(vHoveredEl)vHoveredEl.classList.remove('v-hover-ring');
+  vHoveredEl=nextHit;
+  if(vHoveredEl)vHoveredEl.classList.add('v-hover-ring');
+ }
+}
 
 function updateVirtualMouseVisual(){
  const pill=document.getElementById('vMousePill');
- const cur=document.getElementById('vCursor');
+ const cur=document.getElementById('vCrosshair');
  const cmd=document.getElementById('cmdContextLabel');
  if(pill)pill.classList.toggle('active',vMouseActive);
- if(cur){
-  cur.classList.toggle('show',vMouseActive);
-  cur.style.left=vMouseX+'px';
-  cur.style.top=vMouseY+'px';
+ if(cur)cur.classList.toggle('show',vMouseActive);
+ positionCrosshairImmediate();
+ if(!vMouseActive&&vHoveredEl){
+  vHoveredEl.classList.remove('v-hover-ring');
+  vHoveredEl=null;
  }
- if(vHoveredEl){vHoveredEl.classList.remove('v-hover-ring');vHoveredEl=null}
  if(vMouseActive){
-  const elAt=document.elementFromPoint(vMouseX,vMouseY);
-  const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
-  if(hit&&hit!==document.body&&hit!==document.documentElement){
-   hit.classList.add('v-hover-ring');
-   vHoveredEl=hit;
-  }
-  if(cmd)cmd.textContent='BEFEHL: 🖱 MAUS-MODUS (´)';
+  updateVirtualMouseHover();
+  if(cmd)cmd.textContent='BEFEHL: ✚ KREUZ-MAUS (´)';
  }else if(cmd){
   cmd.textContent=`BEFEHL: ${commandSession.toUpperCase()}`;
  }
 }
 
-function toggleVirtualMouse(forceState){
- vMouseActive=(typeof forceState==='boolean')?forceState:!vMouseActive;
- if(vMouseActive){
-  vMouseX=Math.max(16,Math.min(window.innerWidth-16,vMouseX));
-  vMouseY=Math.max(16,Math.min(window.innerHeight-16,vMouseY));
- }
- updateVirtualMouseVisual();
+function anyDirHeld(){
+ return heldDirs.ArrowUp||heldDirs.ArrowDown||heldDirs.ArrowLeft||heldDirs.ArrowRight;
 }
 
-function moveVirtualMouse(dx,dy){
- if(!vMouseActive)return;
- vMouseX=Math.max(6,Math.min(window.innerWidth-6,vMouseX+dx));
- vMouseY=Math.max(6,Math.min(window.innerHeight-6,vMouseY+dy));
- updateVirtualMouseVisual();
- if(vHoveredEl){
-  vHoveredEl.scrollIntoView({block:'nearest',inline:'nearest'});
+function mouseRafLoop(now){
+ if(!vMouseActive){
+  rafMouseId=null;
+  lastRafTime=0;
+  return;
  }
+ if(!lastRafTime)lastRafTime=now;
+ const dt=Math.min(0.05,Math.max(0.001,(now-lastRafTime)/1000));
+ lastRafTime=now;
+
+ if(anyDirHeld()){
+  dirHoldFrames++;
+  const boost=Math.min(2.6,1 + dirHoldFrames*0.035);
+  const baseSpeed=640; // px pro Sekunde -> sehr flüssig
+  const speed=baseSpeed * boost * dt;
+
+  let vx=0,vy=0;
+  if(heldDirs.ArrowLeft)vx-=1;
+  if(heldDirs.ArrowRight)vx+=1;
+  if(heldDirs.ArrowUp)vy-=1;
+  if(heldDirs.ArrowDown)vy+=1;
+
+  if(vx!==0&&vy!==0){
+   const inv=1/Math.SQRT2;
+   vx*=inv;vy*=inv;
+  }
+
+  vMouseX=Math.max(4,Math.min(window.innerWidth-4,vMouseX+vx*speed));
+  vMouseY=Math.max(4,Math.min(window.innerHeight-4,vMouseY+vy*speed));
+  positionCrosshairImmediate();
+
+  // Auto-Scroll am oberen/unteren Rand beim flüssigen Gleiten
+  if(vMouseY<68)window.scrollBy(0,-Math.round(420*dt));
+  else if(vMouseY>window.innerHeight-68)window.scrollBy(0,Math.round(420*dt));
+
+  if(now-lastHoverCheckTime>45){
+   lastHoverCheckTime=now;
+   updateVirtualMouseHover();
+  }
+ }
+
+ rafMouseId=requestAnimationFrame(mouseRafLoop);
+}
+
+function ensureMouseRaf(){
+ if(vMouseActive&&!rafMouseId){
+  lastRafTime=0;
+  rafMouseId=requestAnimationFrame(mouseRafLoop);
+ }
+}
+
+function toggleVirtualMouse(forceState){
+ vMouseActive=(typeof forceState==='boolean')?forceState:!vMouseActive;
+ heldDirs.ArrowUp=heldDirs.ArrowDown=heldDirs.ArrowLeft=heldDirs.ArrowRight=false;
+ dirHoldFrames=0;
+ if(vMouseActive){
+  vMouseX=Math.max(12,Math.min(window.innerWidth-12,vMouseX));
+  vMouseY=Math.max(12,Math.min(window.innerHeight-12,vMouseY));
+  ensureMouseRaf();
+ }else if(rafMouseId){
+  cancelAnimationFrame(rafMouseId);
+  rafMouseId=null;
+  lastRafTime=0;
+ }
+ updateVirtualMouseVisual();
 }
 
 function triggerVirtualLeftClick(){
  if(!vMouseActive)return false;
- const cur=document.getElementById('vCursor');
- if(cur){cur.classList.add('clicking');setTimeout(()=>cur.classList.remove('clicking'),150)}
+ updateVirtualMouseHover();
+ const cur=document.getElementById('vCrosshair');
+ if(cur){cur.classList.add('clicking');setTimeout(()=>cur.classList.remove('clicking'),130)}
  const elAt=document.elementFromPoint(vMouseX,vMouseY);
  const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
  if(hit){
@@ -667,7 +754,7 @@ function triggerVirtualLeftClick(){
    hit.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,button:0,clientX:vMouseX,clientY:vMouseY}));
    hit.click();
   }
-  setTimeout(updateVirtualMouseVisual,60);
+  setTimeout(updateVirtualMouseHover,50);
  }
  return true;
 }
@@ -1131,7 +1218,7 @@ function applyLayout(){
  document.getElementById('sideProfileFoot').textContent=pName.toUpperCase();
  document.getElementById('sideProfileSub').textContent=db.prefs.schoolClass||'5 WFOSWI 11.1';
  const ctxLbl=document.getElementById('cmdContextLabel');
- if(ctxLbl)ctxLbl.textContent=vMouseActive?'BEFEHL: 🖱 MAUS-MODUS (´)':`BEFEHL: ${commandSession.toUpperCase()}`;
+ if(ctxLbl)ctxLbl.textContent=vMouseActive?'BEFEHL: ✚ KREUZ-MAUS (´)':`BEFEHL: ${commandSession.toUpperCase()}`;
  updateTimerUI();
  updateVirtualMouseVisual();
 }
@@ -1630,9 +1717,9 @@ function dashboardPage(){
     <button type="button" class="kbd-item btn" data-goto="exams">▣ Arbeiten</button>
     <button type="button" class="kbd-item btn" data-goto="reports">▥ Berichte</button>
    </div>
-   <div class="notice" style="margin-top:12px">Tasten: <strong>´</strong> Maus-Modus · <strong>↑ ↓ ← →</strong> Zeiger · <strong>Enter</strong> Linksklick · <strong>U</strong> Plan · <strong>^</strong> Exit.</div>
+   <div class="notice" style="margin-top:12px">Tasten: <strong>´</strong> Kreuz-Maus · <strong>↑ ↓ ← →</strong> Gleiten · <strong>Enter</strong> Linksklick · <strong>U</strong> Plan · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.5.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.5.1</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
@@ -1743,7 +1830,7 @@ function settingsPage(){
  </div>
  <div class="grid two" style="margin-top:12px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.5.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.5.1</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
@@ -2254,7 +2341,7 @@ document.addEventListener('keydown',e=>{
  const activeEl=document.activeElement;
  const isTyping=activeEl&&(activeEl.tagName==='INPUT'||activeEl.tagName==='TEXTAREA'||activeEl.tagName==='SELECT');
 
- // ´ schaltet den Pfeiltasten-Maus-Modus ein/aus
+ // ´ schaltet den flüssigen Kreuz-Maus-Modus ein/aus
  if(!isTyping && (e.key==='´'||e.code==='Equal'||e.key==='Dead')){
   e.preventDefault();
   toggleVirtualMouse();
@@ -2296,11 +2383,19 @@ document.addEventListener('keydown',e=>{
   if(document.getElementById('janeOverlay').classList.contains('show'))return;
   e.preventDefault();
   if(vMouseActive){
-   const step=e.shiftKey?44:22;
-   if(e.key==='ArrowRight')moveVirtualMouse(step,0);
-   if(e.key==='ArrowLeft')moveVirtualMouse(-step,0);
-   if(e.key==='ArrowDown')moveVirtualMouse(0,step);
-   if(e.key==='ArrowUp')moveVirtualMouse(0,-step);
+   if(!heldDirs[e.key]){
+    heldDirs[e.key]=true;
+    dirHoldFrames=0;
+    // Sofortiger feiner Impuls beim ersten Drücken, danach nahtloses Gleiten per rAF
+    const nudge=e.shiftKey?16:8;
+    if(e.key==='ArrowLeft')vMouseX=Math.max(4,vMouseX-nudge);
+    if(e.key==='ArrowRight')vMouseX=Math.min(window.innerWidth-4,vMouseX+nudge);
+    if(e.key==='ArrowUp')vMouseY=Math.max(4,vMouseY-nudge);
+    if(e.key==='ArrowDown')vMouseY=Math.min(window.innerHeight-4,vMouseY+nudge);
+    positionCrosshairImmediate();
+    updateVirtualMouseHover();
+    ensureMouseRaf();
+   }
    return;
   }
   kbdActive=true;
@@ -2325,6 +2420,21 @@ document.addEventListener('keydown',e=>{
    if(target.matches('input,select,textarea')){target.focus()}else{target.click()}
   }
  }
+});
+
+document.addEventListener('keyup',e=>{
+ if(e.key in heldDirs){
+  heldDirs[e.key]=false;
+  if(!anyDirHeld()){
+   dirHoldFrames=0;
+   if(vMouseActive)updateVirtualMouseHover();
+  }
+ }
+});
+
+window.addEventListener('blur',()=>{
+ heldDirs.ArrowUp=heldDirs.ArrowDown=heldDirs.ArrowLeft=heldDirs.ArrowRight=false;
+ dirHoldFrames=0;
 });
 
 function exportBackup(){persist();const blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});download(blob,'northstar-backup-'+today()+'.json')}
