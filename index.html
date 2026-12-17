@@ -84,7 +84,6 @@ button{cursor:pointer;touch-action:manipulation}
  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
  border-radius:50%;background:#ffffff;
 }
-/* Varianten des Kreuz-Cursors */
 .v-crosshair.style-fine .ch-ring{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:1px;background:transparent}
 .v-crosshair.style-fine .ch-h{left:6px;right:6px;height:1.5px}
 .v-crosshair.style-fine .ch-v{top:6px;bottom:6px;width:1.5px}
@@ -234,6 +233,15 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
  border:1.5px solid var(--sub-color, var(--accent))!important;
  box-shadow:0 0 0 1px var(--sub-color, transparent), 0 25px 70px rgba(0,0,0,.45)!important;
 }
+
+.info-pill-btn{
+ width:24px;height:24px;border-radius:50%;
+ border:1px solid var(--accent);
+ background:var(--accent-soft);color:var(--accent);
+ font-weight:800;font-size:0.78em;
+ display:inline-grid;place-items:center;flex-shrink:0;
+}
+.info-pill-btn:hover{background:var(--accent);color:var(--accent-text)}
 
 /* VERBORGENER MODUS (MIND PALACE) */
 .jane-overlay{
@@ -494,14 +502,14 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
   <div class="navlabel">SYSTEM</div>
   <nav class="nav">
    <button type="button" class="kbd-nav" data-page="settings"><span class="ico">⚙</span>Einstellungen</button>
-   <button type="button" class="kbd-nav" data-action="openGoodnotes" title="GoodNotes öffnen"><span class="ico">✎</span>GoodNotes</button>
+   <button type="button" class="kbd-nav" data-action="openOrigNotes" title="OrigNotes öffnen"><span class="ico">✎</span>OrigNotes</button>
   </nav>
  </div>
  <div class="cmdbar">
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
   <span id="cmdHintText">´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan</span>
  </div>
- <div class="sidefoot">VERSION 2.5.2 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.5.3 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -599,14 +607,19 @@ const FONTS={
 };
 const defaultPrefs={
  navMode:'sidebar',autoDockMobile:false,startPage:'dashboard',userName:'',schoolClass:'5 WFOSWI 11.1',
- goodnotesUrl:'shortcuts://run-shortcut?name=OpenGoodNotes',
+ origNotesUrl:'shortcuts://run-shortcut?name=OpenOrigNotes',
+ shortcuts:[],
  janePass:'Jane',
  mouseSpeed:760,mouseBoost:2.4,cursorStyle:'crosshair',touchDragMouse:true,
  theme:'dark',customBg:'#0b121a',customPanel:'#111d28',customText:'#e7edf2',customAccent:'#4da3d9',
  fontFamily:'system',fontWeight:'400',fontSize:14,radius:9,compact:false,glow:true,confetti:true
 };
 
-function clonePrefs(){return Object.assign({},defaultPrefs)}
+function clonePrefs(){
+ return Object.assign({},defaultPrefs,{
+  shortcuts:(defaultPrefs.shortcuts||[]).map(s=>Object.assign({},s))
+ });
+}
 
 function buildSchoolPreset(){
  const subjects=[
@@ -677,7 +690,7 @@ function subjectColor(subOrId){
 let store=loadStore();
 let db=currentProfileData();
 let page=db.prefs?.startPage||'dashboard',modalSave=null,currentPdfPayload=null;
-let settingsTab='mouse';
+let settingsTab='shortcuts';
 let weekFilter='auto';
 let calYear=(new Date()).getFullYear(),calMonth=(new Date()).getMonth();
 let globeRotX=0.25,globeRotY=0,selectedGlobeSubId='';
@@ -834,13 +847,11 @@ function triggerVirtualLeftClick(){
  return true;
 }
 
-// Auf iPad/Touch: Wenn Kreuz-Maus aktiv ist und Touch-Steuerung an ist, kann man den Kreuz-Cursor direkt ziehen
 let touchDraggingCrosshair=false;
 document.addEventListener('touchstart',e=>{
  if(!vMouseActive || !db.prefs?.touchDragMouse)return;
  if(e.touches.length!==1)return;
  const t=e.touches[0];
- // Nur abfangen, wenn der Nutzer auf freier Fläche/Karte zieht, nicht auf Range-Slidern oder Eingabefeldern
  if(e.target.closest('input,select,textarea'))return;
  touchDraggingCrosshair=true;
  vMouseX=Math.max(4,Math.min(window.innerWidth-4,t.clientX));
@@ -926,6 +937,8 @@ function normalizeProfile(raw,fallbackLabel,withSchool){
  d.focusMinutes=Number(raw.focusMinutes)||0;
  d.jane=Object.assign({observations:[],anchors:[],predictions:[],dumps:[]},raw.jane||{});
  d.prefs=Object.assign(clonePrefs(),raw.prefs||{});
+ if(!d.prefs.origNotesUrl)d.prefs.origNotesUrl=raw.prefs?.goodnotesUrl||'shortcuts://run-shortcut?name=OpenOrigNotes';
+ if(!Array.isArray(d.prefs.shortcuts))d.prefs.shortcuts=[];
  if(!d.prefs.janePass)d.prefs.janePass='Jane';
  return d;
 }
@@ -985,6 +998,82 @@ function stat(label,n,hint,goPage=''){return `<div class="kbd-item card stat ${g
 function empty(msg){return `<div class="empty">${msg}</div>`}
 function subjectSelect(selected=''){return `<option value="">Fach auswählen</option>`+db.subjects.filter(s=>s.active).map(s=>`<option value="${s.id}" ${s.id===selected?'selected':''}>${esc(s.name)} · ${s.id}</option>`).join('')}
 function sortSlots(arr){return [...arr].sort((a,b)=>(Number(a.period)||99)-(Number(b.period)||99)||String(a.time||'').localeCompare(String(b.time||'')))}
+
+/* ==================== KURZBEFEHLE MIT INFO ==================== */
+function launchUrlTarget(rawUrl){
+ const target=(rawUrl||'').trim();
+ if(!target)return alert('Kein Link oder Kurzbefehl hinterlegt.');
+ log('Kurzbefehl / App gestartet',target);
+ window.open(target,'_blank','noopener,noreferrer');
+}
+
+function openOrigNotes(){
+ const target=(db.prefs?.origNotesUrl||'shortcuts://run-shortcut?name=OpenOrigNotes').trim();
+ launchUrlTarget(target);
+}
+
+function addOrEditShortcut(editId=''){
+ if(!Array.isArray(db.prefs.shortcuts))db.prefs.shortcuts=[];
+ const existing=editId?db.prefs.shortcuts.find(s=>s.id===editId):null;
+ commandSession=existing?'Kurzbefehl bearbeiten':'Neuer Kurzbefehl + INFO';
+ openModal(
+  existing?'KURZBEFEHL BEARBEITEN':'NEUER KURZBEFEHL MIT INFO',
+  `<form>
+   <div class="notice">Lege einen Kurzbefehl an und hinterlege unter <strong>INFO</strong>, wofür er gut ist. Auf dem iPad funktionieren z. B. <code>shortcuts://run-shortcut?name=...</code> oder Web-Links.</div>
+   <div class="formgrid">
+    ${field('Bezeichnung *','title','z. B. OrigNotes Schnellnotiz','text',existing?.title||'')}
+    ${field('Kurzbefehl-Link / URL *','url','z. B. shortcuts://run-shortcut?name=Notiz','text',existing?.url||'')}
+    ${field('Tastenkürzel / Tag (optional)','hotkey','z. B. N oder Schule','text',existing?.hotkey||'')}
+    ${textareaField('INFO (Beschreibung & Hinweis)','info','Was macht dieser Kurzbefehl und wann nutzt du ihn?',existing?.info||'')}
+   </div>
+  </form>`,
+  d=>{
+   if(!d.title?.trim())return alert('Bitte eine Bezeichnung für den Kurzbefehl eingeben.');
+   if(!d.url?.trim())return alert('Bitte einen Link oder Kurzbefehl eingeben.');
+   if(existing){
+    existing.title=d.title.trim();
+    existing.url=d.url.trim();
+    existing.hotkey=(d.hotkey||'').trim();
+    existing.info=(d.info||'').trim();
+    log('Kurzbefehl bearbeitet',existing.title);
+   }else{
+    const id='KB-'+Date.now().toString(36).toUpperCase();
+    db.prefs.shortcuts.push({id,title:d.title.trim(),url:d.url.trim(),hotkey:(d.hotkey||'').trim(),info:(d.info||'').trim()});
+    log('Kurzbefehl hinzugefügt',d.title.trim());
+   }
+   persist();closeModal();render();
+  },
+  '',
+  existing?'Änderungen speichern':'Kurzbefehl speichern'
+ );
+}
+
+function showShortcutInfoModal(id){
+ const sc=(db.prefs?.shortcuts||[]).find(s=>s.id===id);
+ if(!sc)return;
+ commandSession='INFO · '+sc.title;
+ openModal(
+  `ⓘ INFO · ${sc.title.toUpperCase()}`,
+  `<div class="notice"><strong>Kurzbefehl:</strong> ${esc(sc.title)}${sc.hotkey?` · <strong>Kürzel/Tag:</strong> ${esc(sc.hotkey)}`:''}</div>
+   <div class="field"><label>INFO</label><div class="detailbox">${esc(sc.info||'Keine zusätzliche INFO hinterlegt.')}</div></div>
+   <div class="field"><label>Ziel / Link</label><div class="detailbox mono">${esc(sc.url)}</div></div>`,
+  ()=>closeModal(),
+  `<button type="button" class="kbd-item btn primary" id="runShortcutFromInfoBtn">▶ Jetzt ausführen</button><button type="button" class="kbd-item btn" id="editShortcutFromInfoBtn">Bearbeiten</button>`,
+  'Schließen (^)'
+ );
+ document.getElementById('runShortcutFromInfoBtn').onclick=()=>{closeModal();launchUrlTarget(sc.url)};
+ document.getElementById('editShortcutFromInfoBtn').onclick=()=>{closeModal();addOrEditShortcut(sc.id)};
+}
+
+function deleteShortcut(id){
+ if(!Array.isArray(db.prefs.shortcuts))return;
+ const sc=db.prefs.shortcuts.find(s=>s.id===id);
+ if(!sc)return;
+ if(!confirm(`Kurzbefehl "${sc.title}" wirklich löschen?`))return;
+ db.prefs.shortcuts=db.prefs.shortcuts.filter(s=>s.id!==id);
+ log('Kurzbefehl gelöscht',sc.title);
+ persist();render();
+}
 
 function hexToRgb(hex){
  const clean=(hex||'').replace('#','');
@@ -1812,18 +1901,19 @@ function dashboardPage(){
    }).join('')}
    ${(!db.tasks.filter(x=>x.status!=='Erledigt').length && !db.exams.filter(x=>x.status!=='Geschrieben').length)?empty('Keine offenen Aufgaben oder anstehenden Arbeiten.'):''}
   </section>
-  <section class="card section"><div class="sectionhead"><h2>SCHNELLNAVIGATION</h2><small>ALLE BEREICHE</small></div>
+  <section class="card section"><div class="sectionhead"><h2>SCHNELLNAVIGATION & KURZBEFEHLE</h2><small>DIREKTZUGRIFF</small></div>
    <div class="grid three">
     <button type="button" class="kbd-item btn" data-goto="timetable">⊞ Untis-Plan (U)</button>
     <button type="button" class="kbd-item btn" data-goto="calendar">◫ Kalender</button>
     <button type="button" class="kbd-item btn" data-goto="worldmap">◎ 3D-Kugel</button>
     <button type="button" class="kbd-item btn" data-goto="subjects">▤ Fachakten</button>
     <button type="button" class="kbd-item btn" data-goto="exams">▣ Arbeiten</button>
-    <button type="button" class="kbd-item btn" data-goto="reports">▥ Berichte</button>
+    <button type="button" class="kbd-item btn" data-action="openOrigNotes">✎ OrigNotes</button>
    </div>
+   ${(db.prefs?.shortcuts||[]).length?`<div style="margin-top:10px;display:grid;gap:6px">${(db.prefs.shortcuts||[]).map(sc=>`<div class="rowitem" style="margin-bottom:0"><div><div class="itemtitle">${esc(sc.title)}${sc.hotkey?` <span class="badge">${esc(sc.hotkey)}</span>`:''}</div><div class="itemmeta">${esc(sc.info||'Keine INFO hinterlegt.')}</div></div><div class="actions"><button type="button" class="kbd-item info-pill-btn" data-action="shortcutInfo" data-id="${esc(sc.id)}" title="INFO anzeigen">i</button><button type="button" class="kbd-item btn sm primary" data-action="runShortcut" data-id="${esc(sc.id)}">▶ Start</button></div></div>`).join('')}</div>`:''}
    <div class="notice" style="margin-top:12px">Tasten: <strong>´</strong> Kreuz-Maus · <strong>↑ ↓ ← →</strong> Gleiten · <strong>Enter</strong> Linksklick · <strong>U</strong> Plan · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.5.2</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.5.3</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
@@ -1846,13 +1936,15 @@ function archivePage(){return head('ARCHIVIERUNG · REGISTER 07','Archiv','Abges
 function settingsPage(){
  const p=db.prefs;
  const p1=store.profiles.p1,p2=store.profiles.p2;
+ const shortcutsList=Array.isArray(p.shortcuts)?p.shortcuts:[];
  const tabs=[
+  {id:'shortcuts',ico:'✎',label:'OrigNotes & Kurzbefehle'},
   {id:'mouse',ico:'✚',label:'Maus & Cursor'},
   {id:'general',ico:'👤',label:'Profile & Allgemein'},
   {id:'style',ico:'✦',label:'Darstellung & Farben'},
   {id:'system',ico:'💾',label:'Backup & System'}
  ];
- if(!tabs.some(t=>t.id===settingsTab))settingsTab='mouse';
+ if(!tabs.some(t=>t.id===settingsTab))settingsTab='shortcuts';
 
  const presetCards=Object.entries(THEMES).map(([k,t])=>`
   <button type="button" class="kbd-item presetbtn ${p.theme===k?'active':''}" data-preset="${k}">
@@ -1878,7 +1970,39 @@ function settingsPage(){
  const weightOpts=[['300','Leicht (300)'],['400','Normal (400)'],['500','Mittel (500)'],['600','Halbfett (600)'],['700','Fett (700)'],['800','Extra Fett (800)']].map(([v,l])=>`<option value="${v}" ${String(p.fontWeight)===v?'selected':''}>${l}</option>`).join('');
 
  let rightPane='';
- if(settingsTab==='mouse'){
+ if(settingsTab==='shortcuts'){
+  rightPane=`
+   <section class="card section" style="margin-bottom:12px">
+    <div class="sectionhead"><h2>ORIGNOTES VERKNÜPFUNG</h2><small>DIREKTSTART</small></div>
+    <div class="field"><label>OrigNotes-URL / Kurzbefehl</label><input id="prefOrigNotesUrl" value="${esc(p.origNotesUrl||'shortcuts://run-shortcut?name=OpenOrigNotes')}" placeholder="shortcuts://run-shortcut?name=OpenOrigNotes"></div>
+    <div class="actions">
+     <button type="button" class="kbd-item btn primary" data-action="openOrigNotes">✎ OrigNotes testen</button>
+     ${btn('Link speichern','savePrefs',false)}
+    </div>
+   </section>
+   <section class="card section">
+    <div class="sectionhead"><h2>EIGENE KURZBEFEHLE & INFO (${shortcutsList.length})</h2><button type="button" class="kbd-item btn primary sm" data-action="addShortcut">＋ Kurzbefehl + INFO</button></div>
+    <div class="notice">Füge eigene Kurzbefehle hinzu und klicke bei jedem Eintrag auf <strong>i</strong>, um die hinterlegte <strong>INFO</strong> anzuzeigen.</div>
+    ${shortcutsList.length?shortcutsList.map(sc=>`
+     <div class="rowitem">
+      <div style="flex:1 1 220px">
+       <div class="itemtitle" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span>${esc(sc.title)}</span>
+        ${sc.hotkey?`<span class="badge">${esc(sc.hotkey)}</span>`:''}
+        <button type="button" class="kbd-item info-pill-btn" data-action="shortcutInfo" data-id="${esc(sc.id)}" title="INFO öffnen">i</button>
+       </div>
+       <div class="itemmeta">${esc(sc.info||'Keine INFO hinterlegt.')}</div>
+       <div class="mono" style="margin-top:3px;word-break:break-all">${esc(sc.url)}</div>
+      </div>
+      <div class="actions">
+       ${smBtn('▶ Start','runShortcut',sc.id,'primary')}
+       ${smBtn('Bearbeiten','editShortcut',sc.id,'ghost')}
+       ${smBtn('Löschen','deleteShortcut',sc.id,'danger')}
+      </div>
+     </div>
+    `).join(''):empty('Noch keine eigenen Kurzbefehle angelegt. Klicke auf „＋ Kurzbefehl + INFO“.')}
+   </section>`;
+ }else if(settingsTab==='mouse'){
   rightPane=`
    <section class="card section">
     <div class="sectionhead"><h2>MAUS-GESCHWINDIGKEIT & CURSOR</h2><small>LIVE WIRKSAM</small></div>
@@ -1935,7 +2059,6 @@ function settingsPage(){
      <div class="field"><label>Leisten-Position</label><select id="prefNavMode"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste (Links fixiert)</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Unteres Dock</option></select></div>
      <div class="field"><label>Kleine Bildschirme (≤ 680px)</label><select id="prefAutoDock"><option value="0" ${!p.autoDockMobile?'selected':''}>Seitenleiste beibehalten</option><option value="1" ${p.autoDockMobile?'selected':''}>Als unteres Dock anzeigen</option></select></div>
      <div class="field"><label>Startansicht beim Öffnen</label><select id="prefStartPage"><option value="dashboard" ${p.startPage==='dashboard'?'selected':''}>Leitstelle</option><option value="timetable" ${p.startPage==='timetable'?'selected':''}>Stundenplan (Untis)</option><option value="calendar" ${p.startPage==='calendar'?'selected':''}>Kalender</option><option value="worldmap" ${p.startPage==='worldmap'?'selected':''}>3D-Fachkugel</option><option value="subjects" ${p.startPage==='subjects'?'selected':''}>Fachakten</option><option value="lessons" ${p.startPage==='lessons'?'selected':''}>Unterrichtsprotokoll</option><option value="tasks" ${p.startPage==='tasks'?'selected':''}>Aufgabenverwaltung</option><option value="learning" ${p.startPage==='learning'?'selected':''}>Lernlabor</option><option value="exams" ${p.startPage==='exams'?'selected':''}>Prüfungsübersicht</option></select></div>
-     <div class="field"><label>GoodNotes-Ziel-URL</label><input id="prefGoodnotesUrl" value="${esc(p.goodnotesUrl||'')}"></div>
      <div class="field"><label>Name</label><input id="prefUserName" value="${esc(p.userName)}"></div>
      <div class="field"><label>Klasse / Gruppe</label><input id="prefSchoolClass" value="${esc(p.schoolClass)}"></div>
      <div class="field full"><label>Such-Kürzel</label><input id="prefJanePass" type="text" value="${esc(p.janePass||'Jane')}"></div>
@@ -1979,7 +2102,7 @@ function settingsPage(){
    <section class="card section" style="margin-bottom:12px">
     <div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div>
     <div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div>
-    <div class="kv"><span>Version</span><strong>2.5.2</strong></div>
+    <div class="kv"><span>Version</span><strong>2.5.3</strong></div>
     <div class="kv"><span>Maus-Speed</span><strong>${Number(p.mouseSpeed)||760} px/s (${esc(p.cursorStyle||'crosshair')})</strong></div>
     <div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div>
    </section>
@@ -2402,7 +2525,7 @@ function captureProfileLabels(){
 
 function savePrefs(){
  captureProfileLabels();
- const u=document.getElementById('prefUserName'),c=document.getElementById('prefSchoolClass'),gn=document.getElementById('prefGoodnotesUrl'),jp=document.getElementById('prefJanePass');
+ const u=document.getElementById('prefUserName'),c=document.getElementById('prefSchoolClass'),on=document.getElementById('prefOrigNotesUrl'),jp=document.getElementById('prefJanePass');
  const cBg=document.getElementById('prefCustomBg'),cPanel=document.getElementById('prefCustomPanel'),cText=document.getElementById('prefCustomText'),cAccent=document.getElementById('prefCustomAccent');
  if(cBg&&cPanel&&cText&&cAccent){
   const prev=db.prefs.customBg;
@@ -2412,7 +2535,7 @@ function savePrefs(){
  if(jp&&jp.value.trim())db.prefs.janePass=jp.value.trim();
  if(u)db.prefs.userName=u.value.trim();
  if(c)db.prefs.schoolClass=c.value.trim();
- if(gn)db.prefs.goodnotesUrl=gn.value.trim();
+ if(on)db.prefs.origNotesUrl=on.value.trim();
  persist();applyLayout();log('Einstellungen gespeichert',db.label);alert('Einstellungen gespeichert.');render();
 }
 
@@ -2464,7 +2587,12 @@ function action(a,id){
  else if(a==='reportPdf')exportReportPdf();
  else if(a==='export')exportBackup();
  else if(a==='reportExport')exportReport();
- else if(a==='openGoodnotes'){const target=(db.prefs.goodnotesUrl||'').trim();if(!target)return alert('Bitte in den Einstellungen zuerst eine GoodNotes-URL hinterlegen.');log('Externe App geöffnet',target);window.open(target,'_blank','noopener,noreferrer')}
+ else if(a==='openOrigNotes')openOrigNotes();
+ else if(a==='addShortcut')addOrEditShortcut('');
+ else if(a==='editShortcut')addOrEditShortcut(id);
+ else if(a==='shortcutInfo')showShortcutInfoModal(id);
+ else if(a==='deleteShortcut')deleteShortcut(id);
+ else if(a==='runShortcut'){const sc=(db.prefs?.shortcuts||[]).find(x=>x.id===id);if(sc)launchUrlTarget(sc.url)}
  else if(a==='reset'&&confirm(`Wirklich alle Daten im Profil "${db.label}" zurücksetzen? Erstelle vorher ein Backup.`)){const fresh=makeProfileData(db.label,store.activeProfile==='p1');store.profiles[store.activeProfile]=fresh;db=fresh;persist();log('Profil zurückgesetzt',db.label);render()}
 }
 
