@@ -45,6 +45,45 @@ button{cursor:pointer;touch-action:manipulation}
  box-shadow:0 0 0 4px var(--accent-soft),var(--glow)!important;
 }
 
+/* VIRTUELLER MAUSZEIGER (´-MODUS) */
+.v-mouse-pill{
+ display:none;align-items:center;gap:6px;
+ padding:5px 10px;border-radius:999px;
+ border:1.5px solid var(--accent);
+ background:var(--accent-soft);color:var(--accent);
+ font-size:0.75em;font-weight:800;letter-spacing:.6px;
+}
+.v-mouse-pill.active{display:inline-flex}
+
+.v-cursor{
+ position:fixed;left:0;top:0;width:28px;height:28px;
+ margin-left:-14px;margin-top:-14px;
+ border-radius:50%;
+ border:2px solid var(--accent);
+ background:rgba(77,163,217,.18);
+ box-shadow:0 0 0 3px rgba(0,0,0,.45), 0 0 18px var(--accent);
+ pointer-events:none;z-index:95;display:none;
+ transition:transform .08s ease, background .12s ease;
+}
+.v-cursor.show{display:block}
+.v-cursor::before{
+ content:"";position:absolute;left:50%;top:50%;
+ width:6px;height:6px;margin:-3px 0 0 -3px;
+ border-radius:50%;background:#ffffff;
+}
+.v-cursor::after{
+ content:"🖱";position:absolute;left:13px;top:11px;
+ font-size:15px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7));
+}
+.v-cursor.clicking{
+ transform:scale(0.76);
+ background:var(--accent);
+}
+.v-hover-ring{
+ outline:2px dashed var(--accent)!important;
+ outline-offset:2px!important;
+}
+
 .app{min-height:100dvh;display:grid;grid-template-columns:minmax(240px,275px) minmax(0,1fr);align-items:start}
 .sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-right:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 10px 14px;display:flex;flex-direction:column;gap:10px;z-index:15}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--line)}
@@ -126,7 +165,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
  box-shadow:0 0 0 1px var(--sub-color, transparent), 0 25px 70px rgba(0,0,0,.45)!important;
 }
 
-/* VERBORGENER PATRICK-JANE-MODUS (MIND PALACE) */
+/* VERBORGENER MODUS (MIND PALACE) */
 .jane-overlay{
  position:fixed;inset:0;z-index:60;display:none;flex-direction:column;
  background:radial-gradient(circle at 20% 15%, rgba(196,69,69,.09), transparent 40%), linear-gradient(160deg,#0f0d0c 0%,#151210 55%,#0c0b0a 100%);
@@ -328,7 +367,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 
 @media print{
  body{background:#fff!important;color:#111!important;font-size:12px}
- .app,.modalback,.pdf-bar,.jane-overlay{display:none!important}
+ .app,.modalback,.pdf-bar,.jane-overlay,.v-cursor{display:none!important}
  .pdf-overlay{position:static!important;display:block!important;background:#fff!important}
  .pdf-scroll{padding:0!important;background:#fff!important;overflow:visible!important}
  .pdf-sheet{box-shadow:none!important;max-width:100%!important;padding:10px!important}
@@ -347,6 +386,8 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 </style>
 </head>
 <body>
+<div class="v-cursor" id="vCursor" aria-hidden="true"></div>
+
 <div class="app" id="appRoot">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small id="sideProfileSub">5 WFOSWI 11.1</small></div></div>
@@ -380,9 +421,9 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
  </div>
  <div class="cmdbar">
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
-  <span id="cmdHintText">↑↓←→ Raum-Steuerung · U Plan · Enter · ^ Exit</span>
+  <span id="cmdHintText">´ Maus-Modus · ↑↓←→ Zeiger · Enter Klick · U Plan</span>
  </div>
- <div class="sidefoot">VERSION 2.4.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.5.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -395,6 +436,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
    <div class="searchpop" id="globalSearchPop"></div>
   </div>
   <div class="topright">
+   <span class="v-mouse-pill" id="vMousePill">🖱 MAUS-MODUS (´) · ENTER KLICK</span>
    <button type="button" class="kbd-item timerpill" id="timerBtn" title="Fokus-Timer starten / verwalten">⏱ <span id="timerDisplay">25:00</span></button>
    <button type="button" class="kbd-item btn sm ghost" id="quickStyleBtn" title="Schrift & Design anpassen">✦ Stil</button>
    <span class="badge" id="topProfileBadge">PROFIL 1</span>
@@ -561,6 +603,74 @@ let calYear=(new Date()).getFullYear(),calMonth=(new Date()).getMonth();
 let globeRotX=0.25,globeRotY=0,selectedGlobeSubId='';
 let kbdCurrentEl=null,kbdActive=true,commandSession='Bereit';
 let timerState={durationMin:25,remainingSec:25*60,running:false,subjectId:'',intervalId:null};
+
+/* ==================== ´-MAUS-MODUS ==================== */
+let vMouseActive=false;
+let vMouseX=Math.round(window.innerWidth*0.55);
+let vMouseY=Math.round(window.innerHeight*0.35);
+let vHoveredEl=null;
+
+function updateVirtualMouseVisual(){
+ const pill=document.getElementById('vMousePill');
+ const cur=document.getElementById('vCursor');
+ const cmd=document.getElementById('cmdContextLabel');
+ if(pill)pill.classList.toggle('active',vMouseActive);
+ if(cur){
+  cur.classList.toggle('show',vMouseActive);
+  cur.style.left=vMouseX+'px';
+  cur.style.top=vMouseY+'px';
+ }
+ if(vHoveredEl){vHoveredEl.classList.remove('v-hover-ring');vHoveredEl=null}
+ if(vMouseActive){
+  const elAt=document.elementFromPoint(vMouseX,vMouseY);
+  const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
+  if(hit&&hit!==document.body&&hit!==document.documentElement){
+   hit.classList.add('v-hover-ring');
+   vHoveredEl=hit;
+  }
+  if(cmd)cmd.textContent='BEFEHL: 🖱 MAUS-MODUS (´)';
+ }else if(cmd){
+  cmd.textContent=`BEFEHL: ${commandSession.toUpperCase()}`;
+ }
+}
+
+function toggleVirtualMouse(forceState){
+ vMouseActive=(typeof forceState==='boolean')?forceState:!vMouseActive;
+ if(vMouseActive){
+  vMouseX=Math.max(16,Math.min(window.innerWidth-16,vMouseX));
+  vMouseY=Math.max(16,Math.min(window.innerHeight-16,vMouseY));
+ }
+ updateVirtualMouseVisual();
+}
+
+function moveVirtualMouse(dx,dy){
+ if(!vMouseActive)return;
+ vMouseX=Math.max(6,Math.min(window.innerWidth-6,vMouseX+dx));
+ vMouseY=Math.max(6,Math.min(window.innerHeight-6,vMouseY+dy));
+ updateVirtualMouseVisual();
+ if(vHoveredEl){
+  vHoveredEl.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+}
+
+function triggerVirtualLeftClick(){
+ if(!vMouseActive)return false;
+ const cur=document.getElementById('vCursor');
+ if(cur){cur.classList.add('clicking');setTimeout(()=>cur.classList.remove('clicking'),150)}
+ const elAt=document.elementFromPoint(vMouseX,vMouseY);
+ const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
+ if(hit){
+  if(hit.matches('input,select,textarea')){
+   hit.focus();
+  }else{
+   hit.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,button:0,clientX:vMouseX,clientY:vMouseY}));
+   hit.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,button:0,clientX:vMouseX,clientY:vMouseY}));
+   hit.click();
+  }
+  setTimeout(updateVirtualMouseVisual,60);
+ }
+ return true;
+}
 
 function getCalendarWeek(d=new Date()){
  const date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
@@ -1021,8 +1131,9 @@ function applyLayout(){
  document.getElementById('sideProfileFoot').textContent=pName.toUpperCase();
  document.getElementById('sideProfileSub').textContent=db.prefs.schoolClass||'5 WFOSWI 11.1';
  const ctxLbl=document.getElementById('cmdContextLabel');
- if(ctxLbl)ctxLbl.textContent=`BEFEHL: ${commandSession.toUpperCase()}`;
+ if(ctxLbl)ctxLbl.textContent=vMouseActive?'BEFEHL: 🖱 MAUS-MODUS (´)':`BEFEHL: ${commandSession.toUpperCase()}`;
  updateTimerUI();
+ updateVirtualMouseVisual();
 }
 
 function formatSec(sec){const s=Math.max(0,sec|0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
@@ -1127,6 +1238,7 @@ function render(){
  }
  wire();
  if(page==='worldmap')initGlobe3D();
+ updateVirtualMouseVisual();
 }
 
 function worldmapPage(){
@@ -1518,9 +1630,9 @@ function dashboardPage(){
     <button type="button" class="kbd-item btn" data-goto="exams">▣ Arbeiten</button>
     <button type="button" class="kbd-item btn" data-goto="reports">▥ Berichte</button>
    </div>
-   <div class="notice" style="margin-top:12px">Tasten: <strong>↑ ↓ ← →</strong> Richtung · <strong>U</strong> Stundenplan · <strong>Enter</strong> starten · <strong>^</strong> Exit.</div>
+   <div class="notice" style="margin-top:12px">Tasten: <strong>´</strong> Maus-Modus · <strong>↑ ↓ ← →</strong> Zeiger · <strong>Enter</strong> Linksklick · <strong>U</strong> Plan · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.4.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.5.0</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
@@ -1631,7 +1743,7 @@ function settingsPage(){
  </div>
  <div class="grid two" style="margin-top:12px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.4.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.5.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
@@ -1654,6 +1766,7 @@ function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern',fr
  document.getElementById('saveModal').onclick=()=>{if(modalSave)modalSave(formData())};
  document.getElementById('modalback').classList.add('show');
  kbdCurrentEl=null;kbdActive=true;updateKbdFocus();
+ updateVirtualMouseVisual();
 }
 function closeModal(){
  document.getElementById('modalback').classList.remove('show');
@@ -1663,6 +1776,7 @@ function closeModal(){
  commandSession=page;
  applyLayout();
  kbdCurrentEl=null;updateKbdFocus();
+ updateVirtualMouseVisual();
 }
 function field(label,name,placeholder='',type='text',value=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value)}"></div>`}
 function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options}</select></div>`}
@@ -1870,7 +1984,7 @@ function editExam(id){
  commandSession='Arbeit bearbeiten · '+x.id;
  const col=x.subject?subjectColor(x.subject):'';
  openModal('ARBEIT / PRÜFUNG BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Arbeit / Thema *','title','','text',x.title)}${selectField('Fach','subject',subjectSelect(x.subject))}${field('Datum','date','','date',x.date||'')}${selectField('Status','status',optList(['Geplant','Geschrieben'],x.status))}${textareaField('Stoff / Lernhinweise','note','','text',x.note||'')}</div></form>`,d=>{
-  if(!d.title?.trim())return alert('Bitte einen Titel eingeben.');Object.assign(x,d);x.title=d.title.trim();
+  if(!d.title?.trim())return alert('Bitte einen Titel für die Arbeit eingeben.');Object.assign(x,d);x.title=d.title.trim();
   log('Arbeit bearbeitet',`${x.id} · ${x.title}`);persist();closeModal();render();
  },`<button type="button" class="kbd-item btn danger" id="delExamModalBtn">Löschen</button>`,'Änderungen speichern',col);
  document.getElementById('delExamModalBtn').onclick=()=>{closeModal();deleteExam(id)};
@@ -1883,8 +1997,8 @@ function deleteLearning(id){const item=db.learning.find(x=>x.id===id);if(!item)r
 function deleteExam(id){const item=db.exams.find(x=>x.id===id);if(!item)return;if(!confirm(`Arbeit/Prüfung "${item.title}" wirklich löschen?`))return;db.exams=db.exams.filter(x=>x.id!==id);log('Arbeit/Prüfung gelöscht',`${item.id} · ${item.title}`);persist();render()}
 
 function profileMetaLine(){return [db.label,db.prefs.userName,db.prefs.schoolClass,'Erstellt: '+new Date().toLocaleString('de-DE')].filter(Boolean).join(' · ')}
-function openPdfPreview(fileName,htmlBody,plainLines){currentPdfPayload={fileName,plainLines};document.getElementById('pdfSheet').innerHTML=htmlBody;document.getElementById('pdfOverlay').classList.add('show')}
-function closePdfPreview(){document.getElementById('pdfOverlay').classList.remove('show')}
+function openPdfPreview(fileName,htmlBody,plainLines){currentPdfPayload={fileName,plainLines};document.getElementById('pdfSheet').innerHTML=htmlBody;document.getElementById('pdfOverlay').classList.add('show');updateVirtualMouseVisual()}
+function closePdfPreview(){document.getElementById('pdfOverlay').classList.remove('show');updateVirtualMouseVisual()}
 function buildSimplePdfBlob(lines){
  const toWin1252=s=>String(s).replace(/[^\x20-\x7E\xA0-\xFF]/g,'-').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
  const perPage=46,pages=[];
@@ -2140,11 +2254,19 @@ document.addEventListener('keydown',e=>{
  const activeEl=document.activeElement;
  const isTyping=activeEl&&(activeEl.tagName==='INPUT'||activeEl.tagName==='TEXTAREA'||activeEl.tagName==='SELECT');
 
+ // ´ schaltet den Pfeiltasten-Maus-Modus ein/aus
+ if(!isTyping && (e.key==='´'||e.code==='Equal'||e.key==='Dead')){
+  e.preventDefault();
+  toggleVirtualMouse();
+  return;
+ }
+
  if(e.key==='^'){
   e.preventDefault();
   if(document.getElementById('modalback').classList.contains('show')){closeModal();return}
   if(document.getElementById('pdfOverlay').classList.contains('show')){closePdfPreview();return}
   if(document.getElementById('janeOverlay').classList.contains('show')){closeJanePalace();return}
+  if(vMouseActive){toggleVirtualMouse(false);return}
   if(isTyping){
    activeEl.blur();
    document.getElementById('globalSearchPop').classList.remove('show');
@@ -2173,6 +2295,14 @@ document.addEventListener('keydown',e=>{
  if(dirMap[e.key]){
   if(document.getElementById('janeOverlay').classList.contains('show'))return;
   e.preventDefault();
+  if(vMouseActive){
+   const step=e.shiftKey?44:22;
+   if(e.key==='ArrowRight')moveVirtualMouse(step,0);
+   if(e.key==='ArrowLeft')moveVirtualMouse(-step,0);
+   if(e.key==='ArrowDown')moveVirtualMouse(0,step);
+   if(e.key==='ArrowUp')moveVirtualMouse(0,-step);
+   return;
+  }
   kbdActive=true;
   if(page==='worldmap'&&!document.getElementById('modalback').classList.contains('show')){
    if(e.key==='ArrowRight'){globeRotY+=0.25;const cv=document.getElementById('globeCanvas');if(cv&&cv._redrawGlobe)cv._redrawGlobe()}
@@ -2181,6 +2311,11 @@ document.addEventListener('keydown',e=>{
   const nextEl=findDirectionalTarget(kbdCurrentEl,dirMap[e.key]);
   setKbdFocusEl(nextEl);
  }else if(e.key==='Enter'&&!isTyping){
+  if(vMouseActive){
+   e.preventDefault();
+   triggerVirtualLeftClick();
+   return;
+  }
   const targets=getAllKbdTargets();
   if(!targets.length)return;
   e.preventDefault();
