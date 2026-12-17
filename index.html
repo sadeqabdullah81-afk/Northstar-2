@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101923" id="metaThemeColor">
-<title>NORTHSTAR COMMAND · iPad 9 Edition</title>
+<title>NORTHSTAR COMMAND · 5 WFOSWI 11.1</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NORTHSTAR">
@@ -34,140 +34,158 @@
  --radius:9px;
  --glow:none;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-x:hidden}
-button,input,select,textarea{font:inherit;color:inherit}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-wrap:break-word;word-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
 button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:228px 1fr;transition:.2s}
-.app.compact .content{padding:14px 16px}
-.app.compact .stat{padding:12px}
-.app.compact .section{padding:13px}
-.sidebar{background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:12px}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 14px;border-bottom:1px solid var(--line)}
-.brandmark{width:36px;height:36px;border:1px solid var(--accent);background:var(--panel2);border-radius:var(--radius);display:grid;place-items:center;color:var(--accent);font-weight:800;letter-spacing:1px;flex-shrink:0}
-.brand strong{display:block;font-size:13px;letter-spacing:1.4px}
-.brand small{color:var(--muted);font-size:9px;letter-spacing:1.2px}
-.navlabel{font-size:9px;color:var(--muted);letter-spacing:1.4px;padding:0 8px;margin:4px 0;font-weight:700}
+
+/* Feste Seitenleiste links + eigener Scrollbereich rechts */
+.app{height:100vh;display:grid;grid-template-columns:minmax(215px,240px) minmax(0,1fr);overflow:hidden}
+.sidebar{height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--line)}
+.brandmark{width:38px;height:38px;border:1px solid var(--accent);background:var(--panel2);border-radius:var(--radius);display:grid;place-items:center;color:var(--accent);font-weight:800;letter-spacing:1px;flex-shrink:0}
+.brand strong{display:block;font-size:0.95em;letter-spacing:1.2px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:0.72em;letter-spacing:1px}
+.navlabel{font-size:0.72em;color:var(--muted);letter-spacing:1.3px;padding:0 8px;margin:4px 0;font-weight:700}
 .nav{display:grid;gap:3px}
-.nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:9px 10px;border-radius:calc(var(--radius) - 2px);display:flex;gap:10px;align-items:center;font-weight:inherit}
+.nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:9px 10px;border-radius:calc(var(--radius) - 2px);display:flex;gap:9px;align-items:center;font-weight:inherit;line-height:1.3}
 .nav button:hover{background:var(--hover);color:var(--text)}
 .nav button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:700;box-shadow:var(--glow)}
-.nav .ico{width:18px;text-align:center;color:var(--accent);font-size:15px}
-.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px;color:var(--muted);font-size:10px}
-.main{min-width:0;display:flex;flex-direction:column}
+.nav .ico{width:20px;text-align:center;color:var(--accent);font-size:1.05em;flex-shrink:0}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px;color:var(--muted);font-size:0.75em}
+
+.main{height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;min-width:0}
 .topbar{min-height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;background:var(--surface);position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.crumb{color:var(--muted);font-size:11px;letter-spacing:.7px;white-space:nowrap;font-weight:600}
-.topsearchwrap{position:relative;flex:1;min-width:160px;max-width:300px}
-.topsearch{padding:7px 11px;font-size:12px;background:var(--input);border-radius:var(--radius)}
+.crumb{color:var(--muted);font-size:0.8em;letter-spacing:.6px;font-weight:700}
+.topsearchwrap{position:relative;flex:1 1 180px;max-width:300px}
+.topsearch{padding:7px 11px;font-size:0.85em;background:var(--input);border-radius:var(--radius)}
 .searchpop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:25;max-height:320px;overflow:auto;display:none}
 .searchpop.show{display:block}
-.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px;cursor:pointer}
+.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:0.85em;cursor:pointer}
 .searchhit:last-child{border-bottom:0}
 .searchhit:hover{background:var(--hover)}
-.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;flex-wrap:wrap}
-.live{display:flex;gap:5px;align-items:center;color:var(--green);font-weight:600}
+.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:0.8em;flex-wrap:wrap}
+.live{display:flex;gap:5px;align-items:center;color:var(--green);font-weight:700;white-space:nowrap}
 .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
-.timerpill{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px 10px;color:var(--text);font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.timerpill{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px 10px;color:var(--text);font-size:0.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
 .timerpill.running{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow)}
-.content{padding:20px;max-width:1180px;width:100%;margin:0 auto}
+
+.content{padding:18px 20px;max-width:1240px;width:100%;margin:0 auto}
+.app.compact .content{padding:13px 15px}
 .pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.eyebrow{color:var(--accent);font-size:9px;letter-spacing:1.8px;font-weight:700}
-h1{font-size:1.7em;margin:3px 0;letter-spacing:.3px;font-weight:800}
+.eyebrow{color:var(--accent);font-size:0.72em;letter-spacing:1.6px;font-weight:700}
+h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height:1.25}
 .sub{color:var(--muted);font-size:0.88em}
 .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.88em;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;display:inline-flex;align-items:center;gap:6px;transition:.15s;line-height:1.3;max-width:100%}
 .btn:hover{border-color:var(--accent);background:var(--hover)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700;box-shadow:var(--glow)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn.danger{background:rgba(228,119,119,.16);border-color:var(--red);color:var(--red)}
-.btn.sm{padding:5px 9px;font-size:0.8em}
+.btn.sm{padding:5px 9px;font-size:0.78em}
+
 .grid{display:grid;gap:12px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:.15s}
 .stat{padding:14px}
 .stat.click:hover{border-color:var(--accent);background:var(--hover);cursor:pointer;box-shadow:var(--glow)}
-.stat .label{font-size:9px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase;font-weight:700}
-.stat .num{font-size:1.9em;font-weight:800;margin:5px 0 2px}
-.stat .hint{font-size:0.8em;color:var(--muted)}
-.two{grid-template-columns:1.15fr .85fr}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.daysgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat .label{font-size:0.72em;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.stat .num{font-size:1.75em;font-weight:800;margin:4px 0 2px;line-height:1.15}
+.stat .hint{font-size:0.78em;color:var(--muted)}
+.two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.daysgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
 .daycard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
 .daycard.today{border-color:var(--accent);background:var(--panel2);box-shadow:var(--glow)}
-.dayhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
-.dayhead h3{margin:0;font-size:0.95em;letter-spacing:.7px;font-weight:700}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.dayhead h3{margin:0;font-size:0.9em;letter-spacing:.6px;font-weight:700}
 .slot{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px;margin-bottom:7px;transition:.15s}
 .slot:hover{border-color:var(--accent);background:var(--hover);cursor:pointer}
-.slottop{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}
-.slottime{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:0.8em;font-weight:700}
-.slotname{font-weight:700;font-size:0.95em;color:var(--text)}
-.slotmeta{font-size:0.8em;color:var(--muted);margin-top:2px}
-.slotactions{display:flex;gap:4px;margin-top:7px;padding-top:6px;border-top:1px solid var(--line)}
+.slottop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.slottime{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:0.78em;font-weight:700}
+.slotname{font-weight:700;font-size:0.94em;color:var(--text)}
+.slotmeta{font-size:0.78em;color:var(--muted);margin-top:2px}
+.slotactions{display:flex;gap:4px;margin-top:7px;padding-top:6px;border-top:1px solid var(--line);flex-wrap:wrap}
+
 .section{padding:15px}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:8px;flex-wrap:wrap}
-.sectionhead h2{font-size:0.95em;letter-spacing:.7px;margin:0;font-weight:700}
-.sectionhead small{color:var(--muted);font-size:9px}
-.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px 8px;border-top:1px solid var(--line);align-items:center;border-radius:calc(var(--radius) - 3px)}
+.sectionhead h2{font-size:0.92em;letter-spacing:.6px;margin:0;font-weight:700}
+.sectionhead small{color:var(--muted);font-size:0.72em}
+.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px 8px;border-top:1px solid var(--line);align-items:center;border-radius:calc(var(--radius) - 3px);flex-wrap:wrap}
 .rowitem:first-of-type{border-top:0}
 .rowitem.click:hover{background:var(--hover);cursor:pointer}
 .itemtitle{font-weight:700;font-size:0.92em}
-.itemmeta{font-size:0.8em;color:var(--muted);margin-top:2px}
-.badge{font-size:9px;letter-spacing:.7px;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:4px 7px;border-radius:calc(var(--radius) - 4px);white-space:nowrap;font-weight:700}
+.itemmeta{font-size:0.78em;color:var(--muted);margin-top:2px}
+.badge{font-size:0.7em;letter-spacing:.5px;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:calc(var(--radius) - 4px);font-weight:700;display:inline-block;max-width:100%}
 .badge.green{color:var(--green);border-color:var(--green);background:rgba(87,198,154,.14)}
 .badge.amber{color:var(--amber);border-color:var(--amber);background:rgba(227,180,94,.16)}
 .badge.red{color:var(--red);border-color:var(--red);background:rgba(228,119,119,.16)}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:1.1px;font-weight:700;padding:9px;border-bottom:1px solid var(--line)}
-td{padding:10px 9px;border-bottom:1px solid var(--line);font-size:0.88em;color:var(--text);vertical-align:middle}
+
+/* Fächer-Weltkarte */
+.worldmap-box{background:var(--input);border:1px solid var(--line);border-radius:var(--radius);padding:12px;overflow:hidden}
+.worldmap-svg{width:100%;height:auto;max-height:360px;display:block}
+.continent-group{cursor:pointer;transition:.15s}
+.continent-group:hover .continent-shape{filter:brightness(1.18);stroke-width:3}
+.continent-shape{fill:var(--panel2);stroke:var(--accent);stroke-width:2;transition:.15s}
+.continent-label{fill:var(--text);font-weight:800;font-size:13px;pointer-events:none}
+.continent-sub{fill:var(--muted);font-size:10px;pointer-events:none}
+.map-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-top:12px}
+.map-chip{background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px 11px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map-chip:hover{border-color:var(--accent);background:var(--hover)}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{text-align:left;color:var(--muted);font-size:0.72em;letter-spacing:1px;font-weight:700;padding:9px;border-bottom:1px solid var(--line)}
+td{padding:10px 9px;border-bottom:1px solid var(--line);font-size:0.86em;color:var(--text);vertical-align:middle}
 tr:hover td{background:var(--hover)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:0.8em}
-.empty{padding:20px;text-align:center;color:var(--muted);font-size:0.9em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:0.78em}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:0.88em}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
-input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px 10px;width:100%;outline:none}
-input[type="color"]{padding:4px;height:38px;cursor:pointer}
-input[type="checkbox"]{width:auto;transform:scale(1.15);cursor:pointer}
-input[type="range"]{padding:4px 0;background:transparent;border:0}
-.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);margin-bottom:10px;font-size:0.9em;cursor:pointer}
+input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px 10px;width:100%;outline:none;min-height:38px}
+input[type="color"]{padding:4px;cursor:pointer}
+input[type="checkbox"]{width:auto;min-height:auto;transform:scale(1.15);cursor:pointer;flex-shrink:0}
+input[type="range"]{padding:4px 0;background:transparent;border:0;min-height:auto}
+.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);margin-bottom:10px;font-size:0.88em;cursor:pointer}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 textarea{min-height:78px;resize:vertical}
 .field{display:grid;gap:4px;margin-bottom:10px}
-.field label{font-size:9px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;font-weight:700}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field label{font-size:0.72em;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 12px}
 .full{grid-column:1/-1}
+
 .modalback{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:30;display:none;align-items:center;justify-content:center;padding:14px}
 .modalback.show{display:flex}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(700px,100%);max-height:88vh;overflow:auto;box-shadow:0 25px 70px rgba(0,0,0,.45)}
-.modalhead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--panel);z-index:2}
-.modalhead h3{margin:0;font-size:13px;letter-spacing:.8px;font-weight:800}
+.modalhead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--panel);z-index:2}
+.modalhead h3{margin:0;font-size:0.95em;letter-spacing:.7px;font-weight:800}
 .modalbody{padding:16px 18px}
 .modalfoot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--panel)}
-.x{background:transparent;border:0;color:var(--muted);font-size:20px}
-.notice{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text);padding:10px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.88em;margin-bottom:12px}
-.kv{display:grid;grid-template-columns:145px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:0.88em}
+.x{background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1}
+.notice{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text);padding:10px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:minmax(110px,140px) minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:0.86em}
 .kv span:first-child{color:var(--muted)}
-.detailbox{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:11px;margin-top:6px;font-size:0.9em;white-space:pre-wrap;line-height:1.5}
+.detailbox{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:11px;margin-top:6px;font-size:0.88em;white-space:pre-wrap;line-height:1.5}
 .dossiersec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.dossiersec h4{margin:0 0 8px;font-size:10px;letter-spacing:1px;color:var(--accent);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-.minirow{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.88em}
+.dossiersec h4{margin:0 0 8px;font-size:0.78em;letter-spacing:.9px;color:var(--accent);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.minirow{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.86em;flex-wrap:wrap}
 .minirow.click:hover{border-color:var(--accent);cursor:pointer}
 .presetgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px}
 .presetbtn{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:calc(var(--radius) - 1px);padding:9px;text-align:left;display:grid;gap:4px}
 .presetbtn.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--glow)}
 .swatchrow{display:flex;gap:5px;align-items:center}
 .swatch{width:15px;height:15px;border-radius:4px;border:1px solid rgba(128,128,128,.35)}
-.profilebar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.profilebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
 .profilecard{border:1px solid var(--line);background:var(--input);border-radius:calc(var(--radius) - 1px);padding:11px;text-align:left;color:var(--text);display:grid;gap:3px}
 .profilecard.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--glow)}
 .hidden{display:none!important}
 .mobilemenu{display:none}
-footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
+footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 
-/* Bottom Dock Mode */
-.app.dock-mode{grid-template-columns:1fr;padding-bottom:78px}
+/* Optionales unteres Dock nur wenn navMode === 'dock' */
+.app.dock-mode{grid-template-columns:1fr;padding-bottom:76px}
 .app.dock-mode .sidebar{
  position:fixed;left:50%;bottom:10px;top:auto;right:auto;transform:translateX(-50%);
- width:min(1040px,calc(100% - 16px));max-height:none;flex-direction:row;align-items:center;
+ width:min(1080px,calc(100% - 16px));height:auto;max-height:none;flex-direction:row;align-items:center;
  gap:4px;padding:6px 8px;border:1px solid var(--line);border-radius:16px;
  background:var(--surface);backdrop-filter:blur(12px);z-index:20;
  box-shadow:0 14px 36px rgba(0,0,0,.38);overflow-x:auto
@@ -179,13 +197,11 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
 .app.dock-mode .sidebar .nav{display:flex;flex-direction:row;gap:3px}
 .app.dock-mode .sidebar .nav button{
  flex-direction:column;gap:2px;padding:6px 8px;border-radius:10px;
- min-width:58px;text-align:center;font-size:9px;white-space:nowrap
+ min-width:56px;text-align:center;font-size:0.7em;white-space:nowrap
 }
-.app.dock-mode .sidebar .nav .ico{width:auto;font-size:15px}
+.app.dock-mode .sidebar .nav .ico{width:auto;font-size:1.15em}
 .app.dock-mode .mobilemenu{display:none!important}
-.app.dock-mode footer{padding-bottom:24px}
 
-/* PDF Preview Overlay */
 .pdf-overlay{position:fixed;inset:0;background:#091118;z-index:50;display:none;flex-direction:column}
 .pdf-overlay.show{display:flex}
 .pdf-bar{background:var(--panel);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -199,12 +215,8 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
 .pdf-row{padding:5px 0;border-bottom:1px solid #edf2f5;font-size:11px;color:#1b252e}
 .pdf-row:last-child{border-bottom:0}
 
-/* Konfetti */
 .confetti-piece{position:fixed;top:-12px;width:9px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:fall 1.2s ease-out forwards}
-@keyframes fall{
- 0%{transform:translateY(0) rotate(0deg);opacity:1}
- 100%{transform:translateY(95vh) rotate(540deg);opacity:0}
-}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(95vh) rotate(540deg);opacity:0}}
 
 @media print{
  body{background:#fff!important;color:#111!important;font-size:12px}
@@ -214,26 +226,11 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
  .pdf-sheet{box-shadow:none!important;max-width:100%!important;padding:10px!important}
 }
 
-/* iPad 9. Gen (1080x810 CSS px landscape / 810x1080 portrait) & Tablets */
-@media(max-width:850px){
+@media(max-width:680px){
  .app:not(.dock-mode){grid-template-columns:1fr}
- .app:not(.dock-mode) .sidebar{position:fixed;z-index:15;inset:0 auto 0 0;width:245px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
+ .app:not(.dock-mode) .sidebar{position:fixed;z-index:25;inset:0 auto 0 0;width:245px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
  .app:not(.dock-mode) .sidebar.open{transform:translateX(0)}
  .app:not(.dock-mode) .mobilemenu{display:inline-flex}
- .topbar{padding:8px 12px}
- .content{padding:15px 13px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .daysgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .two,.three,.profilebar{grid-template-columns:1fr}
- .pagehead{flex-direction:column}
- .topsearchwrap{order:4;max-width:100%;flex-basis:100%}
-}
-@media(max-width:520px){
- .daysgrid{grid-template-columns:1fr}
- .stats{gap:8px}
- .stat{padding:11px}
- .formgrid{grid-template-columns:1fr}
- .full{grid-column:auto}
  .topright .clocklabel{display:none}
 }
 </style>
@@ -241,12 +238,13 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
 <body>
 <div class="app" id="appRoot">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small id="sideProfileSub">COMMAND · IPAD 9</small></div></div>
+ <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small id="sideProfileSub">5 WFOSWI 11.1</small></div></div>
  <div>
   <div class="navlabel">COMMAND CENTER</div>
   <nav class="nav">
    <button class="active" data-page="dashboard"><span class="ico">▦</span>Leitstelle</button>
    <button data-page="timetable"><span class="ico">⊞</span>Stundenplan</button>
+   <button data-page="worldmap"><span class="ico">◎</span>Fachkarte</button>
    <button data-page="subjects"><span class="ico">▤</span>Fachakten</button>
    <button data-page="lessons"><span class="ico">◷</span>Unterrichtsprotokoll</button>
    <button data-page="tasks"><span class="ico">☷</span>Aufgabenverwaltung</button>
@@ -268,11 +266,11 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
    <button type="button" data-action="openGoodnotes" title="GoodNotes öffnen"><span class="ico">✎</span>GoodNotes</button>
   </nav>
  </div>
- <div class="sidefoot">SYSTEMVERSION 1.8.0 · IPAD 9<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 1.9.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
-  <div style="display:flex;align-items:center;gap:8px">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
    <button class="btn ghost mobilemenu" id="menuBtn">☰</button>
    <div class="crumb" id="crumb">COMMAND CENTER / LEITSTELLE</div>
   </div>
@@ -286,7 +284,7 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
    <span class="badge" id="topProfileBadge">PROFIL 1</span>
    <span class="live"><i class="dot"></i> AKTIV</span>
    <span class="clocklabel" id="dateNow"></span>
-   <strong id="clock" style="color:var(--text);font-size:11px"></strong>
+   <strong id="clock" style="color:var(--text)"></strong>
   </div>
  </header>
  <div class="content" id="content"></div>
@@ -308,6 +306,7 @@ footer{padding:18px 0;color:var(--muted);font-size:10px;text-align:center}
 </div>
 
 <div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modalTitle">NEUER EINTRAG</h3><button class="x" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button class="btn ghost" id="cancelModal">Abbrechen</button><button class="btn primary" id="saveModal">Eintrag speichern</button></div></div></div>
+
 <script>
 const KEY='northstar_command_v1';
 const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -326,34 +325,75 @@ const FONTS={
  rounded:{label:'Rounded (Weich & Klar)',stack:'"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,sans-serif'}
 };
 const defaultPrefs={
- navMode:'sidebar',autoDockMobile:true,startPage:'dashboard',userName:'',schoolClass:'',
+ navMode:'sidebar',autoDockMobile:false,startPage:'dashboard',userName:'',schoolClass:'5 WFOSWI 11.1',
  goodnotesUrl:'shortcuts://run-shortcut?name=OpenGoodNotes',
  theme:'dark',customBg:'#0b121a',customPanel:'#111d28',customText:'#e7edf2',customAccent:'#4da3d9',
  fontFamily:'system',fontWeight:'400',fontSize:14,radius:9,compact:false,glow:true,confetti:true
 };
+
+/* Stundenplan aus Bild (5 WFOSWI 11.1) – Do & Fr leer (Praktikum) */
+function buildSchoolPreset(){
+ const subjects=[
+  {id:'NS-FACH-2026-001',name:'MAT',teacher:'Geb',room:'D 1.09',schedule:'Mo 1.–2. Std',notes:'Mathematik · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-002',name:'DEU',teacher:'Hem',room:'D 1.09',schedule:'Mo 3.–4. Std',notes:'Deutsch · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-003',name:'BWL',teacher:'Stf',room:'D 1.09',schedule:'Mo 5.–6. Std',notes:'Betriebswirtschaftslehre · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-004',name:'SOA',teacher:'Geb',room:'D 3.06',schedule:'Mo 7.–8. Std',notes:'Sozialkunde / Gemeinschaftskunde · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-005',name:'INF',teacher:'Stf',room:'D 3.06',schedule:'Di 1.–2. Std',notes:'Informatik · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-006',name:'FSP_ENG',teacher:'Naj',room:'D 1.09',schedule:'Di 3.–4. Std',notes:'Fremdsprache Englisch · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-007',name:'REWE',teacher:'Hül',room:'D 1.09',schedule:'Di 5.–6. Std',notes:'Rechnungswesen · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-008',name:'REL',teacher:'Rnk, Sei',room:'A -1.05 / D 1.09',schedule:'Di 7.–8. Std',notes:'Religion · 5 WFOSWI 11.1',active:true},
+  {id:'NS-FACH-2026-009',name:'LIF',teacher:'Bej / Wem',room:'E 1.01',schedule:'Mi 1.–2., 5.–6., 7.–8. Std',notes:'Lernfeld / Praxis · 5 WFOSWI 11.1, 5 WFOSWI 11.2',active:true},
+  {id:'NS-FACH-2026-010',name:'FSP_FRZ',teacher:'Scg',room:'E 1.04',schedule:'Mi 3.–4. Std',notes:'Fremdsprache Französisch · 5 WFOSWI 11.1',active:true}
+ ];
+ const timetable=[
+  // Montag
+  {id:'NS-STD-2026-0001',day:'Montag',subject:'NS-FACH-2026-001',period:'1',time:'07:30 - 08:15',week:'ALL',room:'D 1.09',note:'Geb · MAT'},
+  {id:'NS-STD-2026-0002',day:'Montag',subject:'NS-FACH-2026-001',period:'2',time:'08:15 - 09:00',week:'ALL',room:'D 1.09',note:'Geb · MAT'},
+  {id:'NS-STD-2026-0003',day:'Montag',subject:'NS-FACH-2026-002',period:'3',time:'09:15 - 10:00',week:'ALL',room:'D 1.09',note:'Hem · DEU'},
+  {id:'NS-STD-2026-0004',day:'Montag',subject:'NS-FACH-2026-002',period:'4',time:'10:00 - 10:45',week:'ALL',room:'D 1.09',note:'Hem · DEU'},
+  {id:'NS-STD-2026-0005',day:'Montag',subject:'NS-FACH-2026-003',period:'5',time:'11:05 - 11:50',week:'ALL',room:'D 1.09',note:'Stf · BWL'},
+  {id:'NS-STD-2026-0006',day:'Montag',subject:'NS-FACH-2026-003',period:'6',time:'11:50 - 12:35',week:'ALL',room:'D 1.09',note:'Stf · BWL'},
+  {id:'NS-STD-2026-0007',day:'Montag',subject:'NS-FACH-2026-004',period:'7',time:'12:35 - 13:20',week:'ALL',room:'D 3.06',note:'Geb · SOA'},
+  {id:'NS-STD-2026-0008',day:'Montag',subject:'NS-FACH-2026-004',period:'8',time:'13:20 - 14:05',week:'ALL',room:'D 3.06',note:'Geb · SOA'},
+  // Dienstag
+  {id:'NS-STD-2026-0009',day:'Dienstag',subject:'NS-FACH-2026-005',period:'1',time:'07:30 - 08:15',week:'ALL',room:'D 3.06',note:'Stf · INF'},
+  {id:'NS-STD-2026-0010',day:'Dienstag',subject:'NS-FACH-2026-005',period:'2',time:'08:15 - 09:00',week:'ALL',room:'D 3.06',note:'Stf · INF'},
+  {id:'NS-STD-2026-0011',day:'Dienstag',subject:'NS-FACH-2026-006',period:'3',time:'09:15 - 10:00',week:'ALL',room:'D 1.09',note:'Naj · FSP_ENG'},
+  {id:'NS-STD-2026-0012',day:'Dienstag',subject:'NS-FACH-2026-006',period:'4',time:'10:00 - 10:45',week:'ALL',room:'D 1.09',note:'Naj · FSP_ENG'},
+  {id:'NS-STD-2026-0013',day:'Dienstag',subject:'NS-FACH-2026-007',period:'5',time:'11:05 - 11:50',week:'ALL',room:'D 1.09',note:'Hül · REWE'},
+  {id:'NS-STD-2026-0014',day:'Dienstag',subject:'NS-FACH-2026-007',period:'6',time:'11:50 - 12:35',week:'ALL',room:'D 1.09',note:'Hül · REWE'},
+  {id:'NS-STD-2026-0015',day:'Dienstag',subject:'NS-FACH-2026-008',period:'7',time:'12:35 - 13:20',week:'ALL',room:'A -1.05 / D 1.09',note:'Rnk, Sei · REL'},
+  {id:'NS-STD-2026-0016',day:'Dienstag',subject:'NS-FACH-2026-008',period:'8',time:'13:20 - 14:05',week:'ALL',room:'A -1.05 / D 1.09',note:'Rnk, Sei · REL'},
+  // Mittwoch
+  {id:'NS-STD-2026-0017',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'1',time:'07:30 - 08:15',week:'ALL',room:'E 1.01',note:'Bej · LIF · 5 WFOSWI 11.1, 11.2'},
+  {id:'NS-STD-2026-0018',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'2',time:'08:15 - 09:00',week:'ALL',room:'E 1.01',note:'Bej · LIF · 5 WFOSWI 11.1, 11.2'},
+  {id:'NS-STD-2026-0019',day:'Mittwoch',subject:'NS-FACH-2026-010',period:'3',time:'09:15 - 10:00',week:'ALL',room:'E 1.04',note:'Scg · FSP_FRZ · 5 WFOSWI 11.1'},
+  {id:'NS-STD-2026-0020',day:'Mittwoch',subject:'NS-FACH-2026-010',period:'4',time:'10:00 - 10:45',week:'ALL',room:'E 1.04',note:'Scg · FSP_FRZ · 5 WFOSWI 11.1'},
+  {id:'NS-STD-2026-0021',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'5',time:'11:05 - 11:50',week:'ALL',room:'E 1.01',note:'Bej · LIF · 5 WFOSWI 11.1, 11.2'},
+  {id:'NS-STD-2026-0022',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'6',time:'11:50 - 12:35',week:'ALL',room:'E 1.01',note:'Bej · LIF · 5 WFOSWI 11.1, 11.2'},
+  {id:'NS-STD-2026-0023',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'7',time:'12:35 - 13:20',week:'ALL',room:'E 1.01',note:'Wem · LIF · 5 WFOSWI 11.1, 11.2'},
+  {id:'NS-STD-2026-0024',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'8',time:'13:20 - 14:05',week:'ALL',room:'E 1.01',note:'Wem · LIF · 5 WFOSWI 11.1, 11.2'}
+ ];
+ return {subjects,timetable};
+}
+
 function makeProfileData(label,withSchoolSubjects){
+ const preset=withSchoolSubjects?buildSchoolPreset():{subjects:[],timetable:[]};
  return {
   label,
-  subjects:withSchoolSubjects?[
-   {id:'NS-FACH-2026-001',name:'BWL',teacher:'',room:'',schedule:'',notes:'',active:true},
-   {id:'NS-FACH-2026-002',name:'Mathematik',teacher:'',room:'',schedule:'',notes:'',active:true},
-   {id:'NS-FACH-2026-003',name:'IT-Systeme',teacher:'',room:'',schedule:'',notes:'',active:true},
-   {id:'NS-FACH-2026-004',name:'Französisch',teacher:'',room:'',schedule:'',notes:'',active:true},
-   {id:'NS-FACH-2026-005',name:'Deutsch',teacher:'',room:'',schedule:'',notes:'',active:true},
-   {id:'NS-FACH-2026-006',name:'Religion',teacher:'',room:'',schedule:'',notes:'',active:true}
-  ]:[],
-  timetable:[],lessons:[],tasks:[],learning:[],exams:[],activity:[],focusMinutes:0,prefs:structuredClone(defaultPrefs)
+  subjects:preset.subjects,
+  timetable:preset.timetable,
+  lessons:[],tasks:[],learning:[],exams:[],activity:[],focusMinutes:0,prefs:structuredClone(defaultPrefs)
  };
 }
 function makeStore(){
- return {activeProfile:'p1',profiles:{p1:makeProfileData('Profil 1 · Schule',true),p2:makeProfileData('Profil 2 · Bereich 2',false)}};
+ return {activeProfile:'p1',profiles:{p1:makeProfileData('Profil 1 · Schule (5 WFOSWI 11.1)',true),p2:makeProfileData('Profil 2 · Bereich 2',false)}};
 }
 
 let store=loadStore();
 let db=currentProfileData();
 let page=db.prefs?.startPage||'dashboard',modalSave=null,currentPdfPayload=null;
 let weekFilter='auto';
-
 let timerState={durationMin:25,remainingSec:25*60,running:false,subjectId:'',intervalId:null};
 
 function getCalendarWeek(d=new Date()){
@@ -394,16 +434,22 @@ function loadStore(){
   if(!x)return makeStore();
   if(x.profiles&&(x.profiles.p1||x.profiles.p2)){
    const active=x.activeProfile==='p2'?'p2':'p1';
+   const p1=normalizeProfile(x.profiles.p1,'Profil 1 · Schule (5 WFOSWI 11.1)',true);
+   if(!p1.timetable.length){
+    const preset=buildSchoolPreset();
+    if(!p1.subjects.length)p1.subjects=preset.subjects;
+    p1.timetable=preset.timetable;
+   }
    return {
     activeProfile:active,
     profiles:{
-     p1:normalizeProfile(x.profiles.p1,'Profil 1 · Schule',true),
+     p1,
      p2:normalizeProfile(x.profiles.p2,'Profil 2 · Bereich 2',false)
     }
    };
   }
   const s=makeStore();
-  s.profiles.p1=normalizeProfile(x,'Profil 1 · Schule',true);
+  s.profiles.p1=normalizeProfile(x,'Profil 1 · Schule (5 WFOSWI 11.1)',true);
   return s;
  }catch(e){return makeStore()}
 }
@@ -449,10 +495,7 @@ function hexToRgb(hex){
  if(clean.length!==6)return {r:77,g:163,b:217};
  return {r:parseInt(clean.slice(0,2),16),g:parseInt(clean.slice(2,4),16),b:parseInt(clean.slice(4,6),16)};
 }
-function isLightHex(hex){
- const {r,g,b}=hexToRgb(hex);
- return (0.299*r+0.587*g+0.114*b)>145;
-}
+function isLightHex(hex){const {r,g,b}=hexToRgb(hex);return (0.299*r+0.587*g+0.114*b)>145}
 function mixHex(hexA,hexB,t){
  const a=hexToRgb(hexA),b=hexToRgb(hexB);
  const m=v=>Math.round(v).toString(16).padStart(2,'0');
@@ -480,26 +523,14 @@ function applyTheme(){
  let cfg;
  if(p.theme==='custom'){
   const light=isLightHex(p.customBg||'#0b121a');
-  const bg=p.customBg||'#0b121a';
-  const panel=p.customPanel||'#111d28';
-  const text=p.customText||'#e7edf2';
-  const accent=p.customAccent||'#4da3d9';
-  cfg={
-   bg,panel,
-   panel2:mixHex(panel,light?'#000000':'#ffffff',0.07),
-   surface:mixHex(bg,panel,0.45),
-   input:mixHex(panel,light?'#000000':'#ffffff',0.04),
-   hover:mixHex(panel,accent,0.12),
-   line:mixHex(panel,text,0.2),
-   text,muted:mixHex(text,bg,0.42),
-   accent,accentText:isLightHex(accent)?'#111111':'#ffffff',light
-  };
+  const bg=p.customBg||'#0b121a',panel=p.customPanel||'#111d28',text=p.customText||'#e7edf2',accent=p.customAccent||'#4da3d9';
+  cfg={bg,panel,panel2:mixHex(panel,light?'#000000':'#ffffff',0.07),surface:mixHex(bg,panel,0.45),input:mixHex(panel,light?'#000000':'#ffffff',0.04),hover:mixHex(panel,accent,0.12),line:mixHex(panel,text,0.2),text,muted:mixHex(text,bg,0.42),accent,accentText:isLightHex(accent)?'#111111':'#ffffff',light};
  }else{
   cfg=THEMES[p.theme]||THEMES.dark;
  }
  const rgb=hexToRgb(cfg.accent);
  const fontObj=FONTS[p.fontFamily]||FONTS.system;
- const fSize=Math.max(12,Math.min(18,Number(p.fontSize)||14));
+ const fSize=Math.max(12,Math.min(20,Number(p.fontSize)||14));
  const fWeight=String(p.fontWeight||'400');
  const rad=Math.max(0,Math.min(18,Number(p.radius)??9));
  r.setProperty('--bg',cfg.bg);
@@ -527,141 +558,116 @@ function applyTheme(){
 function applyLayout(){
  applyTheme();
  const app=document.getElementById('appRoot');
- const useDock=db.prefs.navMode==='dock'||(db.prefs.autoDockMobile&&window.innerWidth<=850);
+ const useDock=db.prefs.navMode==='dock'||(db.prefs.autoDockMobile&&window.innerWidth<=680);
  app.classList.toggle('dock-mode',useDock);
  app.classList.toggle('compact',Boolean(db.prefs.compact));
  const pName=db.label||(store.activeProfile==='p2'?'Profil 2':'Profil 1');
  document.getElementById('topProfileBadge').textContent=pName.toUpperCase();
  document.getElementById('sideProfileFoot').textContent=pName.toUpperCase();
- document.getElementById('sideProfileSub').textContent=store.activeProfile==='p2'?'COMMAND · PROFIL 2':'COMMAND · IPAD 9';
+ document.getElementById('sideProfileSub').textContent=db.prefs.schoolClass||'5 WFOSWI 11.1';
  updateTimerUI();
 }
 
-function formatSec(sec){
- const s=Math.max(0,sec|0);
- const m=Math.floor(s/60),r=s%60;
- return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
-}
+function formatSec(sec){const s=Math.max(0,sec|0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function updateTimerUI(){
- const disp=document.getElementById('timerDisplay');
- const btnEl=document.getElementById('timerBtn');
+ const disp=document.getElementById('timerDisplay');const btnEl=document.getElementById('timerBtn');
  if(disp)disp.textContent=formatSec(timerState.remainingSec);
  if(btnEl)btnEl.classList.toggle('running',timerState.running);
 }
 function startTimerInterval(){
  if(timerState.intervalId)clearInterval(timerState.intervalId);
- timerState.running=true;
- updateTimerUI();
- timerState.intervalId=setInterval(()=>{
-  if(!timerState.running)return;
-  timerState.remainingSec--;
-  updateTimerUI();
-  if(timerState.remainingSec<=0)completeTimerSession();
- },1000);
+ timerState.running=true;updateTimerUI();
+ timerState.intervalId=setInterval(()=>{if(!timerState.running)return;timerState.remainingSec--;updateTimerUI();if(timerState.remainingSec<=0)completeTimerSession()},1000);
 }
-function pauseTimer(){
- timerState.running=false;
- if(timerState.intervalId){clearInterval(timerState.intervalId);timerState.intervalId=null;}
- updateTimerUI();
-}
+function pauseTimer(){timerState.running=false;if(timerState.intervalId){clearInterval(timerState.intervalId);timerState.intervalId=null}updateTimerUI()}
 function completeTimerSession(){
- pauseTimer();
- const mins=Math.max(1,timerState.durationMin||25);
- db.focusMinutes=(Number(db.focusMinutes)||0)+mins;
+ pauseTimer();const mins=Math.max(1,timerState.durationMin||25);db.focusMinutes=(Number(db.focusMinutes)||0)+mins;
  const subLabel=timerState.subjectId?subjectName(timerState.subjectId):'Allgemein';
- log('Fokus-Einheit abgeschlossen',`${mins} Min. · ${subLabel}`);
- persist();
- timerState.remainingSec=mins*60;
- updateTimerUI();
- triggerConfetti();
+ log('Fokus-Einheit abgeschlossen',`${mins} Min. · ${subLabel}`);persist();timerState.remainingSec=mins*60;updateTimerUI();triggerConfetti();
  alert(`Fokus-Einheit (${mins} Min. · ${subLabel}) abgeschlossen und protokolliert.`);
  if(page==='dashboard'||page==='reports')render();
 }
 function openTimerModal(){
- openModal(
-  'FOKUS- & LERN-TIMER',
-  `<div class="notice">Gesammelte Fokuszeit: <strong>${Number(db.focusMinutes)||0} Minuten</strong> · KW ${getCalendarWeek()} (${currentWeekAB()}-Woche)</div>
-   <form><div class="formgrid">
-    ${field('Dauer (Minuten)','minutes','25','number',String(timerState.durationMin||25))}
-    ${selectField('Fach / Bereich (optional)','subjectId',subjectSelect(timerState.subjectId))}
-   </div></form>
-   <div style="text-align:center;padding:10px 0">
-    <div style="font-size:34px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)" id="modalTimerClock">${formatSec(timerState.remainingSec)}</div>
-    <div class="actions" style="justify-content:center;margin-top:10px">
-     <button type="button" class="btn primary" id="tmStartBtn">${timerState.running?'Fortsetzen':'Starten'}</button>
-     <button type="button" class="btn" id="tmPauseBtn">Pause</button>
-     <button type="button" class="btn ghost" id="tmResetBtn">Zurücksetzen</button>
-     <button type="button" class="btn" id="tmFinishBtn">Jetzt verbuchen</button>
-    </div>
-   </div>`,
-  d=>{
-   const mins=Math.max(1,Math.min(180,Number(d.minutes)||25));
-   timerState.durationMin=mins;
-   timerState.subjectId=d.subjectId||'';
-   if(!timerState.running)timerState.remainingSec=mins*60;
-   updateTimerUI();
-   closeModal();
-  },
-  '',
-  'Übernehmen & Schließen'
- );
- const syncModalClock=()=>{
-  const el=document.getElementById('modalTimerClock');
-  if(el)el.textContent=formatSec(timerState.remainingSec);
- };
- const clockSync=setInterval(syncModalClock,500);
- const origClose=closeModal;
- closeModal=()=>{clearInterval(clockSync);origClose();};
- document.getElementById('tmStartBtn').onclick=()=>{
-  const f=formData();
-  const mins=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));
-  if(!timerState.running&&timerState.remainingSec===timerState.durationMin*60&&mins!==timerState.durationMin)timerState.remainingSec=mins*60;
-  timerState.durationMin=mins;timerState.subjectId=f.subjectId||'';
-  startTimerInterval();syncModalClock();
- };
- document.getElementById('tmPauseBtn').onclick=()=>{pauseTimer();syncModalClock();};
- document.getElementById('tmResetBtn').onclick=()=>{
-  pauseTimer();
-  const f=formData();
-  const mins=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));
-  timerState.durationMin=mins;timerState.remainingSec=mins*60;
-  updateTimerUI();syncModalClock();
- };
- document.getElementById('tmFinishBtn').onclick=()=>{
-  const f=formData();
-  timerState.durationMin=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));
-  timerState.subjectId=f.subjectId||'';
-  completeTimerSession();syncModalClock();
- };
+ openModal('FOKUS- & LERN-TIMER',`<div class="notice">Gesammelte Fokuszeit: <strong>${Number(db.focusMinutes)||0} Minuten</strong> · KW ${getCalendarWeek()} (${currentWeekAB()}-Woche)</div><form><div class="formgrid">${field('Dauer (Minuten)','minutes','25','number',String(timerState.durationMin||25))}${selectField('Fach / Bereich (optional)','subjectId',subjectSelect(timerState.subjectId))}</div></form><div style="text-align:center;padding:10px 0"><div style="font-size:32px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)" id="modalTimerClock">${formatSec(timerState.remainingSec)}</div><div class="actions" style="justify-content:center;margin-top:10px"><button type="button" class="btn primary" id="tmStartBtn">${timerState.running?'Fortsetzen':'Starten'}</button><button type="button" class="btn" id="tmPauseBtn">Pause</button><button type="button" class="btn ghost" id="tmResetBtn">Zurücksetzen</button><button type="button" class="btn" id="tmFinishBtn">Jetzt verbuchen</button></div></div>`,d=>{const mins=Math.max(1,Math.min(180,Number(d.minutes)||25));timerState.durationMin=mins;timerState.subjectId=d.subjectId||'';if(!timerState.running)timerState.remainingSec=mins*60;updateTimerUI();closeModal()},'','Übernehmen & Schließen');
+ const syncModalClock=()=>{const el=document.getElementById('modalTimerClock');if(el)el.textContent=formatSec(timerState.remainingSec)};
+ const clockSync=setInterval(syncModalClock,500);const origClose=closeModal;closeModal=()=>{clearInterval(clockSync);origClose()};
+ document.getElementById('tmStartBtn').onclick=()=>{const f=formData();const mins=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));if(!timerState.running&&timerState.remainingSec===timerState.durationMin*60&&mins!==timerState.durationMin)timerState.remainingSec=mins*60;timerState.durationMin=mins;timerState.subjectId=f.subjectId||'';startTimerInterval();syncModalClock()};
+ document.getElementById('tmPauseBtn').onclick=()=>{pauseTimer();syncModalClock()};
+ document.getElementById('tmResetBtn').onclick=()=>{pauseTimer();const f=formData();const mins=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));timerState.durationMin=mins;timerState.remainingSec=mins*60;updateTimerUI();syncModalClock()};
+ document.getElementById('tmFinishBtn').onclick=()=>{const f=formData();timerState.durationMin=Math.max(1,Math.min(180,Number(f.minutes)||timerState.durationMin||25));timerState.subjectId=f.subjectId||'';completeTimerSession();syncModalClock()};
 }
 
 function runGlobalSearch(q){
- const pop=document.getElementById('globalSearchPop');
- const term=(q||'').trim().toLowerCase();
- if(!term){pop.classList.remove('show');pop.innerHTML='';return;}
+ const pop=document.getElementById('globalSearchPop');const term=(q||'').trim().toLowerCase();
+ if(!term){pop.classList.remove('show');pop.innerHTML='';return}
  const hits=[];
  db.subjects.forEach(s=>{if((s.name+' '+s.id+' '+(s.teacher||'')+' '+(s.room||'')).toLowerCase().includes(term))hits.push({tag:'FACHAKTE',title:s.name,sub:s.id+(s.room?' · Raum '+s.room:''),fn:()=>viewSubject(s.id)})});
  db.lessons.forEach(l=>{if((subjectName(l.subject)+' '+(l.topic||'')+' '+(l.content||'')+' '+(l.homework||'')).toLowerCase().includes(term))hits.push({tag:'UNTERRICHT',title:l.topic||'Unterrichtseintrag',sub:`${subjectName(l.subject)} · ${l.date}`,fn:()=>viewLesson(l.id)})});
  db.tasks.forEach(t=>{if((t.title+' '+subjectName(t.subject)+' '+(t.note||'')).toLowerCase().includes(term))hits.push({tag:'AUFGABE',title:t.title,sub:`${subjectName(t.subject)} · ${t.status}`,fn:()=>editTask(t.id)})});
  db.learning.forEach(lr=>{if((lr.topic+' '+subjectName(lr.subject)+' '+(lr.unclear||'')).toLowerCase().includes(term))hits.push({tag:'LERNLABOR',title:lr.topic,sub:`${subjectName(lr.subject)} · ${lr.status}`,fn:()=>editLearning(lr.id)})});
  db.exams.forEach(ex=>{if((ex.title+' '+subjectName(ex.subject)+' '+(ex.note||'')).toLowerCase().includes(term))hits.push({tag:'PRÜFUNG',title:ex.title,sub:`${subjectName(ex.subject)} · ${ex.date||'offen'}`,fn:()=>editExam(ex.id)})});
- if(!hits.length){pop.innerHTML=`<div class="empty" style="padding:12px">Keine Treffer für „${esc(q)}“.</div>`;pop.classList.add('show');return;}
- pop.innerHTML=hits.slice(0,12).map((h,idx)=>`<div class="searchhit" data-hit="${idx}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(h.title)}</strong><span class="badge">${esc(h.tag)}</span></div><div class="itemmeta">${esc(h.sub)}</div></div>`).join('');
+ if(!hits.length){pop.innerHTML=`<div class="empty" style="padding:12px">Keine Treffer für „${esc(q)}“.</div>`;pop.classList.add('show');return}
+ pop.innerHTML=hits.slice(0,12).map((h,idx)=>`<div class="searchhit" data-hit="${idx}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(h.title)}</strong><span class="badge">${esc(h.tag)}</span></div><div class="itemmeta">${esc(h.sub)}</div></div>`).join('');
  pop.classList.add('show');
- pop.querySelectorAll('[data-hit]').forEach(el=>{
-  el.onclick=()=>{const item=hits[Number(el.dataset.hit)];pop.classList.remove('show');document.getElementById('globalSearch').value='';if(item&&item.fn)item.fn()};
- });
+ pop.querySelectorAll('[data-hit]').forEach(el=>el.onclick=()=>{const item=hits[Number(el.dataset.hit)];pop.classList.remove('show');document.getElementById('globalSearch').value='';if(item&&item.fn)item.fn()});
 }
 
 function render(){
  applyLayout();
  const c=document.getElementById('content');
- const titles={dashboard:'LEITSTELLE',timetable:'STUNDENPLAN',subjects:'FACHREGISTER',lessons:'UNTERRICHTSPROTOKOLL',tasks:'AUFGABENVERWALTUNG',learning:'LERNLABOR',exams:'PRÜFUNGSÜBERSICHT',reports:'BERICHTSWESEN',archive:'ARCHIV',settings:'SYSTEMKONFIGURATION'};
+ const titles={dashboard:'LEITSTELLE',timetable:'STUNDENPLAN',worldmap:'FÄCHER-WELTKARTE',subjects:'FACHREGISTER',lessons:'UNTERRICHTSPROTOKOLL',tasks:'AUFGABENVERWALTUNG',learning:'LERNLABOR',exams:'PRÜFUNGSÜBERSICHT',reports:'BERICHTSWESEN',archive:'ARCHIV',settings:'SYSTEMKONFIGURATION'};
  document.getElementById('crumb').textContent='COMMAND CENTER / '+titles[page];
  document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  document.getElementById('sidebar').classList.remove('open');
- const pages={dashboard:dashboardPage,timetable:timetablePage,subjects:subjectsPage,lessons:lessonsPage,tasks:tasksPage,learning:learningPage,exams:examsPage,reports:reportsPage,archive:archivePage,settings:settingsPage};
+ const pages={dashboard:dashboardPage,timetable:timetablePage,worldmap:worldmapPage,subjects:subjectsPage,lessons:lessonsPage,tasks:tasksPage,learning:learningPage,exams:examsPage,reports:reportsPage,archive:archivePage,settings:settingsPage};
  c.innerHTML=pages[page]();wire();
+}
+
+/* WELTKARTE MIT FÄCHERN STATT LÄNDERN */
+function worldmapPage(){
+ const regions=[
+  {code:'MAT',label:'MAT',sub:'Mathematik · D 1.09',path:'M 90,72 L 195,55 L 225,95 L 185,135 L 105,125 Z',tx:152,ty:95},
+  {code:'DEU',label:'DEU',sub:'Deutsch · D 1.09',path:'M 245,62 L 365,52 L 385,98 L 340,132 L 255,118 Z',tx:312,ty:92},
+  {code:'INF',label:'INF',sub:'Informatik · D 3.06',path:'M 410,60 L 560,55 L 585,105 L 530,140 L 420,122 Z',tx:492,ty:96},
+  {code:'BWL',label:'BWL',sub:'BWL · D 1.09',path:'M 610,65 L 755,62 L 775,112 L 710,145 L 620,125 Z',tx:688,ty:102},
+  {code:'REWE',label:'REWE',sub:'Rechnungswesen · D 1.09',path:'M 110,165 L 235,155 L 255,215 L 195,255 L 120,235 Z',tx:182,ty:205},
+  {code:'LIF',label:'LIF',sub:'Lernfeld · E 1.01',path:'M 285,158 L 465,152 L 495,220 L 430,268 L 295,248 Z',tx:388,ty:208},
+  {code:'FSP_ENG',label:'FSP_ENG',sub:'Englisch · D 1.09',path:'M 525,162 L 665,158 L 685,218 L 620,255 L 535,232 Z',tx:602,ty:206},
+  {code:'FSP_FRZ',label:'FSP_FRZ',sub:'Französisch · E 1.04',path:'M 705,168 L 810,175 L 820,238 L 755,262 L 705,230 Z',tx:760,ty:218},
+  {code:'SOA',label:'SOA',sub:'Sozialkunde · D 3.06',path:'M 215,282 L 375,278 L 395,332 L 315,352 L 225,335 Z',tx:302,ty:316},
+  {code:'REL',label:'REL',sub:'Religion · A -1.05',path:'M 435,285 L 615,282 L 635,334 L 545,354 L 445,336 Z',tx:532,ty:318}
+ ];
+ const findSubByCode=(code)=>db.subjects.find(s=>s.name.toUpperCase()===code.toUpperCase());
+
+ return head('INTERAKTIVE KONTINENTE · FACH-ATLAS','Fächer-Weltkarte','Statt Ländern bilden die Regionen deine Fächer – tippe auf ein Feld, um die Fachakte zu öffnen.')+
+ `<section class="card section">
+  <div class="sectionhead"><h2>WELTKARTE DER FÄCHER · 5 WFOSWI 11.1</h2><small>KLICKEN ZUM ÖFFNEN</small></div>
+  <div class="worldmap-box">
+   <svg viewBox="0 0 900 380" class="worldmap-svg" role="img" aria-label="Fächer-Weltkarte">
+    <g opacity="0.22" stroke="currentColor" stroke-width="1">
+     <line x1="0" y1="95" x2="900" y2="95"/><line x1="0" y1="190" x2="900" y2="190"/><line x1="0" y1="285" x2="900" y2="285"/>
+     <line x1="180" y1="0" x2="180" y2="380"/><line x1="360" y1="0" x2="360" y2="380"/><line x1="540" y1="0" x2="540" y2="380"/><line x1="720" y1="0" x2="720" y2="380"/>
+    </g>
+    ${regions.map(reg=>{
+      const sub=findSubByCode(reg.code);
+      const countLessons=sub?db.lessons.filter(l=>l.subject===sub.id).length:0;
+      const countTasks=sub?db.tasks.filter(t=>t.subject===sub.id&&t.status!=='Erledigt').length:0;
+      const infoLine=`${reg.sub}${countTasks?` · ${countTasks} offen`:countLessons?` · ${countLessons} Einträge`:''}`;
+      return `<g class="continent-group" data-mapcode="${esc(reg.code)}">
+       <path d="${reg.path}" class="continent-shape"/>
+       <text x="${reg.tx}" y="${reg.ty-4}" text-anchor="middle" class="continent-label">${esc(reg.label)}</text>
+       <text x="${reg.tx}" y="${reg.ty+13}" text-anchor="middle" class="continent-sub">${esc(infoLine)}</text>
+      </g>`;
+    }).join('')}
+   </svg>
+   <div class="map-legend">
+    ${db.subjects.map(s=>`<button type="button" class="map-chip" data-action="viewSubject" data-id="${esc(s.id)}">
+     <div><strong>${esc(s.name)}</strong><div class="itemmeta">${esc(s.teacher||'—')} · Raum ${esc(s.room||'—')}</div></div>
+     <span class="badge">${db.tasks.filter(t=>t.subject===s.id&&t.status!=='Erledigt').length} AUFG.</span>
+    </button>`).join('')}
+   </div>
+  </div>
+ </section>`;
 }
 
 function dashboardPage(){
@@ -671,8 +677,10 @@ function dashboardPage(){
  const wd=todayWeekday();
  const kw=getCalendarWeek(),curAB=currentWeekAB();
  const todayPlan=sortSlots(db.timetable.filter(x=>x.day===wd&&slotMatchesWeek(x)));
+ const isPraktikumDay=(wd==='Donnerstag'||wd==='Freitag');
  const who=[db.label,db.prefs.userName,db.prefs.schoolClass].filter(Boolean).join(' · ');
- return head('NORTHSTAR COMMAND · IPAD 9','Leitstelle',who?`${who} · KW ${kw} (${curAB}-Woche)`:`Zentrale Übersicht · KW ${kw} (${curAB}-Woche)`,btn('＋ Unterrichtseintrag','newLesson',true)+btn('＋ Stunde planen','newSlot'))+
+
+ return head('NORTHSTAR COMMAND · 5 WFOSWI 11.1','Leitstelle',who?`${who} · KW ${kw} (${curAB}-Woche)`:`Zentrale Übersicht · KW ${kw} (${curAB}-Woche)`,btn('＋ Unterrichtseintrag','newLesson',true)+btn('＋ Stunde planen','newSlot')+btn('◎ Fächer-Weltkarte','goWorldmap'))+
  `<div class="grid stats">${stat('Aktive Fachakten',db.subjects.filter(x=>x.active).length,'Klicken zum Öffnen →','subjects')}${stat('Offene Aufgaben',open,'Klicken zum Öffnen →','tasks')}${stat('Lernvorgänge',unclear,'Klicken zum Öffnen →','learning')}${stat('Fokuszeit (Min.)',Number(db.focusMinutes)||0,`${exams} anstehende Prüfungen →`,'exams')}</div>
  <div class="grid two">
   <section class="card section">
@@ -684,10 +692,10 @@ function dashboardPage(){
      const s=subjectObj(slot.subject);
      const wkBadge=slot.week&&slot.week!=='ALL'?` · ${esc(slot.week)}-Woche`:'';
      return `<div class="rowitem click" data-action="viewSubject" data-id="${esc(slot.subject)}">
-      <div><div class="itemtitle">${slot.period?esc(slot.period)+'. Std · ':''}${esc(subjectName(slot.subject))}${wkBadge}</div><div class="itemmeta">${esc(slot.time||'Zeit offen')} ${slot.room||s?.room?'· Raum '+esc(slot.room||s.room):''} ${slot.note?'· '+esc(slot.note):''}</div></div>
+      <div><div class="itemtitle">${slot.period?esc(slot.period)+'. Std · ':''}${esc(subjectName(slot.subject))}${wkBadge}</div><div class="itemmeta">${esc(slot.time||'Zeit offen')} ${slot.room||s?.room?'· Raum '+esc(slot.room||s.room):''} ${s?.teacher?'· '+esc(s.teacher):''}</div></div>
       <div class="actions">${smBtn('Fachakte öffnen','viewSubject',slot.subject)}</div>
      </div>`;
-   }).join(''):empty(`Für ${wd} (${activeWeekAB()}-Woche) sind keine Stunden eingetragen.`)}
+   }).join(''):empty(isPraktikumDay?`Heute ist ${wd} – Praktikum (kein Schulunterricht eingetragen).`:`Für ${wd} sind keine Stunden eingetragen.`)}
   </section>
   <section class="card section">
    <div class="sectionhead">
@@ -710,26 +718,27 @@ function dashboardPage(){
   <section class="card section"><div class="sectionhead"><h2>SCHNELLNAVIGATION</h2><small>ALLE BEREICHE</small></div>
    <div class="grid three">
     <button type="button" class="btn" data-goto="timetable">⊞ Stundenplan</button>
+    <button type="button" class="btn" data-goto="worldmap">◎ Weltkarte</button>
     <button type="button" class="btn" data-goto="subjects">▤ Fachakten</button>
     <button type="button" class="btn" data-goto="lessons">◷ Unterricht</button>
     <button type="button" class="btn" data-goto="tasks">☷ Aufgaben</button>
-    <button type="button" class="btn" data-goto="learning">⌕ Lernlabor</button>
     <button type="button" class="btn" data-goto="reports">▥ Berichte / PDF</button>
    </div>
-   <div class="notice" style="margin-top:12px">Aktives Profil: <strong>${esc(db.label)}</strong> · KW ${kw} (${curAB}-Woche).</div>
+   <div class="notice" style="margin-top:12px">Klasse <strong>5 WFOSWI 11.1</strong> · Do & Fr frei (Praktikum) · KW ${kw} (${curAB}-Woche).</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · IPAD 9 EDITION · VERSION 1.8.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 1.9.0</footer>`;
 }
 
 function timetablePage(){
  const wd=todayWeekday(),kw=getCalendarWeek(),curAB=currentWeekAB();
  const wBtn=(mode,label)=>`<button type="button" class="btn sm ${weekFilter===mode?'primary':'ghost'}" data-weekfilter="${mode}">${label}</button>`;
- return head('WOCHENPLANUNG · REGISTER 00','Stundenplan',`Aktuell: KW ${kw} (${curAB}-Woche) · Wähle A/B-Woche oder Alle zum Bearbeiten.`,
+ return head('WOCHENPLANUNG · 5 WFOSWI 11.1','Stundenplan',`Do & Fr sind frei (Praktikum) · Aktuell: KW ${kw} (${curAB}-Woche).`,
   wBtn('auto',`Aktuell (${curAB})`) + wBtn('A','A-Woche') + wBtn('B','B-Woche') + wBtn('ALL','Alle') +
-  btn('＋ Stunde hinzufügen','newSlot',true) + btn('⇩ Stundenplan (PDF)','timetablePdf')
+  btn('＋ Stunde hinzufügen','newSlot',true) + btn('↻ Plan neu laden','reloadSchoolPlan') + btn('⇩ Stundenplan (PDF)','timetablePdf')
  )+
  `<div class="daysgrid">${DAYS.map(day=>{
    const slots=sortSlots(db.timetable.filter(x=>x.day===day&&slotMatchesWeek(x)));
+   const isPraktikum=(day==='Donnerstag'||day==='Freitag');
    return `<section class="daycard ${day===wd?'today':''}">
     <div class="dayhead">
      <h3>${day.toUpperCase()} ${day===wd?'· HEUTE':''}</h3>
@@ -756,12 +765,12 @@ function timetablePage(){
         ${smBtn('Löschen','deleteSlot',slot.id,'danger')}
        </div>
       </div>`;
-    }).join(''):`<div class="empty" style="padding:16px 8px">Keine Stunden eingetragen.</div>`}
+    }).join(''):`<div class="empty" style="padding:16px 8px">${isPraktikum?'Praktikum (kein Unterricht)':'Keine Stunden eingetragen.'}</div>`}
    </section>`;
  }).join('')}</div>`;
 }
 
-function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
+function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ Weltkarte','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
 function subjectRows(arr){return arr.map(s=>`<tr><td class="mono">${esc(s.id)}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.teacher||'—')}</td><td>${esc(s.room||'—')}</td><td>${badge(s.active?'Aktiv':'Archiviert')}</td><td><div class="actions">${smBtn('Akte öffnen','viewSubject',s.id,'primary')}${smBtn('Bearbeiten','editSubject',s.id)}${smBtn('PDF','pdfSubject',s.id)}${smBtn('Löschen','deleteSubject',s.id,'danger')}</div></td></tr>`).join('')||`<tr><td colspan="6">${empty('Keine Fachakten gefunden.')}</td></tr>`}
 
 function lessonsPage(){return head('DOKUMENTATION · REGISTER 02','Unterrichtsprotokoll','Unterrichtseinträge komplett ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Unterricht dokumentieren','newLesson',true))+`<div class="card section"><div class="toolbar"><input id="lessonSearch" placeholder="Nach Fach, Thema oder Inhalt suchen …"></div><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>DATUM / ZEIT</th><th>FACH</th><th>THEMA & INHALT</th><th>HAUSAUFGABE</th><th>AKTION</th></tr></thead><tbody id="lessonRows">${lessonRows(db.lessons)}</tbody></table></div></div>`}
@@ -803,7 +812,7 @@ function settingsPage(){
  const fontOpts=Object.entries(FONTS).map(([k,f])=>`<option value="${k}" ${p.fontFamily===k?'selected':''}>${esc(f.label)}</option>`).join('');
  const weightOpts=[['300','Leicht (300)'],['400','Normal (400)'],['500','Mittel (500)'],['600','Halbfett (600)'],['700','Fett (700)'],['800','Extra Fett (800)']].map(([v,l])=>`<option value="${v}" ${String(p.fontWeight)===v?'selected':''}>${l}</option>`).join('');
 
- return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Profile wechseln, Schriftart & Dicke einstellen, Farben wählen und iPad-9-Layout anpassen.')+
+ return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Seitenleiste fixiert links · Schrift passt sich automatisch an.')+
  `<section class="card section" style="margin-bottom:12px">
   <div class="sectionhead"><h2>PROFILE WECHSELN & BENENNEN</h2><small>2 GETRENNTE PROFILE</small></div>
   <div class="profilebar">
@@ -817,7 +826,7 @@ function settingsPage(){
    </button>
   </div>
   <div class="formgrid">
-   <div class="field"><label>Name für Profil 1</label><input id="prefP1Label" value="${esc(p1.label||'Profil 1 · Schule')}"></div>
+   <div class="field"><label>Name für Profil 1</label><input id="prefP1Label" value="${esc(p1.label||'Profil 1 · Schule (5 WFOSWI 11.1)')}"></div>
    <div class="field"><label>Name für Profil 2</label><input id="prefP2Label" value="${esc(p2.label||'Profil 2 · Bereich 2')}"></div>
   </div>
   <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
@@ -828,13 +837,13 @@ function settingsPage(){
   <div class="formgrid">
    <div class="field"><label>Schriftart</label><select id="prefFontFamily">${fontOpts}</select></div>
    <div class="field"><label>Schriftdicke (Gewicht)</label><select id="prefFontWeight">${weightOpts}</select></div>
-   <div class="field"><label>Schriftgröße: <span id="fontSizeVal">${Number(p.fontSize)||14}px</span></label><input type="range" min="12" max="18" step="1" id="prefFontSize" value="${Number(p.fontSize)||14}"></div>
+   <div class="field"><label>Schriftgröße: <span id="fontSizeVal">${Number(p.fontSize)||14}px</span></label><input type="range" min="12" max="19" step="1" id="prefFontSize" value="${Number(p.fontSize)||14}"></div>
    <div class="field"><label>Ecken-Rundung: <span id="radiusVal">${Number(p.radius)??9}px</span></label><input type="range" min="0" max="18" step="1" id="prefRadius" value="${Number(p.radius)??9}"></div>
   </div>
   <div class="formgrid">
-   <label class="checkrow"><input type="checkbox" id="prefCompact" ${p.compact?'checked':''}><span>Kompakt-Modus (mehr Inhalt auf dem iPad 9)</span></label>
-   <label class="checkrow"><input type="checkbox" id="prefGlow" ${p.glow?'checked':''}><span>Karten- & Button-Glow aktivieren</span></label>
-   <label class="checkrow full"><input type="checkbox" id="prefConfetti" ${p.confetti?'checked':''}><span>Konfetti-Effekt beim Erledigen von Aufgaben & Fokus-Sessions</span></label>
+   <label class="checkrow"><input type="checkbox" id="prefCompact" ${p.compact?'checked':''}><span>Kompakt-Modus</span></label>
+   <label class="checkrow"><input type="checkbox" id="prefGlow" ${p.glow?'checked':''}><span>Karten- & Button-Glow</span></label>
+   <label class="checkrow full"><input type="checkbox" id="prefConfetti" ${p.confetti?'checked':''}><span>Konfetti-Effekt beim Erledigen</span></label>
   </div>
   <div class="actions">${btn('Stil & Schrift speichern','savePrefs',true)}</div>
  </section>
@@ -853,30 +862,28 @@ function settingsPage(){
 
  <div class="grid two">
   <section class="card section">
-   <div class="sectionhead"><h2>IPAD 9 NAVIGATION & DOCK</h2><small>ANZEIGE</small></div>
-   <div class="field"><label>Leisten-Position</label><select id="prefNavMode"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste (Links)</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Unteres Dock</option></select></div>
-   <div class="field"><label>iPad / Tablet (≤ 850px)</label><select id="prefAutoDock"><option value="1" ${p.autoDockMobile?'selected':''}>Automatisch als unteres Dock anzeigen</option><option value="0" ${!p.autoDockMobile?'selected':''}>Auswahl oben beibehalten</option></select></div>
-   <div class="field"><label>Startansicht beim Öffnen</label><select id="prefStartPage"><option value="dashboard" ${p.startPage==='dashboard'?'selected':''}>Leitstelle</option><option value="timetable" ${p.startPage==='timetable'?'selected':''}>Stundenplan</option><option value="subjects" ${p.startPage==='subjects'?'selected':''}>Fachakten</option><option value="lessons" ${p.startPage==='lessons'?'selected':''}>Unterrichtsprotokoll</option><option value="tasks" ${p.startPage==='tasks'?'selected':''}>Aufgabenverwaltung</option><option value="learning" ${p.startPage==='learning'?'selected':''}>Lernlabor</option><option value="exams" ${p.startPage==='exams'?'selected':''}>Prüfungsübersicht</option></select></div>
-   <div class="field"><label>GoodNotes-Ziel-URL (Dock-Button)</label><input id="prefGoodnotesUrl" placeholder="z. B. shortcuts://run-shortcut?name=OpenGoodNotes" value="${esc(p.goodnotesUrl||'')}"></div>
+   <div class="sectionhead"><h2>NAVIGATION & DOCK</h2><small>ANZEIGE</small></div>
+   <div class="field"><label>Leisten-Position</label><select id="prefNavMode"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste (Links fixiert)</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Unteres Dock</option></select></div>
+   <div class="field"><label>Kleine Bildschirme (≤ 680px)</label><select id="prefAutoDock"><option value="0" ${!p.autoDockMobile?'selected':''}>Seitenleiste beibehalten</option><option value="1" ${p.autoDockMobile?'selected':''}>Als unteres Dock anzeigen</option></select></div>
+   <div class="field"><label>Startansicht beim Öffnen</label><select id="prefStartPage"><option value="dashboard" ${p.startPage==='dashboard'?'selected':''}>Leitstelle</option><option value="timetable" ${p.startPage==='timetable'?'selected':''}>Stundenplan</option><option value="worldmap" ${p.startPage==='worldmap'?'selected':''}>Fächer-Weltkarte</option><option value="subjects" ${p.startPage==='subjects'?'selected':''}>Fachakten</option><option value="lessons" ${p.startPage==='lessons'?'selected':''}>Unterrichtsprotokoll</option><option value="tasks" ${p.startPage==='tasks'?'selected':''}>Aufgabenverwaltung</option><option value="learning" ${p.startPage==='learning'?'selected':''}>Lernlabor</option><option value="exams" ${p.startPage==='exams'?'selected':''}>Prüfungsübersicht</option></select></div>
+   <div class="field"><label>GoodNotes-Ziel-URL</label><input id="prefGoodnotesUrl" value="${esc(p.goodnotesUrl||'')}"></div>
   </section>
   <section class="card section">
    <div class="sectionhead"><h2>PROFIL-INFOS (FÜR PDF)</h2><small>KOPFZEILE</small></div>
-   <div class="field"><label>Name</label><input id="prefUserName" placeholder="z. B. Abdullah" value="${esc(p.userName)}"></div>
-   <div class="field"><label>Bereich / Klasse / Jahrgang</label><input id="prefSchoolClass" placeholder="z. B. FOS / BBZ" value="${esc(p.schoolClass)}"></div>
+   <div class="field"><label>Name</label><input id="prefUserName" value="${esc(p.userName)}"></div>
+   <div class="field"><label>Klasse / Gruppe</label><input id="prefSchoolClass" value="${esc(p.schoolClass)}"></div>
    <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
   </section>
  </div>
  <div class="grid two" style="margin-top:12px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>1.8.0 · IPAD 9</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>1.9.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
 
 function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern'){
- document.getElementById('modalTitle').textContent=title;
- document.getElementById('modalBody').innerHTML=body;
- modalSave=save;
+ document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;modalSave=save;
  const foot=document.getElementById('modalFoot');
  foot.innerHTML=extraFoot+`<button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">${esc(saveLabel)}</button>`;
  document.getElementById('cancelModal').onclick=closeModal;
@@ -888,23 +895,16 @@ function field(label,name,placeholder='',type='text',value=''){return `<div clas
 function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options}</select></div>`}
 function textareaField(label,name,placeholder='',value=''){return `<div class="field full"><label>${label}</label><textarea name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`}
 function optList(items,sel){return items.map(v=>`<option ${v===sel?'selected':''}>${v}</option>`).join('')}
-function formData(){
- const f=document.getElementById('modalBody').querySelector('form');
- if(!f)return {};
- const obj=Object.fromEntries(new FormData(f));
- f.querySelectorAll('input[type="checkbox"]').forEach(cb=>{obj[cb.name]=cb.checked;});
- return obj;
-}
+function formData(){const f=document.getElementById('modalBody').querySelector('form');if(!f)return {};const obj=Object.fromEntries(new FormData(f));f.querySelectorAll('input[type="checkbox"]').forEach(cb=>{obj[cb.name]=cb.checked});return obj}
 
 function weekSelect(sel='ALL'){return [['ALL','Alle Wochen (A & B)'],['A','Nur A-Woche'],['B','Nur B-Woche']].map(([val,lbl])=>`<option value="${val}" ${val===sel?'selected':''}>${lbl}</option>`).join('')}
 function newSlot(defaultDay='Montag'){
  const defaultWk=weekFilter==='A'||weekFilter==='B'?weekFilter:'ALL';
- openModal('STUNDENPLAN · NEUE STUNDE',`<form><div class="formgrid">${selectField('Wochentag *','day',optList(DAYS,defaultDay))}${selectField('Fach *','subject',subjectSelect())}${field('Stunde (Nr.)','period','z. B. 1','number','1')}${field('Uhrzeit','time','z. B. 08:00 - 08:45')}${selectField('Wochenrhythmus','week',weekSelect(defaultWk))}${field('Raum (optional)','room','Überschreibt Standardraum')}${field('Notiz (optional)','note','z. B. Labor / Gruppe')}</div></form>`,d=>{
+ openModal('STUNDENPLAN · NEUE STUNDE',`<form><div class="formgrid">${selectField('Wochentag *','day',optList(DAYS,defaultDay))}${selectField('Fach *','subject',subjectSelect())}${field('Stunde (Nr.)','period','z. B. 1','number','1')}${field('Uhrzeit','time','z. B. 07:30 - 08:15')}${selectField('Wochenrhythmus','week',weekSelect(defaultWk))}${field('Raum (optional)','room','Überschreibt Standardraum')}${field('Notiz (optional)','note','z. B. Lehrkraft / Gruppe')}</div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
   const id=nextId('NS-STD',db.timetable);
   db.timetable.push({id,day:d.day,subject:d.subject,period:d.period||'',time:d.time||'',week:d.week||'ALL',room:d.room||'',note:d.note||''});
-  log('Stundenplan ergänzt',`${d.day} · ${subjectName(d.subject)} (${d.week||'ALL'})`);
-  persist();closeModal();render();
+  log('Stundenplan ergänzt',`${d.day} · ${subjectName(d.subject)}`);persist();closeModal();render();
  });
 }
 function editSlot(id){
@@ -920,7 +920,7 @@ function deleteSlot(id){
  db.timetable=db.timetable.filter(i=>i.id!==id);log('Stunde gelöscht',`${x.day} · ${subjectName(x.subject)}`);persist();render();
 }
 
-function newSubject(){openModal('NEUE FACHAKTE · STAMMDATEN',`<form><div class="notice">Das System vergibt beim Speichern automatisch die nächste freie Fachnummer.</div><div class="formgrid">${field('Fachname *','name','z. B. BWL')}${field('Lehrkraft / Ansprechpartner','teacher','Name eintragen')}${field('Raum / Ort','room','z. B. B204')}${field('Zeit / Plan-Info','schedule','z. B. Mo 1./2. Std')}${textareaField('Bemerkungen','notes','Zusätzliche Informationen')}</div></form>`,d=>{if(!d.name?.trim())return alert('Bitte einen Fachnamen eingeben.');const id=nextId('NS-FACH',db.subjects);db.subjects.push({id,name:d.name.trim(),teacher:d.teacher||'',room:d.room||'',schedule:d.schedule||'',notes:d.notes||'',active:true});log('Fachakte angelegt',`${id} · ${d.name.trim()}`);closeModal();render()})}
+function newSubject(){openModal('NEUE FACHAKTE · STAMMDATEN',`<form><div class="notice">Das System vergibt beim Speichern automatisch die nächste freie Fachnummer.</div><div class="formgrid">${field('Fachname *','name','z. B. MAT')}${field('Lehrkraft / Ansprechpartner','teacher','Name eintragen')}${field('Raum / Ort','room','z. B. D 1.09')}${field('Zeit / Plan-Info','schedule','z. B. Mo 1.–2. Std')}${textareaField('Bemerkungen','notes','Zusätzliche Informationen')}</div></form>`,d=>{if(!d.name?.trim())return alert('Bitte einen Fachnamen eingeben.');const id=nextId('NS-FACH',db.subjects);db.subjects.push({id,name:d.name.trim(),teacher:d.teacher||'',room:d.room||'',schedule:d.schedule||'',notes:d.notes||'',active:true});log('Fachakte angelegt',`${id} · ${d.name.trim()}`);closeModal();render()})}
 function editSubject(id){
  const s=db.subjects.find(x=>x.id===id);if(!s)return;
  openModal('FACHAKTE BEARBEITEN · '+s.id,`<form><div class="formgrid">${field('Fachname *','name','','text',s.name)}${field('Lehrkraft / Ansprechpartner','teacher','','text',s.teacher||'')}${field('Raum / Ort','room','','text',s.room||'')}${field('Zeit / Plan-Info','schedule','','text',s.schedule||'')}${selectField('Status','active',`<option value="1" ${s.active?'selected':''}>Aktiv</option><option value="0" ${!s.active?'selected':''}>Archiviert</option>`)}${textareaField('Bemerkungen','notes','','text',s.notes||'')}</div></form>`,d=>{
@@ -936,9 +936,9 @@ function viewSubject(id){
   'KOMPLETTE FACHAKTE · '+s.name.toUpperCase(),
   `<div class="notice"><strong>${esc(s.id)}</strong> · ${esc(db.label)} · Status: ${s.active?'AKTIV':'ARCHIVIERT'}</div>
    <div class="kv"><span>Fachbezeichnung</span><strong>${esc(s.name)}</strong></div>
-   <div class="kv"><span>Lehrkraft / Kontakt</span>${esc(s.teacher||'Nicht eingetragen')}</div>
+   <div class="kv"><span>Lehrkraft</span>${esc(s.teacher||'Nicht eingetragen')}</div>
    <div class="kv"><span>Standard-Raum</span>${esc(s.room||'Nicht eingetragen')}</div>
-   <div class="kv"><span>Stundenplan-Zeiten</span>${slots.length?slots.map(sl=>`${esc(sl.day)} (${sl.period?sl.period+'. Std ':''}${esc(sl.time||'')}${sl.week&&sl.week!=='ALL'?' · '+sl.week:''})`).join(', '):esc(s.schedule||'Keine Stunden eingetragen')}</div>
+   <div class="kv"><span>Stundenplan</span>${slots.length?slots.map(sl=>`${esc(sl.day)} (${sl.period?sl.period+'. Std ':''}${esc(sl.time||'')})`).join(', '):esc(s.schedule||'Keine Stunden eingetragen')}</div>
    ${s.notes?`<div class="detailbox">${esc(s.notes)}</div>`:''}
    <div class="dossiersec"><h4><span>Unterrichtsprotokolle (${lessons.length})</span><button type="button" class="btn sm" id="addLessonForSub">＋ Protokoll</button></h4>${lessons.length?lessons.map(l=>`<div class="minirow click" data-sublesson="${esc(l.id)}"><div><strong>${esc(l.date)}</strong> · ${esc(l.topic||'Ohne Thema')}<div class="itemmeta">${esc((l.content||'').slice(0,95))}</div></div><span class="mono">Öffnen →</span></div>`).join(''):'<div class="itemmeta">Noch keine Unterrichtseinträge zu diesem Fach.</div>'}</div>
    <div class="dossiersec"><h4><span>Aufgaben (${tasks.length})</span><button type="button" class="btn sm" id="addTaskForSub">＋ Aufgabe</button></h4>${tasks.length?tasks.map(t=>`<div class="minirow click" data-subtask="${esc(t.id)}"><div><strong>${esc(t.title)}</strong><div class="itemmeta">Fällig: ${esc(t.due||'—')} · Priorität: ${esc(t.priority)}</div></div>${badge(t.status)}</div>`).join(''):'<div class="itemmeta">Keine Aufgaben zu diesem Fach.</div>'}</div>
@@ -963,13 +963,11 @@ function viewSubject(id){
 
 function createTaskFromHomework(subjectId,homeworkText,topicText){
  const hw=(homeworkText||'').trim();if(!hw)return;
- const tid=nextId('NS-AFG',db.tasks);
- const title=hw.length>80?hw.slice(0,77)+'…':hw;
+ const tid=nextId('NS-AFG',db.tasks);const title=hw.length>80?hw.slice(0,77)+'…':hw;
  const note=topicText?`Aus Unterricht: ${topicText}`:'Aus Unterrichtsprotokoll übernommen';
  db.tasks.unshift({id:tid,title,subject:subjectId||'',due:'',priority:'Normal',status:'Offen',note});
  log('Hausaufgabe als Aufgabe angelegt',`${tid} · ${title}`);
 }
-
 function newLesson(preSub=''){
  openModal('UNTERRICHTSPROTOKOLL · NEUER VORGANG',`<form><div class="notice">Der Unterrichtseintrag erhält eine automatische Vorgangsnummer und wird mit der gewählten Fachakte verknüpft.</div><div class="formgrid">${selectField('Fach *','subject',subjectSelect(preSub))}${field('Datum','date','','date',today())}${field('Uhrzeit','time','','time')}${field('Thema / Unterrichtsinhalt','topic','Thema der Stunde')}${textareaField('Was haben wir gemacht?','content','Inhalte und Ablauf der Stunde')}${textareaField('Was kommt als Nächstes?','next','Ausblick')}${textareaField('Hausaufgaben','homework','Aufgabe und Seite / Nummer')}<label class="checkrow full"><input type="checkbox" name="createTask" checked><span>Hausaufgabe automatisch als offene Aufgabe anlegen</span></label></div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
@@ -1001,32 +999,26 @@ function viewLesson(id){
 
 function newTask(preSub=''){openModal('AUFGABENVERWALTUNG · NEUER VORGANG',`<form><div class="formgrid">${field('Aufgabe *','title','z. B. Übungsblatt bearbeiten')}${selectField('Fach','subject',subjectSelect(preSub))}${field('Fällig am','due','','date')}${selectField('Priorität','priority','<option>Normal</option><option>Hoch</option><option>Niedrig</option>')}${selectField('Status','status','<option>Offen</option><option>In Bearbeitung</option><option>Erledigt</option>')}${textareaField('Notiz','note','Weitere Angaben')}</div></form>`,d=>{if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');const id=nextId('NS-AFG',db.tasks);db.tasks.unshift({id,...d});log('Aufgabe angelegt',`${id} · ${d.title.trim()}`);if(d.status==='Erledigt')triggerConfetti();closeModal();render()})}
 function editTask(id){
- const x=db.tasks.find(i=>i.id===id);if(!x)return;
- const prev=x.status;
+ const x=db.tasks.find(i=>i.id===id);if(!x)return;const prev=x.status;
  openModal('AUFGABE BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Aufgabe *','title','','text',x.title)}${selectField('Fach','subject',subjectSelect(x.subject))}${field('Fällig am','due','','date',x.due||'')}${selectField('Priorität','priority',optList(['Normal','Hoch','Niedrig'],x.priority))}${selectField('Status','status',optList(['Offen','In Bearbeitung','Erledigt'],x.status))}${textareaField('Notiz','note','','text',x.note||'')}</div></form>`,d=>{
-  if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');
-  Object.assign(x,d);x.title=d.title.trim();
+  if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');Object.assign(x,d);x.title=d.title.trim();
   log('Aufgabe bearbeitet',`${x.id} · ${x.title}`);persist();closeModal();render();
   if(prev!=='Erledigt'&&x.status==='Erledigt')triggerConfetti();
  },'','Änderungen speichern');
 }
-
 function newLearning(preSub=''){openModal('LERNLABOR · NEUER LERNVORGANG',`<form><div class="formgrid">${field('Lernthema *','topic','z. B. Kurvendiskussion')}${selectField('Fach','subject',subjectSelect(preSub))}${selectField('Verständnis','understanding','<option>Noch unklar</option><option>Teilweise verstanden</option><option>Sicher</option>')}${selectField('Status','status','<option>Offen</option><option>In Arbeit</option><option>Beherrscht</option>')}${textareaField('Was habe ich nicht verstanden?','unclear','Beschreibe die Schwierigkeit')}${textareaField('Was muss ich üben?','practice','Übungsbedarf')}${textareaField('Nächster Lernschritt','next','Was machst du als Nächstes?')}</div></form>`,d=>{if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');const id=nextId('NS-LRN',db.learning);db.learning.unshift({id,...d});log('Lernvorgang angelegt',`${id} · ${d.topic.trim()}`);closeModal();render()})}
 function editLearning(id){
  const x=db.learning.find(i=>i.id===id);if(!x)return;
  openModal('LERNVORGANG BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Lernthema *','topic','','text',x.topic)}${selectField('Fach','subject',subjectSelect(x.subject))}${selectField('Verständnis','understanding',optList(['Noch unklar','Teilweise verstanden','Sicher'],x.understanding))}${selectField('Status','status',optList(['Offen','In Arbeit','Beherrscht'],x.status))}${textareaField('Was habe ich nicht verstanden?','unclear','','text',x.unclear||'')}${textareaField('Was muss ich üben?','practice','','text',x.practice||'')}${textareaField('Nächster Lernschritt','next','','text',x.next||'')}</div></form>`,d=>{
-  if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');
-  Object.assign(x,d);x.topic=d.topic.trim();
+  if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');Object.assign(x,d);x.topic=d.topic.trim();
   log('Lernvorgang bearbeitet',`${x.id} · ${x.topic}`);persist();closeModal();render();
  },'','Änderungen speichern');
 }
-
 function newExam(preSub=''){openModal('PRÜFUNGSÜBERSICHT · NEUER TERMIN',`<form><div class="formgrid">${field('Prüfung / Thema *','title','z. B. Klausur Kapitel 3')}${selectField('Fach','subject',subjectSelect(preSub))}${field('Prüfungsdatum','date','','date')}${selectField('Status','status','<option>Geplant</option><option>Geschrieben</option>')}${textareaField('Lernhinweise','note','Was musst du vorbereiten?')}</div></form>`,d=>{if(!d.title?.trim())return alert('Bitte einen Prüfungstitel eingeben.');const id=nextId('NS-PRF',db.exams);db.exams.unshift({id,...d});log('Prüfung eingetragen',`${id} · ${d.title.trim()}`);closeModal();render()})}
 function editExam(id){
  const x=db.exams.find(i=>i.id===id);if(!x)return;
  openModal('PRÜFUNG BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Prüfung / Thema *','title','','text',x.title)}${selectField('Fach','subject',subjectSelect(x.subject))}${field('Prüfungsdatum','date','','date',x.date||'')}${selectField('Status','status',optList(['Geplant','Geschrieben'],x.status))}${textareaField('Lernhinweise','note','','text',x.note||'')}</div></form>`,d=>{
-  if(!d.title?.trim())return alert('Bitte einen Prüfungstitel eingeben.');
-  Object.assign(x,d);x.title=d.title.trim();
+  if(!d.title?.trim())return alert('Bitte einen Prüfungstitel eingeben.');Object.assign(x,d);x.title=d.title.trim();
   log('Prüfung bearbeitet',`${x.id} · ${x.title}`);persist();closeModal();render();
  },'','Änderungen speichern');
 }
@@ -1080,32 +1072,40 @@ function wrapLines(text,max=82){
 }
 function exportTimetablePdf(){
  log('Stundenplan als PDF geöffnet',today());
- const lines=['NORTHSTAR COMMAND - STUNDENPLAN',profileMetaLine(),'--------------------------------------------------------------------------',...DAYS.flatMap(d=>{const sl=sortSlots(db.timetable.filter(x=>x.day===d));return ['',d.toUpperCase(),...(sl.length?sl.map(x=>`  ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)} ${x.week&&x.week!=='ALL'?'['+x.week+']':''} ${x.room?'(Raum '+x.room+')':''}`):['  Keine Stunden'])];})];
- openPdfPreview(`NORTHSTAR_Stundenplan_${today()}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · WOCHENPLAN</small><h1>Stundenplan</h1></div><small>${esc(profileMetaLine())}</small></div>${DAYS.map(d=>{const sl=sortSlots(db.timetable.filter(x=>x.day===d));return `<div class="pdf-block"><h2>${esc(d)}</h2>${sl.length?sl.map(x=>`<div class="pdf-row"><strong>${x.period?esc(x.period)+'. Std ':''}${esc(x.time||'')}</strong> · ${esc(subjectName(x.subject))} ${x.week&&x.week!=='ALL'?'['+esc(x.week)+'-Woche]':''} ${x.room?'(Raum '+esc(x.room)+')':''} ${x.note?'— '+esc(x.note):''}</div>`).join(''):'<div class="pdf-row">Keine Stunden eingetragen.</div>'}</div>`}).join('')}`,lines);
+ const lines=['NORTHSTAR COMMAND - STUNDENPLAN (5 WFOSWI 11.1)',profileMetaLine(),'--------------------------------------------------------------------------',...DAYS.flatMap(d=>{const sl=sortSlots(db.timetable.filter(x=>x.day===d));return ['',d.toUpperCase(),...(sl.length?sl.map(x=>`  ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)} ${x.room?'(Raum '+x.room+')':''}`):[d==='Donnerstag'||d==='Freitag'?'  Praktikum (frei)':'  Keine Stunden'])];})];
+ openPdfPreview(`NORTHSTAR_Stundenplan_${today()}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · 5 WFOSWI 11.1</small><h1>Stundenplan</h1></div><small>${esc(profileMetaLine())}</small></div>${DAYS.map(d=>{const sl=sortSlots(db.timetable.filter(x=>x.day===d));return `<div class="pdf-block"><h2>${esc(d)}</h2>${sl.length?sl.map(x=>`<div class="pdf-row"><strong>${x.period?esc(x.period)+'. Std ':''}${esc(x.time||'')}</strong> · ${esc(subjectName(x.subject))} ${x.room?'(Raum '+esc(x.room)+')':''} ${x.note?'— '+esc(x.note):''}</div>`).join(''):`<div class="pdf-row">${d==='Donnerstag'||d==='Freitag'?'Praktikum (kein Unterricht)':'Keine Stunden eingetragen.'}</div>`}</div>`}).join('')}`,lines);
 }
 function exportSubjectPdf(id){
  const s=db.subjects.find(x=>x.id===id);if(!s)return;
  const lessons=db.lessons.filter(x=>x.subject===id),tasks=db.tasks.filter(x=>x.subject===id),learning=db.learning.filter(x=>x.subject===id),exams=db.exams.filter(x=>x.subject===id);
  log('Akte als PDF geöffnet',`${s.id} · ${s.name}`);
- const lines=[`NORTHSTAR COMMAND - FACHAKTE: ${s.name} (${s.id})`,profileMetaLine(),'--------------------------------------------------------------------------',`Lehrkraft: ${s.teacher||'-'} | Raum: ${s.room||'-'} | Stundenplan: ${s.schedule||'-'}`,...wrapLines(`Bemerkungen: ${s.notes||'Keine'}`),'',`UNTERRICHTSPROTOKOLL (${lessons.length})`,...(lessons.length?lessons.flatMap(x=>wrapLines(`- ${x.date}: ${x.topic||'Ohne Thema'} | ${x.content||''} ${x.homework?'(HA: '+x.homework+')':''}`)):['Keine Eintraege']),'',`AUFGABEN (${tasks.length})`,...(tasks.length?tasks.flatMap(x=>wrapLines(`- ${x.title} [${x.status}] Faellig: ${x.due||'-'}`)):['Keine Aufgaben']),'',`LERNLABOR (${learning.length})`,...(learning.length?learning.flatMap(x=>wrapLines(`- ${x.topic} [${x.understanding} / ${x.status}]`)):['Keine Lernvorgaenge']),'',`PRUEFUNGEN (${exams.length})`,...(exams.length?exams.flatMap(x=>wrapLines(`- ${x.title} (${x.date||'-'}) [${x.status}]`)):['Keine Pruefungen'])];
- openPdfPreview(`${s.id}_${s.name}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · FACHAKTE</small><h1>${esc(s.name)} (${esc(s.id)})</h1></div><small>${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Stammdaten</h2><div class="pdf-row"><strong>Lehrkraft:</strong> ${esc(s.teacher||'—')} · <strong>Raum:</strong> ${esc(s.room||'—')} · <strong>Stundenplan:</strong> ${esc(s.schedule||'—')}</div><div class="pdf-row"><strong>Bemerkungen:</strong> ${esc(s.notes||'Keine Bemerkungen')}</div></div><div class="pdf-block"><h2>Unterrichtsprotokoll (${lessons.length})</h2>${lessons.length?lessons.map(x=>`<div class="pdf-row"><strong>${esc(x.date)}</strong> · ${esc(x.topic||'Ohne Thema')} — ${esc(x.content||'')} ${x.homework?`(HA: ${esc(x.homework)})`:''}</div>`).join(''):'<div class="pdf-row">Keine Einträge.</div>'}</div><div class="pdf-block"><h2>Aufgaben (${tasks.length})</h2>${tasks.length?tasks.map(x=>`<div class="pdf-row"><strong>${esc(x.title)}</strong> · Status: ${esc(x.status)} · Fällig: ${esc(x.due||'—')}</div>`).join(''):'<div class="pdf-row">Keine Aufgaben.</div>'}</div><div class="pdf-block"><h2>Lernlabor (${learning.length})</h2>${learning.length?learning.map(x=>`<div class="pdf-row"><strong>${esc(x.topic)}</strong> · Verständnis: ${esc(x.understanding)} · Status: ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Lernvorgänge.</div>'}</div><div class="pdf-block"><h2>Prüfungen (${exams.length})</h2>${exams.length?exams.map(x=>`<div class="pdf-row"><strong>${esc(x.title)}</strong> · Datum: ${esc(x.date||'—')} · Status: ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Prüfungen.</div>'}</div>`,lines);
+ const lines=[`NORTHSTAR COMMAND - FACHAKTE: ${s.name} (${s.id})`,profileMetaLine(),'--------------------------------------------------------------------------',`Lehrkraft: ${s.teacher||'-'} | Raum: ${s.room||'-'} | Stundenplan: ${s.schedule||'-'}`,...wrapLines(`Bemerkungen: ${s.notes||'Keine'}`),'',`UNTERRICHTSPROTOKOLL (${lessons.length})`,...(lessons.length?lessons.flatMap(x=>wrapLines(`- ${x.date}: ${x.topic||'Ohne Thema'} | ${x.content||''}`)):['Keine Eintraege']),'',`AUFGABEN (${tasks.length})`,...(tasks.length?tasks.flatMap(x=>wrapLines(`- ${x.title} [${x.status}]`)):['Keine Aufgaben'])];
+ openPdfPreview(`${s.id}_${s.name}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · FACHAKTE</small><h1>${esc(s.name)} (${esc(s.id)})</h1></div><small>${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Stammdaten</h2><div class="pdf-row"><strong>Lehrkraft:</strong> ${esc(s.teacher||'—')} · <strong>Raum:</strong> ${esc(s.room||'—')} · <strong>Stundenplan:</strong> ${esc(s.schedule||'—')}</div><div class="pdf-row"><strong>Bemerkungen:</strong> ${esc(s.notes||'Keine Bemerkungen')}</div></div><div class="pdf-block"><h2>Unterrichtsprotokoll (${lessons.length})</h2>${lessons.length?lessons.map(x=>`<div class="pdf-row"><strong>${esc(x.date)}</strong> · ${esc(x.topic||'Ohne Thema')} — ${esc(x.content||'')}</div>`).join(''):'<div class="pdf-row">Keine Einträge.</div>'}</div><div class="pdf-block"><h2>Aufgaben (${tasks.length})</h2>${tasks.length?tasks.map(x=>`<div class="pdf-row"><strong>${esc(x.title)}</strong> · Status: ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Aufgaben.</div>'}</div>`,lines);
 }
 function exportLessonPdf(id){
  const x=db.lessons.find(i=>i.id===id);if(!x)return;const sub=subjectName(x.subject);
  log('Unterrichtsprotokoll als PDF geöffnet',`${x.id} · ${sub}`);
- const lines=[`NORTHSTAR COMMAND - UNTERRICHTSPROTOKOLL (${x.id})`,profileMetaLine(),'--------------------------------------------------------------------------',`Fach: ${sub} | Datum: ${x.date||'-'} ${x.time||''}`,`Thema: ${x.topic||'Ohne Thema'}`,'','WAS HABEN WIR GEMACHT:',...wrapLines(x.content||'Keine Angaben'),'','WAS KOMMT ALS NAECHSTES:',...wrapLines(x.next||'Keine Angaben'),'','HAUSAUFGABEN:',...wrapLines(x.homework||'Keine Hausaufgaben')];
- openPdfPreview(`${x.id}_${sub}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · UNTERRICHTSPROTOKOLL</small><h1>${esc(sub)} · ${esc(x.topic||'Unterrichtseintrag')}</h1></div><small>${esc(x.id)} · ${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Metadaten</h2><div class="pdf-row"><strong>Datum:</strong> ${esc(x.date||'—')} · <strong>Uhrzeit:</strong> ${esc(x.time||'—')} · <strong>Fach:</strong> ${esc(sub)}</div></div><div class="pdf-block"><h2>Was haben wir gemacht?</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.content||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Was kommt als Nächstes?</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.next||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Hausaufgaben</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.homework||'Keine Hausaufgaben eingetragen.')}</div></div>`,lines);
+ const lines=[`NORTHSTAR COMMAND - UNTERRICHTSPROTOKOLL (${x.id})`,profileMetaLine(),'--------------------------------------------------------------------------',`Fach: ${sub} | Datum: ${x.date||'-'} ${x.time||''}`,`Thema: ${x.topic||'Ohne Thema'}`,'',...wrapLines(x.content||'Keine Angaben')];
+ openPdfPreview(`${x.id}_${sub}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · UNTERRICHTSPROTOKOLL</small><h1>${esc(sub)} · ${esc(x.topic||'Unterrichtseintrag')}</h1></div><small>${esc(x.id)} · ${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Inhalt</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.content||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Ausblick</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.next||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Hausaufgaben</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.homework||'Keine Hausaufgaben eingetragen.')}</div></div>`,lines);
 }
 function exportReportPdf(){
  log('Gesamtbericht als PDF geöffnet',today());
- const lines=[`NORTHSTAR COMMAND - GESAMTBERICHT (${today()})`,profileMetaLine(),'--------------------------------------------------------------------------',`Fachakten: ${db.subjects.length} | Unterricht: ${db.lessons.length} | Aufgaben: ${db.tasks.length} | Lernlabor: ${db.learning.length} | Pruefungen: ${db.exams.length} | Fokuszeit: ${Number(db.focusMinutes)||0} Min.`,'','UNTERRICHTSPROTOKOLL:',...(db.lessons.length?db.lessons.flatMap(x=>wrapLines(`- ${x.id} | ${x.date} | ${subjectName(x.subject)}: ${x.topic||'-'}`)):['Keine Eintraege']),'','AUFGABEN:',...(db.tasks.length?db.tasks.flatMap(x=>wrapLines(`- ${x.id} | ${x.title} (${subjectName(x.subject)}) [${x.status}] Faellig: ${x.due||'-'}`)):['Keine Aufgaben']),'','LERNLABOR:',...(db.learning.length?db.learning.flatMap(x=>wrapLines(`- ${x.id} | ${x.topic} (${subjectName(x.subject)}) [${x.status}]`)):['Keine Lernvorgaenge']),'','PRUEFUNGEN:',...(db.exams.length?db.exams.flatMap(x=>wrapLines(`- ${x.id} | ${x.title} (${subjectName(x.subject)}) Datum: ${x.date||'-'}`)):['Keine Pruefungen'])];
- openPdfPreview(`NORTHSTAR_Bericht_${today()}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · AUSWERTUNG & BERICHT</small><h1>Schulbericht · ${esc(today())}</h1></div><small>${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Kennzahlen</h2><div class="pdf-row">Fachakten: <strong>${db.subjects.length}</strong> · Unterrichtsstunden: <strong>${db.lessons.length}</strong> · Aufgaben: <strong>${db.tasks.length}</strong> · Lernvorgänge: <strong>${db.learning.length}</strong> · Prüfungen: <strong>${db.exams.length}</strong> · Fokuszeit: <strong>${Number(db.focusMinutes)||0} Min.</strong></div></div><div class="pdf-block"><h2>Unterrichtsprotokoll</h2>${db.lessons.length?db.lessons.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.date)} · ${esc(subjectName(x.subject))} · ${esc(x.topic||'—')}</div>`).join(''):'<div class="pdf-row">Keine Einträge.</div>'}</div><div class="pdf-block"><h2>Aufgaben</h2>${db.tasks.length?db.tasks.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.title)} · ${esc(subjectName(x.subject))} · ${esc(x.status)} (${esc(x.due||'ohne Frist')})</div>`).join(''):'<div class="pdf-row">Keine Aufgaben.</div>'}</div><div class="pdf-block"><h2>Lernlabor</h2>${db.learning.length?db.learning.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.topic)} · ${esc(subjectName(x.subject))} · ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Lernvorgänge.</div>'}</div><div class="pdf-block"><h2>Prüfungen</h2>${db.exams.length?db.exams.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.title)} · ${esc(subjectName(x.subject))} · ${esc(x.date||'—')}</div>`).join(''):'<div class="pdf-row">Keine Prüfungen.</div>'}</div>`,lines);
+ const lines=[`NORTHSTAR COMMAND - GESAMTBERICHT (${today()})`,profileMetaLine(),'--------------------------------------------------------------------------',`Fachakten: ${db.subjects.length} | Unterricht: ${db.lessons.length} | Aufgaben: ${db.tasks.length} | Fokuszeit: ${Number(db.focusMinutes)||0} Min.`];
+ openPdfPreview(`NORTHSTAR_Bericht_${today()}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · BERICHT</small><h1>Bericht · ${esc(today())}</h1></div><small>${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Kennzahlen</h2><div class="pdf-row">Fachakten: <strong>${db.subjects.length}</strong> · Unterricht: <strong>${db.lessons.length}</strong> · Aufgaben: <strong>${db.tasks.length}</strong> · Fokuszeit: <strong>${Number(db.focusMinutes)||0} Min.</strong></div></div>`,lines);
 }
 
 function wire(){
  document.querySelectorAll('[data-page]').forEach(b=>{b.onclick=()=>{page=b.dataset.page;render()}});
  document.querySelectorAll('[data-goto]').forEach(el=>{el.onclick=()=>{page=el.dataset.goto;render()}});
  document.querySelectorAll('#content [data-action]').forEach(b=>{b.onclick=e=>{e.stopPropagation();action(b.dataset.action,b.dataset.id)}});
+ document.querySelectorAll('[data-mapcode]').forEach(g=>{
+  g.onclick=()=>{
+   const code=g.dataset.mapcode.toUpperCase();
+   const found=db.subjects.find(s=>s.name.toUpperCase()===code);
+   if(found)viewSubject(found.id);
+   else alert(`Kein Fach mit Kürzel "${code}" angelegt.`);
+  };
+ });
  document.querySelectorAll('[data-weekfilter]').forEach(b=>{b.onclick=()=>{weekFilter=b.dataset.weekfilter;render()}});
  document.querySelectorAll('[data-switchprofile]').forEach(b=>{b.onclick=()=>{captureProfileLabels();switchProfile(b.dataset.switchprofile)}});
  document.querySelectorAll('[data-preset]').forEach(b=>{
@@ -1127,39 +1127,30 @@ function wire(){
   };
  });
  const fontFam=document.getElementById('prefFontFamily');
- if(fontFam)fontFam.onchange=()=>{db.prefs.fontFamily=fontFam.value;persist();applyTheme();};
+ if(fontFam)fontFam.onchange=()=>{db.prefs.fontFamily=fontFam.value;persist();applyTheme()};
  const fontW=document.getElementById('prefFontWeight');
- if(fontW)fontW.onchange=()=>{db.prefs.fontWeight=fontW.value;persist();applyTheme();};
+ if(fontW)fontW.onchange=()=>{db.prefs.fontWeight=fontW.value;persist();applyTheme()};
  const fontS=document.getElementById('prefFontSize');
- if(fontS)fontS.oninput=()=>{
-  db.prefs.fontSize=Number(fontS.value)||14;
-  const lbl=document.getElementById('fontSizeVal');if(lbl)lbl.textContent=db.prefs.fontSize+'px';
-  applyTheme();
- };
+ if(fontS)fontS.oninput=()=>{db.prefs.fontSize=Number(fontS.value)||14;const lbl=document.getElementById('fontSizeVal');if(lbl)lbl.textContent=db.prefs.fontSize+'px';applyTheme()};
  const radS=document.getElementById('prefRadius');
- if(radS)radS.oninput=()=>{
-  db.prefs.radius=Number(radS.value)??9;
-  const lbl=document.getElementById('radiusVal');if(lbl)lbl.textContent=db.prefs.radius+'px';
-  applyTheme();
- };
+ if(radS)radS.oninput=()=>{db.prefs.radius=Number(radS.value)??9;const lbl=document.getElementById('radiusVal');if(lbl)lbl.textContent=db.prefs.radius+'px';applyTheme()};
  const compCb=document.getElementById('prefCompact');
- if(compCb)compCb.onchange=()=>{db.prefs.compact=compCb.checked;persist();applyLayout();};
+ if(compCb)compCb.onchange=()=>{db.prefs.compact=compCb.checked;persist();applyLayout()};
  const glowCb=document.getElementById('prefGlow');
- if(glowCb)glowCb.onchange=()=>{db.prefs.glow=glowCb.checked;persist();applyTheme();};
+ if(glowCb)glowCb.onchange=()=>{db.prefs.glow=glowCb.checked;persist();applyTheme()};
  const confCb=document.getElementById('prefConfetti');
- if(confCb)confCb.onchange=()=>{db.prefs.confetti=confCb.checked;persist();};
+ if(confCb)confCb.onchange=()=>{db.prefs.confetti=confCb.checked;persist()};
 
  const ss=document.getElementById('subjectSearch');if(ss)ss.oninput=()=>{const q=ss.value.toLowerCase();document.getElementById('subjectRows').innerHTML=subjectRows(db.subjects.filter(s=>(s.name+' '+s.id).toLowerCase().includes(q)));wire()};
  const ls=document.getElementById('lessonSearch');if(ls)ls.oninput=()=>{const q=ls.value.toLowerCase();document.getElementById('lessonRows').innerHTML=lessonRows(db.lessons.filter(x=>(subjectName(x.subject)+' '+(x.topic||'')+' '+(x.content||'')+' '+x.id).toLowerCase().includes(q)));wire()};
  const imp=document.getElementById('importFile');if(imp)imp.onchange=importBackup;
- const navSel=document.getElementById('prefNavMode');if(navSel)navSel.onchange=()=>{db.prefs.navMode=navSel.value;persist();applyLayout();log('Navigation geändert',navSel.value==='dock'?'Unteres Dock':'Seitenleiste')};
+ const navSel=document.getElementById('prefNavMode');if(navSel)navSel.onchange=()=>{db.prefs.navMode=navSel.value;persist();applyLayout()};
  const dockSel=document.getElementById('prefAutoDock');if(dockSel)dockSel.onchange=()=>{db.prefs.autoDockMobile=dockSel.value==='1';persist();applyLayout()};
  const startSel=document.getElementById('prefStartPage');if(startSel)startSel.onchange=()=>{db.prefs.startPage=startSel.value;persist()};
 }
 
 function captureProfileLabels(){
- const p1Inp=document.getElementById('prefP1Label');
- const p2Inp=document.getElementById('prefP2Label');
+ const p1Inp=document.getElementById('prefP1Label');const p2Inp=document.getElementById('prefP2Label');
  if(p1Inp&&p1Inp.value.trim())store.profiles.p1.label=p1Inp.value.trim();
  if(p2Inp&&p2Inp.value.trim())store.profiles.p2.label=p2Inp.value.trim();
 }
@@ -1176,16 +1167,19 @@ function savePrefs(){
  if(u)db.prefs.userName=u.value.trim();
  if(c)db.prefs.schoolClass=c.value.trim();
  if(gn)db.prefs.goodnotesUrl=gn.value.trim();
- persist();applyLayout();
- log('Einstellungen gespeichert',db.label);
- alert('Profile, Schrift & Einstellungen gespeichert.');
- render();
+ persist();applyLayout();log('Einstellungen gespeichert',db.label);alert('Einstellungen gespeichert.');render();
 }
 
 function action(a,id){
  if(a==='goTimetable'){page='timetable';render()}
+ else if(a==='goWorldmap'){page='worldmap';render()}
  else if(a==='goLessons'){page='lessons';render()}
  else if(a==='goTasks'){page='tasks';render()}
+ else if(a==='reloadSchoolPlan'){
+  if(!confirm('Stundenplan und Fächer auf den Plan aus dem Bild (5 WFOSWI 11.1, Do/Fr frei) zurücksetzen?'))return;
+  const preset=buildSchoolPreset();db.subjects=preset.subjects;db.timetable=preset.timetable;
+  persist();log('Stundenplan geladen','5 WFOSWI 11.1');render();
+ }
  else if(a==='newSlot')newSlot('Montag');
  else if(a==='newSlotDay')newSlot(id);
  else if(a==='editSlot')editSlot(id);
@@ -1210,36 +1204,19 @@ function action(a,id){
  else if(a==='newExam')newExam();
  else if(a==='editExam')editExam(id);
  else if(a==='deleteExam')deleteExam(id);
- else if(a==='cycleTask'){
-  const t=db.tasks.find(x=>x.id===id);
-  if(t){
-   t.status=t.status==='Offen'?'In Bearbeitung':t.status==='In Bearbeitung'?'Erledigt':'Offen';
-   log('Aufgabenstatus geändert',`${t.id} · ${t.status}`);
-   persist();render();
-   if(t.status==='Erledigt')triggerConfetti();
-  }
- }
+ else if(a==='cycleTask'){const t=db.tasks.find(x=>x.id===id);if(t){t.status=t.status==='Offen'?'In Bearbeitung':t.status==='In Bearbeitung'?'Erledigt':'Offen';log('Aufgabenstatus geändert',`${t.id} · ${t.status}`);persist();render();if(t.status==='Erledigt')triggerConfetti()}}
  else if(a==='savePrefs')savePrefs();
  else if(a==='reportPdf')exportReportPdf();
  else if(a==='export')exportBackup();
  else if(a==='reportExport')exportReport();
- else if(a==='openGoodnotes'){
-  const target=(db.prefs.goodnotesUrl||'').trim();
-  if(!target)return alert('Bitte in den Einstellungen zuerst eine GoodNotes-URL hinterlegen.');
-  log('Externe App geöffnet',target);
-  window.open(target,'_blank','noopener,noreferrer');
- }
- else if(a==='reset'&&confirm(`Wirklich alle Daten im Profil "${db.label}" zurücksetzen? Erstelle vorher ein Backup.`)){
-  const fresh=makeProfileData(db.label,store.activeProfile==='p1');
-  store.profiles[store.activeProfile]=fresh;db=fresh;
-  persist();log('Profil zurückgesetzt',db.label);render();
- }
+ else if(a==='openGoodnotes'){const target=(db.prefs.goodnotesUrl||'').trim();if(!target)return alert('Bitte in den Einstellungen zuerst eine GoodNotes-URL hinterlegen.');log('Externe App geöffnet',target);window.open(target,'_blank','noopener,noreferrer')}
+ else if(a==='reset'&&confirm(`Wirklich alle Daten im Profil "${db.label}" zurücksetzen? Erstelle vorher ein Backup.`)){const fresh=makeProfileData(db.label,store.activeProfile==='p1');store.profiles[store.activeProfile]=fresh;db=fresh;persist();log('Profil zurückgesetzt',db.label);render()}
 }
 
 function exportBackup(){persist();const blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});download(blob,'northstar-backup-'+today()+'.json')}
-function exportReport(){const lines=['NORTHSTAR COMMAND · BERICHT ('+db.label+')','Erstellt: '+new Date().toLocaleString('de-DE'),'Fokuszeit: '+(Number(db.focusMinutes)||0)+' Min.','','FACHAKTEN',...db.subjects.map(s=>`${s.id} | ${s.name}`),'','STUNDENPLAN',...db.timetable.map(x=>`${x.day} | ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)}`),'','UNTERRICHT',...db.lessons.map(x=>`${x.id} | ${x.date} | ${subjectName(x.subject)} | ${x.topic||''} | ${x.homework||''}`),'','AUFGABEN',...db.tasks.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.status} | ${x.due||''}`),'','LERNLABOR',...db.learning.map(x=>`${x.id} | ${x.topic} | ${subjectName(x.subject)} | ${x.status}`),'','PRÜFUNGEN',...db.exams.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.date||''}`)];download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'northstar-bericht-'+today()+'.txt')}
+function exportReport(){const lines=['NORTHSTAR COMMAND · BERICHT ('+db.label+')','Erstellt: '+new Date().toLocaleString('de-DE'),'Fokuszeit: '+(Number(db.focusMinutes)||0)+' Min.','','FACHAKTEN',...db.subjects.map(s=>`${s.id} | ${s.name}`),'','STUNDENPLAN',...db.timetable.map(x=>`${x.day} | ${x.period?x.period+'. Std ':''}${x.time||''} | ${subjectName(x.subject)}`)];download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'northstar-bericht-'+today()+'.txt')}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1200)}
-function importBackup(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=='object')throw Error();if(x.profiles&&(x.profiles.p1||x.profiles.p2)){if(confirm('Backup mit beiden Profilen importieren und aktuelle Daten ersetzen?')){store={activeProfile:x.activeProfile==='p2'?'p2':'p1',profiles:{p1:normalizeProfile(x.profiles.p1,'Profil 1 · Schule',true),p2:normalizeProfile(x.profiles.p2,'Profil 2 · Bereich 2',false)}};db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else if(Array.isArray(x.subjects)&&Array.isArray(x.tasks)&&Array.isArray(x.lessons)){if(confirm('Backup ins aktive Profil importieren?')){store.profiles[store.activeProfile]=normalizeProfile(x,db.label,store.activeProfile==='p1');db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else{throw Error()}}catch(err){alert('Datei ist kein gültiges NORTHSTAR-Backup.')}};r.readAsText(file)}
+function importBackup(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=='object')throw Error();if(x.profiles&&(x.profiles.p1||x.profiles.p2)){if(confirm('Backup mit beiden Profilen importieren und aktuelle Daten ersetzen?')){store={activeProfile:x.activeProfile==='p2'?'p2':'p1',profiles:{p1:normalizeProfile(x.profiles.p1,'Profil 1 · Schule (5 WFOSWI 11.1)',true),p2:normalizeProfile(x.profiles.p2,'Profil 2 · Bereich 2',false)}};db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else if(Array.isArray(x.subjects)&&Array.isArray(x.tasks)&&Array.isArray(x.lessons)){if(confirm('Backup ins aktive Profil importieren?')){store.profiles[store.activeProfile]=normalizeProfile(x,db.label,store.activeProfile==='p1');db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else{throw Error()}}catch(err){alert('Datei ist kein gültiges NORTHSTAR-Backup.')}};r.readAsText(file)}
 
 document.getElementById('globalSearch').oninput=e=>runGlobalSearch(e.target.value);
 document.addEventListener('click',e=>{if(!e.target.closest('.topsearchwrap'))document.getElementById('globalSearchPop').classList.remove('show')});
@@ -1253,7 +1230,7 @@ document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar'
 document.getElementById('closeModal').onclick=closeModal;
 document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});
 window.addEventListener('resize',applyLayout);
-function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('dateNow').textContent=d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'});}
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('dateNow').textContent=d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'})}
 tick();setInterval(tick,1000);render();
 </script>
 </body>
