@@ -56,8 +56,8 @@ button{cursor:pointer;touch-action:manipulation}
 .v-mouse-pill.active{display:inline-flex}
 
 .v-crosshair{
- position:fixed;left:0;top:0;width:36px;height:36px;
- margin-left:-18px;margin-top:-18px;
+ position:fixed;left:0;top:0;width:40px;height:40px;
+ margin-left:-20px;margin-top:-20px;
  pointer-events:none;z-index:95;display:none;
  will-change:transform;
  filter:drop-shadow(0 0 4px rgba(0,0,0,.85)) drop-shadow(0 0 8px var(--accent));
@@ -65,7 +65,7 @@ button{cursor:pointer;touch-action:manipulation}
 .v-crosshair.show{display:block}
 .v-crosshair .ch-ring{
  position:absolute;left:50%;top:50%;
- width:18px;height:18px;margin:-9px 0 0 -9px;
+ width:20px;height:20px;margin:-10px 0 0 -10px;
  border-radius:50%;
  border:1.5px solid var(--accent);
  background:rgba(77,163,217,.10);
@@ -84,6 +84,13 @@ button{cursor:pointer;touch-action:manipulation}
  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
  border-radius:50%;background:#ffffff;
 }
+/* Varianten des Kreuz-Cursors */
+.v-crosshair.style-fine .ch-ring{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:1px;background:transparent}
+.v-crosshair.style-fine .ch-h{left:6px;right:6px;height:1.5px}
+.v-crosshair.style-fine .ch-v{top:6px;bottom:6px;width:1.5px}
+.v-crosshair.style-dot .ch-ring{width:24px;height:24px;margin:-12px 0 0 -12px;border-style:dashed}
+.v-crosshair.style-dot .ch-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--accent)}
+
 .v-crosshair.clicking .ch-ring{
  transform:scale(0.62);
  background:var(--accent);
@@ -93,6 +100,59 @@ button{cursor:pointer;touch-action:manipulation}
  outline:2px solid var(--accent)!important;
  outline-offset:2px!important;
 }
+
+/* APPLE-STYLE EINSTELLUNGEN (LINKE LEISTE + RECHTER BEREICH) */
+.ios-settings{
+ display:grid;
+ grid-template-columns:255px minmax(0,1fr);
+ gap:14px;
+ align-items:start;
+}
+.ios-sidebar{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ padding:8px;
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:72px;
+}
+.ios-tab{
+ width:100%;
+ border:1px solid transparent;
+ background:transparent;
+ color:var(--text);
+ padding:10px 12px;
+ border-radius:calc(var(--radius) - 2px);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ text-align:left;
+ font-size:0.9em;
+ font-weight:600;
+ transition:.12s;
+}
+.ios-tab:hover{background:var(--hover)}
+.ios-tab.active{
+ background:var(--accent);
+ color:var(--accent-text);
+ font-weight:700;
+ box-shadow:var(--glow);
+}
+.ios-tab .ios-ico{
+ width:26px;height:26px;border-radius:7px;
+ display:grid;place-items:center;
+ background:var(--accent-soft);color:var(--accent);
+ font-size:0.95em;flex-shrink:0;
+}
+.ios-tab.active .ios-ico{
+ background:rgba(255,255,255,.22);color:var(--accent-text);
+}
+.ios-pane{min-width:0}
 
 .app{min-height:100dvh;display:grid;grid-template-columns:minmax(240px,275px) minmax(0,1fr);align-items:start}
 .sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-right:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 10px 14px;display:flex;flex-direction:column;gap:10px;z-index:15}
@@ -385,6 +445,9 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 
 @media(max-width:760px){
  .globe-layout{grid-template-columns:1fr}
+ .ios-settings{grid-template-columns:1fr}
+ .ios-sidebar{position:static;flex-direction:row;overflow-x:auto}
+ .ios-tab{width:auto;white-space:nowrap}
 }
 @media(max-width:680px){
  .app:not(.dock-mode){grid-template-columns:1fr}
@@ -438,7 +501,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
   <span id="cmdHintText">´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan</span>
  </div>
- <div class="sidefoot">VERSION 2.5.1 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.5.2 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -538,6 +601,7 @@ const defaultPrefs={
  navMode:'sidebar',autoDockMobile:false,startPage:'dashboard',userName:'',schoolClass:'5 WFOSWI 11.1',
  goodnotesUrl:'shortcuts://run-shortcut?name=OpenGoodNotes',
  janePass:'Jane',
+ mouseSpeed:760,mouseBoost:2.4,cursorStyle:'crosshair',touchDragMouse:true,
  theme:'dark',customBg:'#0b121a',customPanel:'#111d28',customText:'#e7edf2',customAccent:'#4da3d9',
  fontFamily:'system',fontWeight:'400',fontSize:14,radius:9,compact:false,glow:true,confetti:true
 };
@@ -613,13 +677,14 @@ function subjectColor(subOrId){
 let store=loadStore();
 let db=currentProfileData();
 let page=db.prefs?.startPage||'dashboard',modalSave=null,currentPdfPayload=null;
+let settingsTab='mouse';
 let weekFilter='auto';
 let calYear=(new Date()).getFullYear(),calMonth=(new Date()).getMonth();
 let globeRotX=0.25,globeRotY=0,selectedGlobeSubId='';
 let kbdCurrentEl=null,kbdActive=true,commandSession='Bereit';
 let timerState={durationMin:25,remainingSec:25*60,running:false,subjectId:'',intervalId:null};
 
-/* ==================== FLÜSSIGE ´-KREUZ-MAUS ==================== */
+/* ==================== FLÜSSIGE ´-KREUZ-MAUS (IPAD + TASTATUR) ==================== */
 let vMouseActive=false;
 let vMouseX=Math.round(window.innerWidth*0.55);
 let vMouseY=Math.round(window.innerHeight*0.35);
@@ -636,11 +701,20 @@ function positionCrosshairImmediate(){
  cur.style.transform=`translate3d(${vMouseX.toFixed(1)}px, ${vMouseY.toFixed(1)}px, 0)`;
 }
 
+function applyCursorStyleClass(){
+ const cur=document.getElementById('vCrosshair');
+ if(!cur)return;
+ cur.classList.remove('style-fine','style-dot');
+ const st=db.prefs?.cursorStyle||'crosshair';
+ if(st==='fine')cur.classList.add('style-fine');
+ else if(st==='dot')cur.classList.add('style-dot');
+}
+
 function updateVirtualMouseHover(){
  const cur=document.getElementById('vCrosshair');
  if(cur)cur.style.pointerEvents='none';
  const elAt=document.elementFromPoint(vMouseX,vMouseY);
- const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
+ const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],[data-settab],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
  const nextHit=(hit&&hit!==document.body&&hit!==document.documentElement)?hit:null;
  if(nextHit!==vHoveredEl){
   if(vHoveredEl)vHoveredEl.classList.remove('v-hover-ring');
@@ -650,6 +724,7 @@ function updateVirtualMouseHover(){
 }
 
 function updateVirtualMouseVisual(){
+ applyCursorStyleClass();
  const pill=document.getElementById('vMousePill');
  const cur=document.getElementById('vCrosshair');
  const cmd=document.getElementById('cmdContextLabel');
@@ -684,8 +759,9 @@ function mouseRafLoop(now){
 
  if(anyDirHeld()){
   dirHoldFrames++;
-  const boost=Math.min(2.6,1 + dirHoldFrames*0.035);
-  const baseSpeed=640; // px pro Sekunde -> sehr flüssig
+  const maxBoost=Math.max(1,Number(db.prefs?.mouseBoost)||2.4);
+  const boost=Math.min(maxBoost,1 + dirHoldFrames*0.04);
+  const baseSpeed=Math.max(200,Number(db.prefs?.mouseSpeed)||760);
   const speed=baseSpeed * boost * dt;
 
   let vx=0,vy=0;
@@ -703,11 +779,10 @@ function mouseRafLoop(now){
   vMouseY=Math.max(4,Math.min(window.innerHeight-4,vMouseY+vy*speed));
   positionCrosshairImmediate();
 
-  // Auto-Scroll am oberen/unteren Rand beim flüssigen Gleiten
-  if(vMouseY<68)window.scrollBy(0,-Math.round(420*dt));
-  else if(vMouseY>window.innerHeight-68)window.scrollBy(0,Math.round(420*dt));
+  if(vMouseY<68)window.scrollBy(0,-Math.round(440*dt));
+  else if(vMouseY>window.innerHeight-68)window.scrollBy(0,Math.round(440*dt));
 
-  if(now-lastHoverCheckTime>45){
+  if(now-lastHoverCheckTime>40){
    lastHoverCheckTime=now;
    updateVirtualMouseHover();
   }
@@ -745,7 +820,7 @@ function triggerVirtualLeftClick(){
  const cur=document.getElementById('vCrosshair');
  if(cur){cur.classList.add('clicking');setTimeout(()=>cur.classList.remove('clicking'),130)}
  const elAt=document.elementFromPoint(vMouseX,vMouseY);
- const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
+ const hit=elAt?elAt.closest('button,a,input,select,textarea,[data-action],[data-goto],[data-page],[data-switchprofile],[data-preset],[data-weekfilter],[data-jane-info],[data-settab],.card.click,.cal-day,.live-period-banner,.rowitem.click,.minirow.click')||elAt:null;
  if(hit){
   if(hit.matches('input,select,textarea')){
    hit.focus();
@@ -758,6 +833,35 @@ function triggerVirtualLeftClick(){
  }
  return true;
 }
+
+// Auf iPad/Touch: Wenn Kreuz-Maus aktiv ist und Touch-Steuerung an ist, kann man den Kreuz-Cursor direkt ziehen
+let touchDraggingCrosshair=false;
+document.addEventListener('touchstart',e=>{
+ if(!vMouseActive || !db.prefs?.touchDragMouse)return;
+ if(e.touches.length!==1)return;
+ const t=e.touches[0];
+ // Nur abfangen, wenn der Nutzer auf freier Fläche/Karte zieht, nicht auf Range-Slidern oder Eingabefeldern
+ if(e.target.closest('input,select,textarea'))return;
+ touchDraggingCrosshair=true;
+ vMouseX=Math.max(4,Math.min(window.innerWidth-4,t.clientX));
+ vMouseY=Math.max(4,Math.min(window.innerHeight-4,t.clientY));
+ positionCrosshairImmediate();
+ updateVirtualMouseHover();
+},{passive:true});
+
+document.addEventListener('touchmove',e=>{
+ if(!touchDraggingCrosshair || !vMouseActive)return;
+ if(e.touches.length!==1)return;
+ const t=e.touches[0];
+ vMouseX=Math.max(4,Math.min(window.innerWidth-4,t.clientX));
+ vMouseY=Math.max(4,Math.min(window.innerHeight-4,t.clientY));
+ positionCrosshairImmediate();
+ updateVirtualMouseHover();
+},{passive:true});
+
+document.addEventListener('touchend',()=>{
+ touchDraggingCrosshair=false;
+},{passive:true});
 
 function getCalendarWeek(d=new Date()){
  const date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
@@ -1296,7 +1400,7 @@ function render(){
   exams:'PRÜFUNGSÜBERSICHT',
   reports:'BERICHTSWESEN',
   archive:'ARCHIV',
-  settings:'SYSTEMKONFIGURATION'
+  settings:'EINSTELLUNGEN'
  };
  if(!titles[page])page='dashboard';
  document.getElementById('crumb').textContent='COMMAND CENTER / '+titles[page];
@@ -1719,7 +1823,7 @@ function dashboardPage(){
    </div>
    <div class="notice" style="margin-top:12px">Tasten: <strong>´</strong> Kreuz-Maus · <strong>↑ ↓ ← →</strong> Gleiten · <strong>Enter</strong> Linksklick · <strong>U</strong> Plan · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.5.1</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.5.2</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
@@ -1738,9 +1842,18 @@ function reportsPage(){return head('AUSWERTUNG · REGISTER 06','Berichte & Auswe
 
 function archivePage(){return head('ARCHIVIERUNG · REGISTER 07','Archiv','Abgeschlossene Aufgaben einsehen, bearbeiten oder löschen.')+`<div class="notice">Abgeschlossene Aufgaben werden hier angezeigt und können bei Bedarf wieder geöffnet oder gelöscht werden.</div><section class="card section"><div class="sectionhead"><h2>ABGESCHLOSSENE AUFGABEN</h2></div>${db.tasks.filter(x=>x.status==='Erledigt').map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.title)}</div><div class="itemmeta">${esc(x.id)} · ${esc(subjectName(x.subject))}</div></div><div class="actions">${badge(x.status)}${smBtn('Bearbeiten','editTask',x.id)}${smBtn('Löschen','deleteTask',x.id,'danger')}</div></div>`).join('')||empty('Noch keine abgeschlossenen Aufgaben.')}</section>`}
 
+/* ==================== APPLE-STYLE EINSTELLUNGEN (LINKE LEISTE + RECHTER BEREICH) ==================== */
 function settingsPage(){
  const p=db.prefs;
  const p1=store.profiles.p1,p2=store.profiles.p2;
+ const tabs=[
+  {id:'mouse',ico:'✚',label:'Maus & Cursor'},
+  {id:'general',ico:'👤',label:'Profile & Allgemein'},
+  {id:'style',ico:'✦',label:'Darstellung & Farben'},
+  {id:'system',ico:'💾',label:'Backup & System'}
+ ];
+ if(!tabs.some(t=>t.id===settingsTab))settingsTab='mouse';
+
  const presetCards=Object.entries(THEMES).map(([k,t])=>`
   <button type="button" class="kbd-item presetbtn ${p.theme===k?'active':''}" data-preset="${k}">
    <strong>${esc(t.label)}</strong>
@@ -1764,75 +1877,126 @@ function settingsPage(){
  const fontOpts=Object.entries(FONTS).map(([k,f])=>`<option value="${k}" ${p.fontFamily===k?'selected':''}>${esc(f.label)}</option>`).join('');
  const weightOpts=[['300','Leicht (300)'],['400','Normal (400)'],['500','Mittel (500)'],['600','Halbfett (600)'],['700','Fett (700)'],['800','Extra Fett (800)']].map(([v,l])=>`<option value="${v}" ${String(p.fontWeight)===v?'selected':''}>${l}</option>`).join('');
 
- return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Seitenleiste fixiert links · Darstellungs- und Systemoptionen.')+
- `<section class="card section" style="margin-bottom:12px">
-  <div class="sectionhead"><h2>PROFILE WECHSELN & BENENNEN</h2><small>2 GETRENNTE PROFILE</small></div>
-  <div class="profilebar">
-   <button type="button" class="kbd-item profilecard ${store.activeProfile==='p1'?'active':''}" data-switchprofile="p1">
-    <strong>${esc(p1.label||'Profil 1')} ${store.activeProfile==='p1'?'· AKTIV':''}</strong>
-    <span class="itemmeta">${p1.subjects.length} Fächer · ${p1.lessons.length} Einträge · ${p1.tasks.length} Aufgaben</span>
-   </button>
-   <button type="button" class="kbd-item profilecard ${store.activeProfile==='p2'?'active':''}" data-switchprofile="p2">
-    <strong>${esc(p2.label||'Profil 2')} ${store.activeProfile==='p2'?'· AKTIV':''}</strong>
-    <span class="itemmeta">${p2.subjects.length} Fächer · ${p2.lessons.length} Einträge · ${p2.tasks.length} Aufgaben</span>
-   </button>
-  </div>
-  <div class="formgrid">
-   <div class="field"><label>Name für Profil 1</label><input id="prefP1Label" value="${esc(p1.label||'Profil 1 · Schule (5 WFOSWI 11.1)')}"></div>
-   <div class="field"><label>Name für Profil 2</label><input id="prefP2Label" value="${esc(p2.label||'Profil 2 · Bereich 2')}"></div>
-  </div>
-  <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
- </section>
+ let rightPane='';
+ if(settingsTab==='mouse'){
+  rightPane=`
+   <section class="card section">
+    <div class="sectionhead"><h2>MAUS-GESCHWINDIGKEIT & CURSOR</h2><small>LIVE WIRKSAM</small></div>
+    <div class="notice">Taste <strong>´</strong> schaltet den Kreuz-Cursor ein/aus · <strong>↑ ↓ ← →</strong> gleitet flüssig · <strong>Enter</strong> klickt. Auf dem iPad kannst du den Cursor bei aktivem Modus auch direkt mit dem Finger ziehen.</div>
+    <div class="formgrid">
+     <div class="field">
+      <label>Geschwindigkeit: <span id="mouseSpeedVal">${Number(p.mouseSpeed)||760} px/s</span></label>
+      <input type="range" min="250" max="1500" step="25" id="prefMouseSpeed" value="${Number(p.mouseSpeed)||760}">
+     </div>
+     <div class="field">
+      <label>Tempo-Beschleunigung: <span id="mouseBoostVal">${Number(p.mouseBoost)||2.4}×</span></label>
+      <input type="range" min="1.0" max="4.0" step="0.2" id="prefMouseBoost" value="${Number(p.mouseBoost)||2.4}">
+     </div>
+     <div class="field">
+      <label>Cursor-Form</label>
+      <select id="prefCursorStyle">
+       <option value="crosshair" ${(p.cursorStyle||'crosshair')==='crosshair'?'selected':''}>Kreuz mit Zielring (Standard)</option>
+       <option value="fine" ${p.cursorStyle==='fine'?'selected':''}>Feines Präzisions-Kreuz</option>
+       <option value="dot" ${p.cursorStyle==='dot'?'selected':''}>Punkt-Fadenkreuz (Gestrichelt)</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>iPad Touch-Steuerung</label>
+      <label class="checkrow" style="margin-bottom:0"><input type="checkbox" id="prefTouchDragMouse" ${p.touchDragMouse!==false?'checked':''}><span>Cursor per Finger auf dem iPad ziehen</span></label>
+     </div>
+    </div>
+    <div class="actions" style="margin-top:8px">
+     <button type="button" class="kbd-item btn primary" id="toggleMouseTestBtn">${vMouseActive?'Kreuz-Cursor ausblenden (´)':'Kreuz-Cursor jetzt einblenden (´)'}</button>
+     ${btn('Einstellungen sichern','savePrefs',false)}
+    </div>
+   </section>`;
+ }else if(settingsTab==='general'){
+  rightPane=`
+   <section class="card section" style="margin-bottom:12px">
+    <div class="sectionhead"><h2>PROFILE WECHSELN & BENENNEN</h2><small>2 PROFILE</small></div>
+    <div class="profilebar">
+     <button type="button" class="kbd-item profilecard ${store.activeProfile==='p1'?'active':''}" data-switchprofile="p1">
+      <strong>${esc(p1.label||'Profil 1')} ${store.activeProfile==='p1'?'· AKTIV':''}</strong>
+      <span class="itemmeta">${p1.subjects.length} Fächer · ${p1.lessons.length} Einträge · ${p1.tasks.length} Aufgaben</span>
+     </button>
+     <button type="button" class="kbd-item profilecard ${store.activeProfile==='p2'?'active':''}" data-switchprofile="p2">
+      <strong>${esc(p2.label||'Profil 2')} ${store.activeProfile==='p2'?'· AKTIV':''}</strong>
+      <span class="itemmeta">${p2.subjects.length} Fächer · ${p2.lessons.length} Einträge · ${p2.tasks.length} Aufgaben</span>
+     </button>
+    </div>
+    <div class="formgrid">
+     <div class="field"><label>Name für Profil 1</label><input id="prefP1Label" value="${esc(p1.label||'Profil 1 · Schule (5 WFOSWI 11.1)')}"></div>
+     <div class="field"><label>Name für Profil 2</label><input id="prefP2Label" value="${esc(p2.label||'Profil 2 · Bereich 2')}"></div>
+    </div>
+   </section>
+   <section class="card section">
+    <div class="sectionhead"><h2>NAVIGATION & PROFIL-INFOS</h2><small>IPAD & PDF</small></div>
+    <div class="formgrid">
+     <div class="field"><label>Leisten-Position</label><select id="prefNavMode"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste (Links fixiert)</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Unteres Dock</option></select></div>
+     <div class="field"><label>Kleine Bildschirme (≤ 680px)</label><select id="prefAutoDock"><option value="0" ${!p.autoDockMobile?'selected':''}>Seitenleiste beibehalten</option><option value="1" ${p.autoDockMobile?'selected':''}>Als unteres Dock anzeigen</option></select></div>
+     <div class="field"><label>Startansicht beim Öffnen</label><select id="prefStartPage"><option value="dashboard" ${p.startPage==='dashboard'?'selected':''}>Leitstelle</option><option value="timetable" ${p.startPage==='timetable'?'selected':''}>Stundenplan (Untis)</option><option value="calendar" ${p.startPage==='calendar'?'selected':''}>Kalender</option><option value="worldmap" ${p.startPage==='worldmap'?'selected':''}>3D-Fachkugel</option><option value="subjects" ${p.startPage==='subjects'?'selected':''}>Fachakten</option><option value="lessons" ${p.startPage==='lessons'?'selected':''}>Unterrichtsprotokoll</option><option value="tasks" ${p.startPage==='tasks'?'selected':''}>Aufgabenverwaltung</option><option value="learning" ${p.startPage==='learning'?'selected':''}>Lernlabor</option><option value="exams" ${p.startPage==='exams'?'selected':''}>Prüfungsübersicht</option></select></div>
+     <div class="field"><label>GoodNotes-Ziel-URL</label><input id="prefGoodnotesUrl" value="${esc(p.goodnotesUrl||'')}"></div>
+     <div class="field"><label>Name</label><input id="prefUserName" value="${esc(p.userName)}"></div>
+     <div class="field"><label>Klasse / Gruppe</label><input id="prefSchoolClass" value="${esc(p.schoolClass)}"></div>
+     <div class="field full"><label>Such-Kürzel</label><input id="prefJanePass" type="text" value="${esc(p.janePass||'Jane')}"></div>
+    </div>
+    <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
+   </section>`;
+ }else if(settingsTab==='style'){
+  rightPane=`
+   <section class="card section" style="margin-bottom:12px">
+    <div class="sectionhead"><h2>SCHRIFTART, DICKE & EXTRAS</h2><small>LIVE-VORSCHAU</small></div>
+    <div class="formgrid">
+     <div class="field"><label>Schriftart</label><select id="prefFontFamily">${fontOpts}</select></div>
+     <div class="field"><label>Schriftdicke (Gewicht)</label><select id="prefFontWeight">${weightOpts}</select></div>
+     <div class="field"><label>Schriftgröße: <span id="fontSizeVal">${Number(p.fontSize)||14}px</span></label><input type="range" min="12" max="19" step="1" id="prefFontSize" value="${Number(p.fontSize)||14}"></div>
+     <div class="field"><label>Ecken-Rundung: <span id="radiusVal">${Number(p.radius)??9}px</span></label><input type="range" min="0" max="18" step="1" id="prefRadius" value="${Number(p.radius)??9}"></div>
+    </div>
+    <div class="formgrid">
+     <label class="checkrow"><input type="checkbox" id="prefCompact" ${p.compact?'checked':''}><span>Kompakt-Modus</span></label>
+     <label class="checkrow"><input type="checkbox" id="prefGlow" ${p.glow?'checked':''}><span>Karten- & Button-Glow</span></label>
+     <label class="checkrow full"><input type="checkbox" id="prefConfetti" ${p.confetti?'checked':''}><span>Konfetti-Effekt beim Erledigen</span></label>
+    </div>
+   </section>
+   <section class="card section">
+    <div class="sectionhead"><h2>FARBEN & THEMES (${esc(db.label)})</h2><small>SOFORT VORSCHAU</small></div>
+    <div class="presetgrid">${presetCards}</div>
+    <div class="formgrid">
+     <div class="field"><label>Hintergrundfarbe</label><input type="color" id="prefCustomBg" value="${esc(p.customBg)}"></div>
+     <div class="field"><label>Karten / Flächenfarbe</label><input type="color" id="prefCustomPanel" value="${esc(p.customPanel)}"></div>
+     <div class="field"><label>Schriftfarbe</label><input type="color" id="prefCustomText" value="${esc(p.customText)}"></div>
+     <div class="field"><label>Akzentfarbe</label><input type="color" id="prefCustomAccent" value="${esc(p.customAccent)}"></div>
+    </div>
+    <div class="actions">${btn('Stil & Farben speichern','savePrefs',true)}</div>
+   </section>`;
+ }else{
+  rightPane=`
+   <section class="card section" style="margin-bottom:12px">
+    <div class="sectionhead"><h2>DATENSICHERUNG</h2></div>
+    <p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p>
+    <div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div>
+   </section>
+   <section class="card section" style="margin-bottom:12px">
+    <div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div>
+    <div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div>
+    <div class="kv"><span>Version</span><strong>2.5.2</strong></div>
+    <div class="kv"><span>Maus-Speed</span><strong>${Number(p.mouseSpeed)||760} px/s (${esc(p.cursorStyle||'crosshair')})</strong></div>
+    <div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div>
+   </section>
+   <section class="card section">
+    <div class="sectionhead"><h2>DATENVERWALTUNG</h2></div>
+    <div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div>
+    <button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button>
+   </section>`;
+ }
 
- <section class="card section" style="margin-bottom:12px">
-  <div class="sectionhead"><h2>SCHRIFTART, DICKE & EXTRAS</h2><small>LIVE-VORSCHAU</small></div>
-  <div class="formgrid">
-   <div class="field"><label>Schriftart</label><select id="prefFontFamily">${fontOpts}</select></div>
-   <div class="field"><label>Schriftdicke (Gewicht)</label><select id="prefFontWeight">${weightOpts}</select></div>
-   <div class="field"><label>Schriftgröße: <span id="fontSizeVal">${Number(p.fontSize)||14}px</span></label><input type="range" min="12" max="19" step="1" id="prefFontSize" value="${Number(p.fontSize)||14}"></div>
-   <div class="field"><label>Ecken-Rundung: <span id="radiusVal">${Number(p.radius)??9}px</span></label><input type="range" min="0" max="18" step="1" id="prefRadius" value="${Number(p.radius)??9}"></div>
-  </div>
-  <div class="formgrid">
-   <label class="checkrow"><input type="checkbox" id="prefCompact" ${p.compact?'checked':''}><span>Kompakt-Modus</span></label>
-   <label class="checkrow"><input type="checkbox" id="prefGlow" ${p.glow?'checked':''}><span>Karten- & Button-Glow</span></label>
-   <label class="checkrow full"><input type="checkbox" id="prefConfetti" ${p.confetti?'checked':''}><span>Konfetti-Effekt beim Erledigen</span></label>
-  </div>
-  <div class="actions">${btn('Stil & Schrift speichern','savePrefs',true)}</div>
- </section>
-
- <section class="card section" style="margin-bottom:12px">
-  <div class="sectionhead"><h2>FARBEN & THEMES (${esc(db.label)})</h2><small>SOFORT VORSCHAU</small></div>
-  <div class="presetgrid">${presetCards}</div>
-  <div class="formgrid">
-   <div class="field"><label>Hintergrundfarbe</label><input type="color" id="prefCustomBg" value="${esc(p.customBg)}"></div>
-   <div class="field"><label>Karten / Flächenfarbe</label><input type="color" id="prefCustomPanel" value="${esc(p.customPanel)}"></div>
-   <div class="field"><label>Schriftfarbe</label><input type="color" id="prefCustomText" value="${esc(p.customText)}"></div>
-   <div class="field"><label>Akzentfarbe</label><input type="color" id="prefCustomAccent" value="${esc(p.customAccent)}"></div>
-  </div>
-  <div class="actions">${btn('Farben speichern','savePrefs',true)}</div>
- </section>
-
- <div class="grid two">
-  <section class="card section">
-   <div class="sectionhead"><h2>NAVIGATION & DOCK</h2><small>ANZEIGE</small></div>
-   <div class="field"><label>Leisten-Position</label><select id="prefNavMode"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste (Links fixiert)</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Unteres Dock</option></select></div>
-   <div class="field"><label>Kleine Bildschirme (≤ 680px)</label><select id="prefAutoDock"><option value="0" ${!p.autoDockMobile?'selected':''}>Seitenleiste beibehalten</option><option value="1" ${p.autoDockMobile?'selected':''}>Als unteres Dock anzeigen</option></select></div>
-   <div class="field"><label>Startansicht beim Öffnen</label><select id="prefStartPage"><option value="dashboard" ${p.startPage==='dashboard'?'selected':''}>Leitstelle</option><option value="timetable" ${p.startPage==='timetable'?'selected':''}>Stundenplan (Untis)</option><option value="calendar" ${p.startPage==='calendar'?'selected':''}>Kalender</option><option value="worldmap" ${p.startPage==='worldmap'?'selected':''}>3D-Fachkugel</option><option value="subjects" ${p.startPage==='subjects'?'selected':''}>Fachakten</option><option value="lessons" ${p.startPage==='lessons'?'selected':''}>Unterrichtsprotokoll</option><option value="tasks" ${p.startPage==='tasks'?'selected':''}>Aufgabenverwaltung</option><option value="learning" ${p.startPage==='learning'?'selected':''}>Lernlabor</option><option value="exams" ${p.startPage==='exams'?'selected':''}>Prüfungsübersicht</option></select></div>
-   <div class="field"><label>GoodNotes-Ziel-URL</label><input id="prefGoodnotesUrl" value="${esc(p.goodnotesUrl||'')}"></div>
-  </section>
-  <section class="card section">
-   <div class="sectionhead"><h2>PROFIL-INFOS (FÜR PDF)</h2><small>KOPFZEILE</small></div>
-   <div class="field"><label>Name</label><input id="prefUserName" value="${esc(p.userName)}"></div>
-   <div class="field"><label>Klasse / Gruppe</label><input id="prefSchoolClass" value="${esc(p.schoolClass)}"></div>
-   <div class="field"><label>Such-Kürzel</label><input id="prefJanePass" type="text" value="${esc(p.janePass||'Jane')}"></div>
-   <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
-  </section>
- </div>
- <div class="grid two" style="margin-top:12px">
-  <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.5.1</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
- </div>
- <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
+ return head('EINSTELLUNGEN · APPLE-LAYOUT','Einstellungen','Wähle links eine Kategorie – rechts erscheinen genau die passenden Optionen.')+
+ `<div class="ios-settings">
+  <nav class="ios-sidebar" aria-label="Einstellungskategorien">
+   ${tabs.map(t=>`<button type="button" class="kbd-item ios-tab ${settingsTab===t.id?'active':''}" data-settab="${t.id}"><span style="display:flex;align-items:center;gap:10px"><span class="ios-ico">${t.ico}</span><span>${esc(t.label)}</span></span><span>›</span></button>`).join('')}
+  </nav>
+  <div class="ios-pane">${rightPane}</div>
+ </div>`;
 }
 
 function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern',frameColor=''){
@@ -2154,7 +2318,38 @@ function wire(){
  document.querySelectorAll('#content [data-action]').forEach(b=>{b.onclick=e=>{e.stopPropagation();action(b.dataset.action,b.dataset.id)}});
  document.querySelectorAll('[data-stop-action]').forEach(el=>{el.onclick=e=>{e.stopPropagation();action(el.dataset.stopAction,el.dataset.id)}});
  document.querySelectorAll('[data-weekfilter]').forEach(b=>{b.onclick=()=>{weekFilter=b.dataset.weekfilter;render()}});
+ document.querySelectorAll('[data-settab]').forEach(b=>{b.onclick=()=>{settingsTab=b.dataset.settab;render()}});
  document.querySelectorAll('[data-switchprofile]').forEach(b=>{b.onclick=()=>{captureProfileLabels();switchProfile(b.dataset.switchprofile)}});
+
+ const mSpeed=document.getElementById('prefMouseSpeed');
+ if(mSpeed)mSpeed.oninput=()=>{
+  db.prefs.mouseSpeed=Number(mSpeed.value)||760;
+  const lbl=document.getElementById('mouseSpeedVal');if(lbl)lbl.textContent=db.prefs.mouseSpeed+' px/s';
+  persist();
+ };
+ const mBoost=document.getElementById('prefMouseBoost');
+ if(mBoost)mBoost.oninput=()=>{
+  db.prefs.mouseBoost=Number(mBoost.value)||2.4;
+  const lbl=document.getElementById('mouseBoostVal');if(lbl)lbl.textContent=db.prefs.mouseBoost+'×';
+  persist();
+ };
+ const curStyle=document.getElementById('prefCursorStyle');
+ if(curStyle)curStyle.onchange=()=>{
+  db.prefs.cursorStyle=curStyle.value||'crosshair';
+  persist();
+  applyCursorStyleClass();
+ };
+ const touchDrag=document.getElementById('prefTouchDragMouse');
+ if(touchDrag)touchDrag.onchange=()=>{
+  db.prefs.touchDragMouse=touchDrag.checked;
+  persist();
+ };
+ const tglMouseBtn=document.getElementById('toggleMouseTestBtn');
+ if(tglMouseBtn)tglMouseBtn.onclick=()=>{
+  toggleVirtualMouse();
+  render();
+ };
+
  document.querySelectorAll('[data-preset]').forEach(b=>{
   b.onclick=()=>{
    const key=b.dataset.preset;db.prefs.theme=key;
@@ -2341,7 +2536,6 @@ document.addEventListener('keydown',e=>{
  const activeEl=document.activeElement;
  const isTyping=activeEl&&(activeEl.tagName==='INPUT'||activeEl.tagName==='TEXTAREA'||activeEl.tagName==='SELECT');
 
- // ´ schaltet den flüssigen Kreuz-Maus-Modus ein/aus
  if(!isTyping && (e.key==='´'||e.code==='Equal'||e.key==='Dead')){
   e.preventDefault();
   toggleVirtualMouse();
@@ -2386,7 +2580,6 @@ document.addEventListener('keydown',e=>{
    if(!heldDirs[e.key]){
     heldDirs[e.key]=true;
     dirHoldFrames=0;
-    // Sofortiger feiner Impuls beim ersten Drücken, danach nahtloses Gleiten per rAF
     const nudge=e.shiftKey?16:8;
     if(e.key==='ArrowLeft')vMouseX=Math.max(4,vMouseX-nudge);
     if(e.key==='ArrowRight')vMouseX=Math.min(window.innerWidth-4,vMouseX+nudge);
@@ -2447,7 +2640,7 @@ document.getElementById('janePdfBtn').onclick=exportJanePdf;
 document.getElementById('globalSearch').oninput=e=>runGlobalSearch(e.target.value);
 document.addEventListener('click',e=>{if(!e.target.closest('.topsearchwrap'))document.getElementById('globalSearchPop').classList.remove('show')});
 document.getElementById('timerBtn').onclick=openTimerModal;
-document.getElementById('quickStyleBtn').onclick=()=>{page='settings';render()};
+document.getElementById('quickStyleBtn').onclick=()=>{page='settings';settingsTab='style';render()};
 document.getElementById('pdfCloseBtn').onclick=closePdfPreview;
 document.getElementById('pdfPrintBtn').onclick=()=>window.print();
 document.getElementById('pdfDirectDownloadBtn').onclick=()=>{if(currentPdfPayload)download(buildSimplePdfBlob(currentPdfPayload.plainLines),currentPdfPayload.fileName)};
