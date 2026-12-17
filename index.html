@@ -102,6 +102,32 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .three{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 
+/* Aktuelle Stunde Banner auf Leitstelle */
+.live-period-banner{
+ border:1.5px solid var(--accent);
+ background:var(--panel);
+ border-radius:var(--radius);
+ padding:14px 16px;
+ margin-bottom:14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ box-shadow:var(--shadow);
+ cursor:pointer;
+}
+.live-period-banner:hover{background:var(--hover)}
+
+/* Dünner Fachfarben-Rahmen */
+.thin-sub-frame{
+ border:1.5px solid var(--sub-color, var(--accent))!important;
+}
+.modal.thin-sub-frame{
+ border:1.5px solid var(--sub-color, var(--accent))!important;
+ box-shadow:0 0 0 1px var(--sub-color, transparent), 0 25px 70px rgba(0,0,0,.45)!important;
+}
+
 /* Untis-Stundenplan Grid */
 .untis-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
 .untis-table{width:100%;border-collapse:collapse;min-width:780px;table-layout:fixed}
@@ -115,7 +141,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .untis-slot{
  height:100%;width:100%;border-radius:calc(var(--radius) - 3px);padding:6px 7px;
  display:flex;flex-direction:column;justify-content:space-between;gap:2px;
- border-left:5px solid var(--accent);background:var(--panel2);cursor:pointer;transition:.12s;text-align:left
+ border:1.5px solid var(--accent);background:var(--panel2);cursor:pointer;transition:.12s;text-align:left
 }
 .untis-slot:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .untis-slot-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
@@ -131,7 +157,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .globe-canvas{width:100%;max-width:460px;aspect-ratio:1/1;border-radius:50%;cursor:grab;touch-action:none;display:block}
 .globe-canvas:active{cursor:grabbing}
 .globe-chip-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.globe-chip{border:1px solid var(--line);border-left-width:5px;background:var(--input);border-radius:calc(var(--radius) - 2px);padding:8px 10px;text-align:left;display:grid;gap:2px}
+.globe-chip{border:1.5px solid var(--line);background:var(--input);border-radius:calc(var(--radius) - 2px);padding:8px 10px;text-align:left;display:grid;gap:2px}
 .globe-chip:hover,.globe-chip.selected{border-color:var(--accent);background:var(--hover)}
 
 /* Kalender */
@@ -149,8 +175,8 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:8px;flex-wrap:wrap}
 .sectionhead h2{font-size:0.92em;letter-spacing:.6px;margin:0;font-weight:700}
 .sectionhead small{color:var(--muted);font-size:0.72em}
-.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px 8px;border-top:1px solid var(--line);align-items:center;border-radius:calc(var(--radius) - 3px);flex-wrap:wrap}
-.rowitem:first-of-type{border-top:0}
+.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px 10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:calc(var(--radius) - 2px);flex-wrap:wrap;background:var(--input)}
+.rowitem:last-child{margin-bottom:0}
 .rowitem.click:hover{background:var(--hover);cursor:pointer}
 .itemtitle{font-weight:700;font-size:0.92em}
 .itemmeta{font-size:0.78em;color:var(--muted);margin-top:2px}
@@ -300,7 +326,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
   <span id="cmdHintText">↑↓←→ Raum-Steuerung · U Plan · Enter · ^ Exit</span>
  </div>
- <div class="sidefoot">VERSION 2.1.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.2.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -339,7 +365,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
  </div>
 </div>
 
-<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modalTitle">NEUER EINTRAG</h3><button type="button" class="x" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Eintrag speichern</button></div></div></div>
+<div class="modalback" id="modalback"><div class="modal" id="modalBox"><div class="modalhead"><h3 id="modalTitle">NEUER EINTRAG</h3><button type="button" class="x" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Eintrag speichern</button></div></div></div>
 
 <script>
 const KEY='northstar_command_v1';
@@ -478,6 +504,42 @@ function slotMatchesWeek(slot){
  if(w==='ALL')return true;
  if(weekFilter==='ALL')return true;
  return w===activeWeekAB();
+}
+
+// Zeitfenster-Prüfung für die aktuelle Stunde
+function parseTimeRangeToMinutes(rangeStr){
+ if(!rangeStr)return null;
+ const m=String(rangeStr).match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/);
+ if(!m)return null;
+ return {
+  start:Number(m[1])*60+Number(m[2]),
+  end:Number(m[3])*60+Number(m[4])
+ };
+}
+
+function getCurrentPeriodStatus(now=new Date()){
+ const wd=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][now.getDay()];
+ const nowMin=now.getHours()*60+now.getMinutes();
+ const daySlots=sortSlots(db.timetable.filter(x=>x.day===wd&&slotMatchesWeek(x)));
+
+ // 1. Laufende Stunde prüfen
+ for(const sl of daySlots){
+  const r=parseTimeRangeToMinutes(sl.time||PERIOD_TIMES[String(sl.period||'')])||null;
+  if(r && nowMin>=r.start && nowMin<=r.end){
+   return {mode:'live',slot:sl,weekday:wd,rangeStr:sl.time||PERIOD_TIMES[String(sl.period||'')]||''};
+  }
+ }
+
+ // 2. Nächste Stunde heute prüfen
+ for(const sl of daySlots){
+  const r=parseTimeRangeToMinutes(sl.time||PERIOD_TIMES[String(sl.period||'')])||null;
+  if(r && nowMin<r.start){
+   const diffMin=r.start-nowMin;
+   return {mode:'upcoming',slot:sl,weekday:wd,diffMin,rangeStr:sl.time||PERIOD_TIMES[String(sl.period||'')]||''};
+  }
+ }
+
+ return {mode:'none',slot:null,weekday:wd,rangeStr:''};
 }
 
 function normalizeProfile(raw,fallbackLabel,withSchool){
@@ -729,6 +791,7 @@ function worldmapPage(){
  const activeSubs=db.subjects.filter(s=>s.active);
  if(!selectedGlobeSubId && activeSubs.length)selectedGlobeSubId=activeSubs[0].id;
  const selSub=subjectObj(selectedGlobeSubId)||activeSubs[0]||null;
+ const selCol=selSub?subjectColor(selSub):'var(--accent)';
  return head('INTERAKTIVER 3D-GLOBUS · KRÄFTIGE FACHFARBEN','3D-Fächerkugel','Drehe die Kugel mit Maus/Finger oder mit ← / → auf der Tastatur. Enter öffnet die ausgewählte Fachakte.')+
  `<div class="globe-layout">
   <section class="card section globe-stage">
@@ -742,8 +805,8 @@ function worldmapPage(){
   </section>
   <section class="card section">
    <div class="sectionhead"><h2>FACHFARBEN & AUSWAHL</h2><small>${activeSubs.length} FÄCHER</small></div>
-   ${selSub?`<div class="notice" style="border-left:6px solid ${esc(subjectColor(selSub))}">
-    <strong>Fokus: ${esc(selSub.name)}</strong> (${esc(selSub.id)})<br>
+   ${selSub?`<div class="notice thin-sub-frame" style="--sub-color:${esc(selCol)}">
+    <strong style="color:${esc(selCol)}">Fokus: ${esc(selSub.name)}</strong> (${esc(selSub.id)})<br>
     Lehrkraft: ${esc(selSub.teacher||'—')} · Raum: ${esc(selSub.room||'—')}<br>
     <div style="margin-top:8px">${smBtn('Fachakte öffnen','viewSubject',selSub.id,'primary')} ${smBtn('Farbe ändern','editSubject',selSub.id,'ghost')}</div>
    </div>`:empty('Keine Fächer vorhanden.')}
@@ -751,7 +814,7 @@ function worldmapPage(){
     ${activeSubs.map(s=>{
      const col=subjectColor(s);
      const openCnt=db.tasks.filter(t=>t.subject===s.id&&t.status!=='Erledigt').length;
-     return `<button type="button" class="kbd-item globe-chip ${selSub&&selSub.id===s.id?'selected':''}" style="border-left-color:${esc(col)}" data-action="selectGlobeSub" data-id="${esc(s.id)}">
+     return `<button type="button" class="kbd-item globe-chip thin-sub-frame ${selSub&&selSub.id===s.id?'selected':''}" style="--sub-color:${esc(col)}" data-action="selectGlobeSub" data-id="${esc(s.id)}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
        <strong style="color:${esc(col)}">${esc(s.name)}</strong>
        <span class="badge">${openCnt} AUFG.</span>
@@ -924,7 +987,7 @@ function timetablePage(){
         const room=slot.room||s?.room||'';
         const wk=slot.week&&slot.week!=='ALL'?` [${slot.week}]`:'';
         return `<td class="untis-cell ${day===wd?'today-col':''}">
-         <button type="button" class="kbd-item untis-slot" style="border-left-color:${esc(col)};background:color-mix(in srgb, ${esc(col)} 18%, var(--panel2))" data-action="editSlot" data-id="${esc(slot.id)}" title="Klicken oder Enter zum Bearbeiten">
+         <button type="button" class="kbd-item untis-slot" style="border-color:${esc(col)};background:color-mix(in srgb, ${esc(col)} 18%, var(--panel2))" data-action="editSlot" data-id="${esc(slot.id)}" title="Klicken oder Enter zum Bearbeiten">
           <div class="untis-slot-top">
            <span class="untis-sub" style="color:${esc(col)}">${esc(subjectName(slot.subject))}${esc(wk)}</span>
            ${room?`<span class="untis-room" style="background:${esc(col)}">${esc(room)}</span>`:''}
@@ -1003,6 +1066,52 @@ function calendarPage(){
  </section>`;
 }
 
+function renderLivePeriodBanner(){
+ const pSt=getCurrentPeriodStatus(new Date());
+ if(pSt.mode==='live'&&pSt.slot){
+  const sl=pSt.slot;
+  const s=subjectObj(sl.subject);
+  const col=subjectColor(s);
+  const room=sl.room||s?.room||'';
+  return `<div class="kbd-item live-period-banner thin-sub-frame" style="--sub-color:${esc(col)};background:color-mix(in srgb, ${esc(col)} 14%, var(--panel))" data-action="quickLogSlot" data-id="${esc(sl.id)}">
+   <div>
+    <div class="eyebrow" style="color:${esc(col)}">JETZT LAUFENDE STUNDE · ${esc(pSt.weekday.toUpperCase())} · ${esc(pSt.rangeStr)}</div>
+    <div style="font-size:1.18em;font-weight:800;margin-top:2px;color:${esc(col)}">${sl.period?esc(sl.period)+'. Std · ':''}${esc(subjectName(sl.subject))} ${room?'· Raum '+esc(room):''} ${s?.teacher?'· '+esc(s.teacher):''}</div>
+    <div class="itemmeta">Klicken oder Enter: Thema, Inhalt & Hausaufgaben (HA) direkt für diese Stunde speichern</div>
+   </div>
+   <div class="actions">
+    <span class="btn sm primary" style="background:${esc(col)};border-color:${esc(col)};color:#fff">✎ HA & Protokoll eintragen</span>
+    ${smBtn('Fachakte','viewSubject',sl.subject,'ghost')}
+   </div>
+  </div>`;
+ }
+ if(pSt.mode==='upcoming'&&pSt.slot){
+  const sl=pSt.slot;
+  const s=subjectObj(sl.subject);
+  const col=subjectColor(s);
+  const room=sl.room||s?.room||'';
+  return `<div class="kbd-item live-period-banner thin-sub-frame" style="--sub-color:${esc(col)}" data-action="quickLogSlot" data-id="${esc(sl.id)}">
+   <div>
+    <div class="eyebrow" style="color:${esc(col)}">NÄCHSTE STUNDE IN ${pSt.diffMin} MIN. · ${esc(pSt.rangeStr)}</div>
+    <div style="font-size:1.08em;font-weight:800;margin-top:2px;color:${esc(col)}">${sl.period?esc(sl.period)+'. Std · ':''}${esc(subjectName(sl.subject))} ${room?'· Raum '+esc(room):''} ${s?.teacher?'· '+esc(s.teacher):''}</div>
+    <div class="itemmeta">Klicken oder Enter: Schon jetzt Thema, Inhalt oder HA für diese Stunde eintragen</div>
+   </div>
+   <div class="actions">
+    <span class="btn sm" style="border-color:${esc(col)};color:${esc(col)}">✎ HA & Eintrag vorbereiten</span>
+    ${smBtn('Fachakte','viewSubject',sl.subject,'ghost')}
+   </div>
+  </div>`;
+ }
+ return `<div class="kbd-item live-period-banner" data-action="newLesson">
+  <div>
+   <div class="eyebrow">ZEITFENSTER · ${esc(pSt.weekday.toUpperCase())}</div>
+   <div style="font-size:1.05em;font-weight:800;margin-top:2px">${(pSt.weekday==='Donnerstag'||pSt.weekday==='Freitag')?'Heute ist Praktikumstag – keine Schulstunde aktiv':'Aktuell läuft keine Schulstunde'}</div>
+   <div class="itemmeta">Klicken oder Enter: Unterrichtseintrag & Hausaufgaben (HA) manuell anlegen</div>
+  </div>
+  <span class="btn sm primary">＋ Eintrag & HA anlegen</span>
+ </div>`;
+}
+
 function dashboardPage(){
  const open=db.tasks.filter(x=>x.status!=='Erledigt').length,exams=db.exams.filter(x=>x.status!=='Geschrieben').length,unclear=db.learning.filter(x=>x.status!=='Beherrscht').length;
  const todayLessons=db.lessons.filter(x=>x.date===today());
@@ -1013,7 +1122,8 @@ function dashboardPage(){
  const isPraktikumDay=(wd==='Donnerstag'||wd==='Freitag');
  const who=[db.label,db.prefs.userName,db.prefs.schoolClass].filter(Boolean).join(' · ');
 
- return head('NORTHSTAR COMMAND · 5 WFOSWI 11.1','Leitstelle',who?`${who} · KW ${kw} (${curAB}-Woche)`:`Zentrale Übersicht · KW ${kw} (${curAB}-Woche)`,btn('＋ Unterrichtseintrag','newLesson',true)+btn('＋ Arbeit ankündigen','newExam')+btn('◎ 3D-Fachkugel','goWorldmap'))+
+ return head('NORTHSTAR COMMAND · 5 WFOSWI 11.1','Leitstelle',who?`${who} · KW ${kw} (${curAB}-Woche)`:`Zentrale Übersicht · KW ${kw} (${curAB}-Woche)`,btn('＋ Unterricht & HA','newLesson',true)+btn('＋ Arbeit ankündigen','newExam')+btn('◎ 3D-Fachkugel','goWorldmap'))+
+ renderLivePeriodBanner()+
  `<div class="grid stats">${stat('Aktive Fachakten',db.subjects.filter(x=>x.active).length,'Klicken zum Öffnen →','subjects')}${stat('Offene Aufgaben',open,'Klicken zum Öffnen →','tasks')}${stat('Lernvorgänge',unclear,'Klicken zum Öffnen →','learning')}${stat('Fokuszeit (Min.)',Number(db.focusMinutes)||0,`${exams} anstehende Arbeiten →`,'calendar')}</div>
  <div class="grid two">
   <section class="card section">
@@ -1024,9 +1134,9 @@ function dashboardPage(){
    ${todayPlan.length?todayPlan.map(slot=>{
      const s=subjectObj(slot.subject);
      const col=subjectColor(s);
-     return `<div class="kbd-item rowitem click" style="border-left:4px solid ${esc(col)}" data-action="viewSubject" data-id="${esc(slot.subject)}">
-      <div><div class="itemtitle" style="color:${esc(col)}">${slot.period?esc(slot.period)+'. Std · ':''}${esc(subjectName(slot.subject))}</div><div class="itemmeta">${esc(slot.time||'Zeit offen')} ${slot.room||s?.room?'· Raum '+esc(slot.room||s.room):''} ${s?.teacher?'· '+esc(s.teacher):''}</div></div>
-      <div class="actions">${smBtn('Fachakte','viewSubject',slot.subject)}</div>
+     return `<div class="kbd-item rowitem click thin-sub-frame" style="--sub-color:${esc(col)}" data-action="quickLogSlot" data-id="${esc(slot.id)}">
+      <div><div class="itemtitle" style="color:${esc(col)}">${slot.period?esc(slot.period)+'. Std · ':''}${esc(subjectName(slot.subject))}</div><div class="itemmeta">${esc(slot.time||PERIOD_TIMES[String(slot.period||'')]||'Zeit offen')} ${slot.room||s?.room?'· Raum '+esc(slot.room||s.room):''} ${s?.teacher?'· '+esc(s.teacher):''}</div></div>
+      <div class="actions">${smBtn('HA & Eintrag','quickLogSlot',slot.id,'primary')}${smBtn('Fachakte','viewSubject',slot.subject)}</div>
      </div>`;
    }).join(''):empty(isPraktikumDay?`Heute ist ${wd} – Praktikum (kein Schulunterricht eingetragen).`:`Für ${wd} sind keine Stunden eingetragen.`)}
   </section>
@@ -1035,7 +1145,10 @@ function dashboardPage(){
     <h2>${todayLessons.length?'HEUTIGER UNTERRICHT':'LETZTE UNTERRICHTSBEITRÄGE'} · ${db.lessons.length} GESAMT</h2>
     <div class="actions">${smBtn('Alle ansehen →','goLessons','','ghost')}</div>
    </div>
-   ${shownLessons.length?shownLessons.slice(0,5).map(x=>`<div class="kbd-item rowitem click" style="border-left:4px solid ${esc(subjectColor(x.subject))}" data-action="viewLesson" data-id="${esc(x.id)}"><div><div class="itemtitle">${esc(subjectName(x.subject))} · ${esc(x.topic||'Unterrichtseintrag')}</div><div class="itemmeta">${esc(x.date)} ${x.time?'· '+esc(x.time):''}</div></div><div class="actions">${smBtn('Öffnen','viewLesson',x.id)}${smBtn('Bearbeiten','editLesson',x.id)}</div></div>`).join(''):empty('Noch keine Unterrichtseinträge vorhanden.')}
+   ${shownLessons.length?shownLessons.slice(0,5).map(x=>{
+    const col=subjectColor(x.subject);
+    return `<div class="kbd-item rowitem click thin-sub-frame" style="--sub-color:${esc(col)}" data-action="viewLesson" data-id="${esc(x.id)}"><div><div class="itemtitle"><span style="color:${esc(col)}">${esc(subjectName(x.subject))}</span> · ${esc(x.topic||'Unterrichtseintrag')}</div><div class="itemmeta">${esc(x.date)} ${x.time?'· '+esc(x.time):''}${x.homework?' · HA: '+esc(x.homework):''}</div></div><div class="actions">${smBtn('Öffnen','viewLesson',x.id)}${smBtn('Bearbeiten','editLesson',x.id)}</div></div>`;
+   }).join(''):empty('Noch keine Unterrichtseinträge vorhanden.')}
   </section>
  </div>
  <div class="grid two" style="margin-top:12px">
@@ -1044,8 +1157,14 @@ function dashboardPage(){
     <h2>ANGEKÜNDIGTE ARBEITEN & AUFGABEN</h2>
     <div class="actions">${smBtn('Kalender →','goCalendar','','ghost')}</div>
    </div>
-   ${db.exams.filter(x=>x.status!=='Geschrieben').slice(0,4).map(x=>`<div class="kbd-item rowitem click" style="border-left:4px solid ${esc(subjectColor(x.subject))}" data-action="editExam" data-id="${esc(x.id)}"><div><div class="itemtitle">✎ Arbeit: ${esc(x.title)}</div><div class="itemmeta">${esc(subjectName(x.subject))} · Datum: ${esc(x.date||'offen')}</div></div>${badge(x.status)}</div>`).join('')}
-   ${db.tasks.filter(x=>x.status!=='Erledigt').slice(0,3).map(x=>`<div class="kbd-item rowitem click" data-action="editTask" data-id="${esc(x.id)}"><div><div class="itemtitle">${esc(x.title)}</div><div class="itemmeta">${esc(subjectName(x.subject))} · Fällig: ${esc(x.due||'nicht festgelegt')}</div></div><div class="actions">${badge(x.status)}${smBtn('Bearbeiten','editTask',x.id)}</div></div>`).join('')}
+   ${db.exams.filter(x=>x.status!=='Geschrieben').slice(0,4).map(x=>{
+    const col=subjectColor(x.subject);
+    return `<div class="kbd-item rowitem click thin-sub-frame" style="--sub-color:${esc(col)}" data-action="editExam" data-id="${esc(x.id)}"><div><div class="itemtitle">✎ Arbeit: ${esc(x.title)}</div><div class="itemmeta"><span style="color:${esc(col)};font-weight:700">${esc(subjectName(x.subject))}</span> · Datum: ${esc(x.date||'offen')}</div></div>${badge(x.status)}</div>`;
+   }).join('')}
+   ${db.tasks.filter(x=>x.status!=='Erledigt').slice(0,3).map(x=>{
+    const col=subjectColor(x.subject);
+    return `<div class="kbd-item rowitem click thin-sub-frame" style="--sub-color:${esc(col)}" data-action="editTask" data-id="${esc(x.id)}"><div><div class="itemtitle">${esc(x.title)}</div><div class="itemmeta"><span style="color:${esc(col)};font-weight:700">${esc(subjectName(x.subject))}</span> · Fällig: ${esc(x.due||'nicht festgelegt')}</div></div><div class="actions">${badge(x.status)}${smBtn('Bearbeiten','editTask',x.id)}</div></div>`;
+   }).join('')}
    ${(!db.tasks.filter(x=>x.status!=='Erledigt').length && !db.exams.filter(x=>x.status!=='Geschrieben').length)?empty('Keine offenen Aufgaben oder anstehenden Arbeiten.'):''}
   </section>
   <section class="card section"><div class="sectionhead"><h2>SCHNELLNAVIGATION</h2><small>ALLE BEREICHE</small></div>
@@ -1059,20 +1178,20 @@ function dashboardPage(){
    </div>
    <div class="notice" style="margin-top:12px">Tasten: <strong>↑ ↓ ← →</strong> Richtung · <strong>U</strong> Stundenplan · <strong>Enter</strong> starten · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.1.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.2.0</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
-function subjectRows(arr){return arr.map(s=>{const col=subjectColor(s);return `<tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${esc(col)}"></span></td><td class="mono">${esc(s.id)}</td><td><strong style="color:${esc(col)}">${esc(s.name)}</strong></td><td>${esc(s.teacher||'—')}</td><td>${esc(s.room||'—')}</td><td>${badge(s.active?'Aktiv':'Archiviert')}</td><td><div class="actions">${smBtn('Akte öffnen','viewSubject',s.id,'primary')}${smBtn('Bearbeiten','editSubject',s.id)}${smBtn('PDF','pdfSubject',s.id)}${smBtn('Löschen','deleteSubject',s.id,'danger')}</div></td></tr>`}).join('')||`<tr><td colspan="7">${empty('Keine Fachakten gefunden.')}</td></tr>`}
+function subjectRows(arr){return arr.map(s=>{const col=subjectColor(s);return `<tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${esc(col)};border:1.5px solid ${esc(col)}"></span></td><td class="mono">${esc(s.id)}</td><td><strong style="color:${esc(col)}">${esc(s.name)}</strong></td><td>${esc(s.teacher||'—')}</td><td>${esc(s.room||'—')}</td><td>${badge(s.active?'Aktiv':'Archiviert')}</td><td><div class="actions">${smBtn('Akte öffnen','viewSubject',s.id,'primary')}${smBtn('Bearbeiten','editSubject',s.id)}${smBtn('PDF','pdfSubject',s.id)}${smBtn('Löschen','deleteSubject',s.id,'danger')}</div></td></tr>`}).join('')||`<tr><td colspan="7">${empty('Keine Fachakten gefunden.')}</td></tr>`}
 
-function lessonsPage(){return head('DOKUMENTATION · REGISTER 02','Unterrichtsprotokoll','Unterrichtseinträge komplett ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Unterricht dokumentieren','newLesson',true))+`<div class="card section"><div class="toolbar"><input id="lessonSearch" placeholder="Nach Fach, Thema oder Inhalt suchen …"></div><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>DATUM / ZEIT</th><th>FACH</th><th>THEMA & INHALT</th><th>HAUSAUFGABE</th><th>AKTION</th></tr></thead><tbody id="lessonRows">${lessonRows(db.lessons)}</tbody></table></div></div>`}
-function lessonRows(arr){return arr.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.date)}<br><span class="itemmeta">${esc(x.time||'')}</span></td><td><strong style="cursor:pointer;color:${esc(subjectColor(x.subject))}" data-action="viewSubject" data-id="${esc(x.subject)}">${esc(subjectName(x.subject))}</strong></td><td><strong>${esc(x.topic||'Ohne Thema')}</strong><div class="itemmeta">${esc((x.content||'').slice(0,90))}</div></td><td>${esc(x.homework||'—')}</td><td><div class="actions">${smBtn('Öffnen','viewLesson',x.id)}${smBtn('Bearbeiten','editLesson',x.id)}${smBtn('PDF','pdfLesson',x.id)}${smBtn('Löschen','deleteLesson',x.id,'danger')}</div></td></tr>`).join('')||`<tr><td colspan="6">${empty('Noch keine Unterrichtseinträge vorhanden.')}</td></tr>`}
+function lessonsPage(){return head('DOKUMENTATION · REGISTER 02','Unterrichtsprotokoll','Unterrichtseinträge komplett ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Unterricht & HA','newLesson',true))+`<div class="card section"><div class="toolbar"><input id="lessonSearch" placeholder="Nach Fach, Thema oder Inhalt suchen …"></div><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>DATUM / ZEIT</th><th>FACH</th><th>THEMA & INHALT</th><th>HAUSAUFGABEN (HA)</th><th>AKTION</th></tr></thead><tbody id="lessonRows">${lessonRows(db.lessons)}</tbody></table></div></div>`}
+function lessonRows(arr){return arr.map(x=>{const col=subjectColor(x.subject);return `<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.date)}<br><span class="itemmeta">${esc(x.time||'')}</span></td><td><strong style="cursor:pointer;color:${esc(col)}" data-action="viewSubject" data-id="${esc(x.subject)}">${esc(subjectName(x.subject))}</strong></td><td><strong>${esc(x.topic||'Ohne Thema')}</strong><div class="itemmeta">${esc((x.content||'').slice(0,90))}</div></td><td>${esc(x.homework||'—')}</td><td><div class="actions">${smBtn('Öffnen','viewLesson',x.id)}${smBtn('Bearbeiten','editLesson',x.id)}${smBtn('PDF','pdfLesson',x.id)}${smBtn('Löschen','deleteLesson',x.id,'danger')}</div></td></tr>`}).join('')||`<tr><td colspan="6">${empty('Noch keine Unterrichtseinträge vorhanden.')}</td></tr>`}
 
-function tasksPage(){return head('VORGANGSBEARBEITUNG · REGISTER 03','Aufgabenverwaltung','Aufgaben hinzufügen, bearbeiten, Status wechseln oder löschen.',btn('＋ Neue Aufgabe','newTask',true))+`<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>AUFGABE</th><th>FACH</th><th>FÄLLIG</th><th>PRIORITÄT</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.tasks.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.title)}</strong><div class="itemmeta">${esc(x.note||'')}</div></td><td style="color:${esc(subjectColor(x.subject))};font-weight:700">${esc(subjectName(x.subject))}</td><td>${esc(x.due||'—')}</td><td>${esc(x.priority)}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Status','cycleTask',x.id)}${smBtn('Bearbeiten','editTask',x.id)}${smBtn('Löschen','deleteTask',x.id,'danger')}</div></td></tr>`).join('')||`<tr><td colspan="7">${empty('Keine Aufgaben registriert.')}</td></tr>`}</tbody></table></div></div>`}
+function tasksPage(){return head('VORGANGSBEARBEITUNG · REGISTER 03','Aufgabenverwaltung','Aufgaben & Hausaufgaben hinzufügen, bearbeiten, Status wechseln oder löschen.',btn('＋ Neue Aufgabe','newTask',true))+`<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>AUFGABE</th><th>FACH</th><th>FÄLLIG</th><th>PRIORITÄT</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.tasks.map(x=>{const col=subjectColor(x.subject);return `<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.title)}</strong><div class="itemmeta">${esc(x.note||'')}</div></td><td style="color:${esc(col)};font-weight:700">${esc(subjectName(x.subject))}</td><td>${esc(x.due||'—')}</td><td>${esc(x.priority)}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Status','cycleTask',x.id)}${smBtn('Bearbeiten','editTask',x.id)}${smBtn('Löschen','deleteTask',x.id,'danger')}</div></td></tr>`}).join('')||`<tr><td colspan="7">${empty('Keine Aufgaben registriert.')}</td></tr>`}</tbody></table></div></div>`}
 
-function learningPage(){return head('LERNMANAGEMENT · REGISTER 04','Lernlabor','Lernvorgänge hinzufügen, bearbeiten oder löschen.',btn('＋ Lernvorgang anlegen','newLearning',true))+`<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>THEMA</th><th>FACH</th><th>VERSTÄNDNIS</th><th>NÄCHSTER LERNSCHRITT</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.learning.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.topic)}</strong><div class="itemmeta">${esc(x.unclear||'')}</div></td><td style="color:${esc(subjectColor(x.subject))};font-weight:700">${esc(subjectName(x.subject))}</td><td>${esc(x.understanding)}</td><td>${esc(x.next||'—')}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Bearbeiten','editLearning',x.id)}${smBtn('Löschen','deleteLearning',x.id,'danger')}</div></td></tr>`).join('')||`<tr><td colspan="7">${empty('Noch keine Lernvorgänge vorhanden.')}</td></tr>`}</tbody></table></div></div>`}
+function learningPage(){return head('LERNMANAGEMENT · REGISTER 04','Lernlabor','Lernvorgänge hinzufügen, bearbeiten oder löschen.',btn('＋ Lernvorgang anlegen','newLearning',true))+`<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>THEMA</th><th>FACH</th><th>VERSTÄNDNIS</th><th>NÄCHSTER LERNSCHRITT</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.learning.map(x=>{const col=subjectColor(x.subject);return `<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.topic)}</strong><div class="itemmeta">${esc(x.unclear||'')}</div></td><td style="color:${esc(col)};font-weight:700">${esc(subjectName(x.subject))}</td><td>${esc(x.understanding)}</td><td>${esc(x.next||'—')}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Bearbeiten','editLearning',x.id)}${smBtn('Löschen','deleteLearning',x.id,'danger')}</div></td></tr>`}).join('')||`<tr><td colspan="7">${empty('Noch keine Lernvorgänge vorhanden.')}</td></tr>`}</tbody></table></div></div>`}
 
-function examsPage(){return head('TERMINKALENDER · SOFORT IM KALENDER','Prüfungsübersicht','Arbeiten & Prüfungen ankündigen – sie erscheinen sofort im Kalender.',btn('＋ Arbeit ankündigen','newExam',true)+btn('◫ Kalender öffnen','goCalendar'))+`<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>ARBEIT / PRÜFUNG</th><th>FACH</th><th>DATUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.exams.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.title)}</strong><div class="itemmeta">${esc(x.note||'')}</div></td><td style="color:${esc(subjectColor(x.subject))};font-weight:700">${esc(subjectName(x.subject))}</td><td>${esc(x.date||'—')}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Bearbeiten','editExam',x.id)}${smBtn('Löschen','deleteExam',x.id,'danger')}</div></td></tr>`).join('')||`<tr><td colspan="6">${empty('Keine Arbeiten oder Prüfungen eingetragen.')}</td></tr>`}</tbody></table></div></div>`}
+function examsPage(){return head('TERMINKALENDER · SOFORT IM KALENDER','Prüfungsübersicht','Arbeiten & Prüfungen ankündigen – sie erscheinen sofort im Kalender.',btn('＋ Arbeit ankündigen','newExam',true)+btn('◫ Kalender öffnen','goCalendar'))+`<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>ARBEIT / PRÜFUNG</th><th>FACH</th><th>DATUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody>${db.exams.map(x=>{const col=subjectColor(x.subject);return `<tr><td class="mono">${esc(x.id)}</td><td><strong>${esc(x.title)}</strong><div class="itemmeta">${esc(x.note||'')}</div></td><td style="color:${esc(col)};font-weight:700">${esc(subjectName(x.subject))}</td><td>${esc(x.date||'—')}</td><td>${badge(x.status)}</td><td><div class="actions">${smBtn('Bearbeiten','editExam',x.id)}${smBtn('Löschen','deleteExam',x.id,'danger')}</div></td></tr>`}).join('')||`<tr><td colspan="6">${empty('Keine Arbeiten oder Prüfungen eingetragen.')}</td></tr>`}</tbody></table></div></div>`}
 
 function reportsPage(){return head('AUSWERTUNG · REGISTER 06','Berichte & Auswertung','Zusammenfassung deiner dokumentierten Aktivitäten im aktiven Profil.',btn('⇩ Als PDF öffnen / laden','reportPdf',true)+btn('⇩ Bericht (TXT)','reportExport'))+`<div class="grid stats">${stat('Unterrichtseinträge',db.lessons.length,'Gesamt dokumentiert','lessons')}${stat('Aufgaben erledigt',db.tasks.filter(x=>x.status==='Erledigt').length,'Abgeschlossene Aufgaben','tasks')}${stat('Fokuszeit (Min.)',Number(db.focusMinutes)||0,'Gesammelte Lernzeit','learning')}${stat('Arbeiten / Prüfungen',db.exams.length,'Im Kalender erfasst','calendar')}</div><section class="card section"><div class="sectionhead"><h2>AKTIVITÄTSPROTOKOLL</h2><small>LOKALE SYSTEMHISTORIE</small></div>${db.activity.map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.action)}</div><div class="itemmeta">${esc(x.detail)}</div></div><span class="itemmeta">${new Date(x.date).toLocaleString('de-DE')}</span></div>`).join('')||empty('Noch keine Aktivitäten.')}</section>`}
 
@@ -1169,14 +1288,22 @@ function settingsPage(){
  </div>
  <div class="grid two" style="margin-top:12px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.1.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.2.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
 
-function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern'){
+function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern',frameColor=''){
  commandSession=title;
  applyLayout();
+ const box=document.getElementById('modalBox');
+ if(frameColor){
+  box.classList.add('thin-sub-frame');
+  box.style.setProperty('--sub-color',frameColor);
+ }else{
+  box.classList.remove('thin-sub-frame');
+  box.style.removeProperty('--sub-color');
+ }
  document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;modalSave=save;
  const foot=document.getElementById('modalFoot');
  foot.innerHTML=extraFoot+`<button type="button" class="kbd-item btn ghost" id="cancelModal">Abbrechen (^)</button><button type="button" class="kbd-item btn primary" id="saveModal">${esc(saveLabel)}</button>`;
@@ -1187,6 +1314,8 @@ function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern'){
 }
 function closeModal(){
  document.getElementById('modalback').classList.remove('show');
+ const box=document.getElementById('modalBox');
+ if(box){box.classList.remove('thin-sub-frame');box.style.removeProperty('--sub-color')}
  modalSave=null;
  commandSession=page;
  applyLayout();
@@ -1213,16 +1342,58 @@ function newSlot(defaultDay='Montag',defaultPeriod='1'){
 function editSlot(id){
  const x=db.timetable.find(i=>i.id===id);if(!x)return;
  commandSession='Stunde bearbeiten · '+subjectName(x.subject);
+ const col=subjectColor(x.subject);
  openModal('STUNDE BEARBEITEN · '+x.id,`<form><div class="formgrid">${selectField('Wochentag *','day',optList(DAYS,x.day))}${selectField('Fach *','subject',subjectSelect(x.subject))}${field('Stunde (Nr.)','period','','number',x.period||'')}${field('Uhrzeit','time','','text',x.time||'')}${selectField('Wochenrhythmus','week',weekSelect(x.week||'ALL'))}${field('Raum (optional)','room','','text',x.room||'')}${field('Notiz (optional)','note','','text',x.note||'')}</div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
   Object.assign(x,d);log('Stundenplan bearbeitet',`${x.day} · ${subjectName(x.subject)}`);persist();closeModal();render();
- },`<button type="button" class="kbd-item btn danger" id="delSlotModalBtn">Löschen</button>`,'Änderungen speichern');
+ },`<button type="button" class="kbd-item btn danger" id="delSlotModalBtn">Löschen</button>`,'Änderungen speichern',col);
  document.getElementById('delSlotModalBtn').onclick=()=>{closeModal();deleteSlot(id)};
 }
 function deleteSlot(id){
  const x=db.timetable.find(i=>i.id===id);if(!x)return;
  if(!confirm(`Stunde "${x.day} · ${subjectName(x.subject)}" wirklich löschen?`))return;
  db.timetable=db.timetable.filter(i=>i.id!==id);log('Stunde gelöscht',`${x.day} · ${subjectName(x.subject)}`);persist();render();
+}
+
+function quickLogSlot(slotId){
+ const sl=db.timetable.find(i=>i.id===slotId);
+ if(!sl)return newLesson();
+ const s=subjectObj(sl.subject);
+ const col=subjectColor(s);
+ const timeStr=sl.time||PERIOD_TIMES[String(sl.period||'')]||'';
+ const startTime=(timeStr.match(/(\d{1,2}:\d{2})/)||[])[1]||'';
+ commandSession='Stunde & HA · '+subjectName(sl.subject);
+ openModal(
+  `STUNDE EINTRAGEN · ${subjectName(sl.subject).toUpperCase()} (${sl.period?sl.period+'. Std · ':''}${timeStr})`,
+  `<form>
+   <div class="notice thin-sub-frame" style="--sub-color:${esc(col)}">
+    <strong>Fach:</strong> <span style="color:${esc(col)};font-weight:800">${esc(subjectName(sl.subject))}</span> · <strong>Tag:</strong> ${esc(sl.day)} · <strong>Raum:</strong> ${esc(sl.room||s?.room||'—')}
+   </div>
+   <div class="formgrid">
+    ${selectField('Fach *','subject',subjectSelect(sl.subject))}
+    ${field('Datum','date','','date',today())}
+    ${field('Uhrzeit','time','','text',startTime)}
+    ${field('Thema / Unterrichtsinhalt','topic','Was wird / wurde durchgenommen?')}
+    ${textareaField('Was haben wir gemacht?','content','Notizen, Mitschrift oder Schritte')}
+    ${textareaField('Was kommt als Nächstes?','next','Ausblick / nächste Stunde')}
+    ${textareaField('Hausaufgaben (HA)','homework','Aufgabe, Seite, Nummer oder Abgabe')}
+    <label class="checkrow full"><input type="checkbox" name="createTask" checked><span>Hausaufgaben (HA) automatisch als offene Aufgabe speichern</span></label>
+   </div>
+  </form>`,
+  d=>{
+   if(!d.subject)return alert('Bitte ein Fach auswählen.');
+   const id=nextId('NS-UNT',db.lessons);
+   db.lessons.unshift({id,subject:d.subject,date:d.date||today(),time:d.time||'',topic:d.topic||'',content:d.content||'',next:d.next||'',homework:d.homework||''});
+   log('Stunden-Eintrag & HA gespeichert',`${id} · ${subjectName(d.subject)}`);
+   if(d.createTask&&d.homework?.trim())createTaskFromHomework(d.subject,d.homework,d.topic);
+   persist();closeModal();render();
+  },
+  `<button type="button" class="kbd-item btn" id="openSubFromQuick">Fachakte öffnen</button>`,
+  'Alles speichern',
+  col
+ );
+ const subBtn=document.getElementById('openSubFromQuick');
+ if(subBtn)subBtn.onclick=()=>{closeModal();viewSubject(sl.subject)};
 }
 
 function newSubject(){
@@ -1232,11 +1403,12 @@ function newSubject(){
 function editSubject(id){
  const s=db.subjects.find(x=>x.id===id);if(!s)return;
  commandSession='Fachakte bearbeiten · '+s.name;
- openModal('FACHAKTE BEARBEITEN · '+s.id,`<form><div class="formgrid">${field('Fachname *','name','','text',s.name)}${field('Kräftige Fachfarbe','color','','color',subjectColor(s))}${field('Lehrkraft / Ansprechpartner','teacher','','text',s.teacher||'')}${field('Raum / Ort','room','','text',s.room||'')}${field('Zeit / Plan-Info','schedule','','text',s.schedule||'')}${selectField('Status','active',`<option value="1" ${s.active?'selected':''}>Aktiv</option><option value="0" ${!s.active?'selected':''}>Archiviert</option>`)}${textareaField('Bemerkungen','notes','','text',s.notes||'')}</div></form>`,d=>{
+ const col=subjectColor(s);
+ openModal('FACHAKTE BEARBEITEN · '+s.id,`<form><div class="formgrid">${field('Fachname *','name','','text',s.name)}${field('Kräftige Fachfarbe','color','','color',col)}${field('Lehrkraft / Ansprechpartner','teacher','','text',s.teacher||'')}${field('Raum / Ort','room','','text',s.room||'')}${field('Zeit / Plan-Info','schedule','','text',s.schedule||'')}${selectField('Status','active',`<option value="1" ${s.active?'selected':''}>Aktiv</option><option value="0" ${!s.active?'selected':''}>Archiviert</option>`)}${textareaField('Bemerkungen','notes','','text',s.notes||'')}</div></form>`,d=>{
   if(!d.name?.trim())return alert('Bitte einen Fachnamen eingeben.');
   s.name=d.name.trim();s.color=d.color||subjectColor(s);s.teacher=d.teacher||'';s.room=d.room||'';s.schedule=d.schedule||'';s.active=d.active==='1';s.notes=d.notes||'';
   log('Fachakte bearbeitet',`${s.id} · ${s.name}`);persist();closeModal();render();
- },'','Änderungen speichern');
+ },'','Änderungen speichern',col);
 }
 function viewSubject(id){
  const s=db.subjects.find(x=>x.id===id);if(!s)return alert('Dieses Fach existiert nicht mehr.');
@@ -1245,18 +1417,19 @@ function viewSubject(id){
  const slots=db.timetable.filter(x=>x.subject===id),lessons=db.lessons.filter(x=>x.subject===id),tasks=db.tasks.filter(x=>x.subject===id),exams=db.exams.filter(x=>x.subject===id);
  openModal(
   'KOMPLETTE FACHAKTE · '+s.name.toUpperCase(),
-  `<div class="notice" style="border-left:6px solid ${esc(col)}"><strong>${esc(s.id)}</strong> · ${esc(db.label)} · Farbe: <span style="color:${esc(col)};font-weight:800">${esc(col)}</span></div>
+  `<div class="notice thin-sub-frame" style="--sub-color:${esc(col)}"><strong>${esc(s.id)}</strong> · ${esc(db.label)} · Fachfarbe: <span style="color:${esc(col)};font-weight:800">${esc(col)}</span></div>
    <div class="kv"><span>Fachbezeichnung</span><strong style="color:${esc(col)}">${esc(s.name)}</strong></div>
    <div class="kv"><span>Lehrkraft</span>${esc(s.teacher||'Nicht eingetragen')}</div>
    <div class="kv"><span>Standard-Raum</span>${esc(s.room||'Nicht eingetragen')}</div>
-   <div class="kv"><span>Stundenplan</span>${slots.length?slots.map(sl=>`${esc(sl.day)} (${sl.period?sl.period+'. Std ':''}${esc(sl.time||'')})`).join(', '):esc(s.schedule||'Keine Stunden eingetragen')}</div>
-   ${s.notes?`<div class="detailbox">${esc(s.notes)}</div>`:''}
-   <div class="dossiersec"><h4><span>Unterrichtsprotokolle (${lessons.length})</span><button type="button" class="kbd-item btn sm" id="addLessonForSub">＋ Protokoll</button></h4>${lessons.length?lessons.map(l=>`<div class="kbd-item minirow click" data-sublesson="${esc(l.id)}"><div><strong>${esc(l.date)}</strong> · ${esc(l.topic||'Ohne Thema')}<div class="itemmeta">${esc((l.content||'').slice(0,95))}</div></div><span class="mono">Öffnen →</span></div>`).join(''):'<div class="itemmeta">Noch keine Unterrichtseinträge zu diesem Fach.</div>'}</div>
-   <div class="dossiersec"><h4><span>Aufgaben (${tasks.length})</span><button type="button" class="kbd-item btn sm" id="addTaskForSub">＋ Aufgabe</button></h4>${tasks.length?tasks.map(t=>`<div class="kbd-item minirow click" data-subtask="${esc(t.id)}"><div><strong>${esc(t.title)}</strong><div class="itemmeta">Fällig: ${esc(t.due||'—')} · Priorität: ${esc(t.priority)}</div></div>${badge(t.status)}</div>`).join(''):'<div class="itemmeta">Keine Aufgaben zu diesem Fach.</div>'}</div>
-   <div class="dossiersec"><h4><span>Arbeiten / Prüfungen (${exams.length})</span><button type="button" class="kbd-item btn sm" id="addExamForSub">＋ Arbeit</button></h4>${exams.length?exams.map(ex=>`<div class="kbd-item minirow click" data-subexam="${esc(ex.id)}"><div><strong>${esc(ex.title)}</strong><div class="itemmeta">Datum: ${esc(ex.date||'—')}</div></div>${badge(ex.status)}</div>`).join(''):'<div class="itemmeta">Keine Arbeiten zu diesem Fach.</div>'}</div>`,
+   <div class="kv"><span>Stundenplan</span>${slots.length?slots.map(sl=>`${esc(sl.day)} (${sl.period?sl.period+'. Std ':''}${esc(sl.time||PERIOD_TIMES[String(sl.period||'')]||'')})`).join(', '):esc(s.schedule||'Keine Stunden eingetragen')}</div>
+   ${s.notes?`<div class="detailbox thin-sub-frame" style="--sub-color:${esc(col)}">${esc(s.notes)}</div>`:''}
+   <div class="dossiersec"><h4><span>Unterrichtsprotokolle (${lessons.length})</span><button type="button" class="kbd-item btn sm" id="addLessonForSub">＋ Protokoll & HA</button></h4>${lessons.length?lessons.map(l=>`<div class="kbd-item minirow click thin-sub-frame" style="--sub-color:${esc(col)}" data-sublesson="${esc(l.id)}"><div><strong>${esc(l.date)}</strong> · ${esc(l.topic||'Ohne Thema')}<div class="itemmeta">${esc((l.content||'').slice(0,95))}${l.homework?' · HA: '+esc(l.homework):''}</div></div><span class="mono">Öffnen →</span></div>`).join(''):'<div class="itemmeta">Noch keine Unterrichtseinträge zu diesem Fach.</div>'}</div>
+   <div class="dossiersec"><h4><span>Aufgaben (${tasks.length})</span><button type="button" class="kbd-item btn sm" id="addTaskForSub">＋ Aufgabe</button></h4>${tasks.length?tasks.map(t=>`<div class="kbd-item minirow click thin-sub-frame" style="--sub-color:${esc(col)}" data-subtask="${esc(t.id)}"><div><strong>${esc(t.title)}</strong><div class="itemmeta">Fällig: ${esc(t.due||'—')} · Priorität: ${esc(t.priority)}</div></div>${badge(t.status)}</div>`).join(''):'<div class="itemmeta">Keine Aufgaben zu diesem Fach.</div>'}</div>
+   <div class="dossiersec"><h4><span>Arbeiten / Prüfungen (${exams.length})</span><button type="button" class="kbd-item btn sm" id="addExamForSub">＋ Arbeit</button></h4>${exams.length?exams.map(ex=>`<div class="kbd-item minirow click thin-sub-frame" style="--sub-color:${esc(col)}" data-subexam="${esc(ex.id)}"><div><strong>${esc(ex.title)}</strong><div class="itemmeta">Datum: ${esc(ex.date||'—')}</div></div>${badge(ex.status)}</div>`).join(''):'<div class="itemmeta">Keine Arbeiten zu diesem Fach.</div>'}</div>`,
   ()=>closeModal(),
   `<button type="button" class="kbd-item btn danger" id="delSubjectModalBtn">Löschen</button><button type="button" class="kbd-item btn" id="editSubjectModalBtn">Stammdaten / Farbe</button><button type="button" class="kbd-item btn" id="pdfSubjectBtn">⇩ PDF</button>`,
-  'Schließen (^)'
+  'Schließen (^)',
+  col
  );
  document.getElementById('pdfSubjectBtn').onclick=()=>{closeModal();exportSubjectPdf(s.id)};
  document.getElementById('editSubjectModalBtn').onclick=()=>{closeModal();editSubject(s.id)};
@@ -1278,57 +1451,63 @@ function createTaskFromHomework(subjectId,homeworkText,topicText){
 }
 function newLesson(preSub=''){
  commandSession='Neuer Unterrichtseintrag';
- openModal('UNTERRICHTSPROTOKOLL · NEUER VORGANG',`<form><div class="notice">Der Unterrichtseintrag erhält eine automatische Vorgangsnummer und wird mit der gewählten Fachakte verknüpft.</div><div class="formgrid">${selectField('Fach *','subject',subjectSelect(preSub))}${field('Datum','date','','date',today())}${field('Uhrzeit','time','','time')}${field('Thema / Unterrichtsinhalt','topic','Thema der Stunde')}${textareaField('Was haben wir gemacht?','content','Inhalte und Ablauf der Stunde')}${textareaField('Was kommt als Nächstes?','next','Ausblick')}${textareaField('Hausaufgaben','homework','Aufgabe und Seite / Nummer')}<label class="checkrow full"><input type="checkbox" name="createTask" checked><span>Hausaufgabe automatisch als offene Aufgabe anlegen</span></label></div></form>`,d=>{
+ const col=preSub?subjectColor(preSub):'';
+ openModal('UNTERRICHTSPROTOKOLL · NEUER VORGANG',`<form><div class="notice">Der Unterrichtseintrag erhält eine automatische Vorgangsnummer und wird mit der gewählten Fachakte verknüpft.</div><div class="formgrid">${selectField('Fach *','subject',subjectSelect(preSub))}${field('Datum','date','','date',today())}${field('Uhrzeit','time','','time')}${field('Thema / Unterrichtsinhalt','topic','Thema der Stunde')}${textareaField('Was haben wir gemacht?','content','Inhalte und Ablauf der Stunde')}${textareaField('Was kommt als Nächstes?','next','Ausblick')}${textareaField('Hausaufgaben (HA)','homework','Aufgabe und Seite / Nummer')}<label class="checkrow full"><input type="checkbox" name="createTask" checked><span>Hausaufgaben (HA) automatisch als offene Aufgabe anlegen</span></label></div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
   const id=nextId('NS-UNT',db.lessons);
   db.lessons.unshift({id,subject:d.subject,date:d.date,time:d.time,topic:d.topic,content:d.content,next:d.next,homework:d.homework});
   log('Unterricht dokumentiert',`${id} · ${subjectName(d.subject)}`);
   if(d.createTask&&d.homework?.trim())createTaskFromHomework(d.subject,d.homework,d.topic);
   persist();closeModal();render();
- });
+ },'','Alles speichern',col);
 }
 function editLesson(id){
  const x=db.lessons.find(i=>i.id===id);if(!x)return;
  commandSession='Unterricht bearbeiten · '+x.id;
- openModal('UNTERRICHTSPROTOKOLL BEARBEITEN · '+x.id,`<form><div class="formgrid">${selectField('Fach *','subject',subjectSelect(x.subject))}${field('Datum','date','','date',x.date||today())}${field('Uhrzeit','time','','time',x.time||'')}${field('Thema / Unterrichtsinhalt','topic','','text',x.topic||'')}${textareaField('Was haben wir gemacht?','content','','text',x.content||'')}${textareaField('Was kommt als Nächstes?','next','','text',x.next||'')}${textareaField('Hausaufgaben','homework','','text',x.homework||'')}<label class="checkrow full"><input type="checkbox" name="createTask"><span>Hausaufgabe als neue offene Aufgabe übernehmen</span></label></div></form>`,d=>{
+ const col=subjectColor(x.subject);
+ openModal('UNTERRICHTSPROTOKOLL BEARBEITEN · '+x.id,`<form><div class="formgrid">${selectField('Fach *','subject',subjectSelect(x.subject))}${field('Datum','date','','date',x.date||today())}${field('Uhrzeit','time','','time',x.time||'')}${field('Thema / Unterrichtsinhalt','topic','','text',x.topic||'')}${textareaField('Was haben wir gemacht?','content','','text',x.content||'')}${textareaField('Was kommt als Nächstes?','next','','text',x.next||'')}${textareaField('Hausaufgaben (HA)','homework','','text',x.homework||'')}<label class="checkrow full"><input type="checkbox" name="createTask"><span>Hausaufgaben (HA) als neue offene Aufgabe übernehmen</span></label></div></form>`,d=>{
   if(!d.subject)return alert('Bitte ein Fach auswählen.');
   x.subject=d.subject;x.date=d.date;x.time=d.time;x.topic=d.topic;x.content=d.content;x.next=d.next;x.homework=d.homework;
   log('Unterricht bearbeitet',`${x.id} · ${subjectName(x.subject)}`);
   if(d.createTask&&d.homework?.trim())createTaskFromHomework(d.subject,d.homework,d.topic);
   persist();closeModal();render();
- },'','Änderungen speichern');
+ },'','Änderungen speichern',col);
 }
 function viewLesson(id){
  const x=db.lessons.find(i=>i.id===id);if(!x)return;
  commandSession='Unterricht · '+x.id;
- openModal('UNTERRICHTSPROTOKOLL · '+x.id,`<div class="kv"><span>Fach</span><strong style="cursor:pointer;color:${esc(subjectColor(x.subject))}" id="openSubFromLesson">${esc(subjectName(x.subject))} (Akte öffnen →)</strong></div><div class="kv"><span>Datum & Uhrzeit</span>${esc(x.date||'—')} ${x.time?'· '+esc(x.time):''}</div><div class="kv"><span>Thema</span><strong>${esc(x.topic||'Ohne Thema')}</strong></div><div class="field" style="margin-top:10px"><label>Was haben wir gemacht?</label><div class="detailbox">${esc(x.content||'Keine Angaben hinterlegt.')}</div></div><div class="field"><label>Was kommt als Nächstes?</label><div class="detailbox">${esc(x.next||'Keine Angaben hinterlegt.')}</div></div><div class="field"><label>Hausaufgaben</label><div class="detailbox">${esc(x.homework||'Keine Hausaufgaben eingetragen.')}</div></div>`,()=>closeModal(),`<button type="button" class="kbd-item btn danger" id="delLessonModalBtn">Löschen</button><button type="button" class="kbd-item btn" id="editLessonModalBtn">Bearbeiten</button><button type="button" class="kbd-item btn" id="pdfLessonModalBtn">⇩ Als PDF</button>`,'Schließen (^)');
+ const col=subjectColor(x.subject);
+ openModal('UNTERRICHTSPROTOKOLL · '+x.id,`<div class="kv"><span>Fach</span><strong style="cursor:pointer;color:${esc(col)}" id="openSubFromLesson">${esc(subjectName(x.subject))} (Akte öffnen →)</strong></div><div class="kv"><span>Datum & Uhrzeit</span>${esc(x.date||'—')} ${x.time?'· '+esc(x.time):''}</div><div class="kv"><span>Thema</span><strong>${esc(x.topic||'Ohne Thema')}</strong></div><div class="field" style="margin-top:10px"><label>Was haben wir gemacht?</label><div class="detailbox">${esc(x.content||'Keine Angaben hinterlegt.')}</div></div><div class="field"><label>Was kommt als Nächstes?</label><div class="detailbox">${esc(x.next||'Keine Angaben hinterlegt.')}</div></div><div class="field"><label>Hausaufgaben (HA)</label><div class="detailbox">${esc(x.homework||'Keine Hausaufgaben eingetragen.')}</div></div>`,()=>closeModal(),`<button type="button" class="kbd-item btn danger" id="delLessonModalBtn">Löschen</button><button type="button" class="kbd-item btn" id="editLessonModalBtn">Bearbeiten</button><button type="button" class="kbd-item btn" id="pdfLessonModalBtn">⇩ Als PDF</button>`,'Schließen (^)',col);
  document.getElementById('openSubFromLesson').onclick=()=>{closeModal();viewSubject(x.subject)};
  document.getElementById('editLessonModalBtn').onclick=()=>{closeModal();editLesson(x.id)};
  document.getElementById('pdfLessonModalBtn').onclick=()=>{closeModal();exportLessonPdf(x.id)};
  document.getElementById('delLessonModalBtn').onclick=()=>{closeModal();deleteLesson(x.id)};
 }
 
-function newTask(preSub=''){commandSession='Neue Aufgabe';openModal('AUFGABENVERWALTUNG · NEUER VORGANG',`<form><div class="formgrid">${field('Aufgabe *','title','z. B. Übungsblatt bearbeiten')}${selectField('Fach','subject',subjectSelect(preSub))}${field('Fällig am','due','','date')}${selectField('Priorität','priority','<option>Normal</option><option>Hoch</option><option>Niedrig</option>')}${selectField('Status','status','<option>Offen</option><option>In Bearbeitung</option><option>Erledigt</option>')}${textareaField('Notiz','note','Weitere Angaben')}</div></form>`,d=>{if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');const id=nextId('NS-AFG',db.tasks);db.tasks.unshift({id,...d});log('Aufgabe angelegt',`${id} · ${d.title.trim()}`);if(d.status==='Erledigt')triggerConfetti();closeModal();render()})}
+function newTask(preSub=''){const col=preSub?subjectColor(preSub):'';commandSession='Neue Aufgabe';openModal('AUFGABENVERWALTUNG · NEUER VORGANG',`<form><div class="formgrid">${field('Aufgabe *','title','z. B. Übungsblatt bearbeiten')}${selectField('Fach','subject',subjectSelect(preSub))}${field('Fällig am','due','','date')}${selectField('Priorität','priority','<option>Normal</option><option>Hoch</option><option>Niedrig</option>')}${selectField('Status','status','<option>Offen</option><option>In Bearbeitung</option><option>Erledigt</option>')}${textareaField('Notiz','note','Weitere Angaben')}</div></form>`,d=>{if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');const id=nextId('NS-AFG',db.tasks);db.tasks.unshift({id,...d});log('Aufgabe angelegt',`${id} · ${d.title.trim()}`);if(d.status==='Erledigt')triggerConfetti();closeModal();render()},'','Eintrag speichern',col)}
 function editTask(id){
  const x=db.tasks.find(i=>i.id===id);if(!x)return;const prev=x.status;
  commandSession='Aufgabe bearbeiten · '+x.id;
+ const col=x.subject?subjectColor(x.subject):'';
  openModal('AUFGABE BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Aufgabe *','title','','text',x.title)}${selectField('Fach','subject',subjectSelect(x.subject))}${field('Fällig am','due','','date',x.due||'')}${selectField('Priorität','priority',optList(['Normal','Hoch','Niedrig'],x.priority))}${selectField('Status','status',optList(['Offen','In Bearbeitung','Erledigt'],x.status))}${textareaField('Notiz','note','','text',x.note||'')}</div></form>`,d=>{
   if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');Object.assign(x,d);x.title=d.title.trim();
   log('Aufgabe bearbeitet',`${x.id} · ${x.title}`);persist();closeModal();render();
   if(prev!=='Erledigt'&&x.status==='Erledigt')triggerConfetti();
- },'','Änderungen speichern');
+ },'','Änderungen speichern',col);
 }
-function newLearning(preSub=''){commandSession='Neuer Lernvorgang';openModal('LERNLABOR · NEUER LERNVORGANG',`<form><div class="formgrid">${field('Lernthema *','topic','z. B. Kurvendiskussion')}${selectField('Fach','subject',subjectSelect(preSub))}${selectField('Verständnis','understanding','<option>Noch unklar</option><option>Teilweise verstanden</option><option>Sicher</option>')}${selectField('Status','status','<option>Offen</option><option>In Arbeit</option><option>Beherrscht</option>')}${textareaField('Was habe ich nicht verstanden?','unclear','Beschreibe die Schwierigkeit')}${textareaField('Was muss ich üben?','practice','Übungsbedarf')}${textareaField('Nächster Lernschritt','next','Was machst du als Nächstes?')}</div></form>`,d=>{if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');const id=nextId('NS-LRN',db.learning);db.learning.unshift({id,...d});log('Lernvorgang angelegt',`${id} · ${d.topic.trim()}`);closeModal();render()})}
+function newLearning(preSub=''){const col=preSub?subjectColor(preSub):'';commandSession='Neuer Lernvorgang';openModal('LERNLABOR · NEUER LERNVORGANG',`<form><div class="formgrid">${field('Lernthema *','topic','z. B. Kurvendiskussion')}${selectField('Fach','subject',subjectSelect(preSub))}${selectField('Verständnis','understanding','<option>Noch unklar</option><option>Teilweise verstanden</option><option>Sicher</option>')}${selectField('Status','status','<option>Offen</option><option>In Arbeit</option><option>Beherrscht</option>')}${textareaField('Was habe ich nicht verstanden?','unclear','Beschreibe die Schwierigkeit')}${textareaField('Was muss ich üben?','practice','Übungsbedarf')}${textareaField('Nächster Lernschritt','next','Was machst du als Nächstes?')}</div></form>`,d=>{if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');const id=nextId('NS-LRN',db.learning);db.learning.unshift({id,...d});log('Lernvorgang angelegt',`${id} · ${d.topic.trim()}`);closeModal();render()},'','Eintrag speichern',col)}
 function editLearning(id){
  const x=db.learning.find(i=>i.id===id);if(!x)return;
  commandSession='Lernvorgang bearbeiten · '+x.id;
+ const col=x.subject?subjectColor(x.subject):'';
  openModal('LERNVORGANG BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Lernthema *','topic','','text',x.topic)}${selectField('Fach','subject',subjectSelect(x.subject))}${selectField('Verständnis','understanding',optList(['Noch unklar','Teilweise verstanden','Sicher'],x.understanding))}${selectField('Status','status',optList(['Offen','In Arbeit','Beherrscht'],x.status))}${textareaField('Was habe ich nicht verstanden?','unclear','','text',x.unclear||'')}${textareaField('Was muss ich üben?','practice','','text',x.practice||'')}${textareaField('Nächster Lernschritt','next','','text',x.next||'')}</div></form>`,d=>{
   if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');Object.assign(x,d);x.topic=d.topic.trim();
   log('Lernvorgang bearbeitet',`${x.id} · ${x.topic}`);persist();closeModal();render();
- },'','Änderungen speichern');
+ },'','Änderungen speichern',col);
 }
 function newExam(preSub='',preDate=''){
  commandSession='Arbeit ankündigen';
+ const col=preSub?subjectColor(preSub):'';
  openModal('ARBEIT / PRÜFUNG ANKÜNDIGEN · SOFORT IM KALENDER',`<form><div class="notice">Nach dem Speichern erscheint die Arbeit sofort im Kalender am gewählten Datum.</div><div class="formgrid">${field('Arbeit / Thema *','title','z. B. Klassenarbeit / Test')}${selectField('Fach','subject',subjectSelect(preSub))}${field('Datum *','date','','date',preDate||today())}${selectField('Status','status','<option>Geplant</option><option>Geschrieben</option>')}${textareaField('Stoff / Lernhinweise','note','Was kommt dran?')}</div></form>`,d=>{
   if(!d.title?.trim())return alert('Bitte einen Titel für die Arbeit eingeben.');
   const id=nextId('NS-PRF',db.exams);
@@ -1341,15 +1520,16 @@ function newExam(preSub='',preDate=''){
   }
   log('Arbeit angekündigt (Kalender)',`${id} · ${d.title.trim()} (${dt})`);
   persist();closeModal();render();
- });
+ },'','Eintrag speichern',col);
 }
 function editExam(id){
  const x=db.exams.find(i=>i.id===id);if(!x)return;
  commandSession='Arbeit bearbeiten · '+x.id;
+ const col=x.subject?subjectColor(x.subject):'';
  openModal('ARBEIT / PRÜFUNG BEARBEITEN · '+x.id,`<form><div class="formgrid">${field('Arbeit / Thema *','title','','text',x.title)}${selectField('Fach','subject',subjectSelect(x.subject))}${field('Datum','date','','date',x.date||'')}${selectField('Status','status',optList(['Geplant','Geschrieben'],x.status))}${textareaField('Stoff / Lernhinweise','note','','text',x.note||'')}</div></form>`,d=>{
   if(!d.title?.trim())return alert('Bitte einen Titel eingeben.');Object.assign(x,d);x.title=d.title.trim();
   log('Arbeit bearbeitet',`${x.id} · ${x.title}`);persist();closeModal();render();
- },`<button type="button" class="kbd-item btn danger" id="delExamModalBtn">Löschen</button>`,'Änderungen speichern');
+ },`<button type="button" class="kbd-item btn danger" id="delExamModalBtn">Löschen</button>`,'Änderungen speichern',col);
  document.getElementById('delExamModalBtn').onclick=()=>{closeModal();deleteExam(id)};
 }
 
@@ -1416,7 +1596,7 @@ function exportLessonPdf(id){
  const x=db.lessons.find(i=>i.id===id);if(!x)return;const sub=subjectName(x.subject);
  log('Unterrichtsprotokoll als PDF geöffnet',`${x.id} · ${sub}`);
  const lines=[`NORTHSTAR COMMAND - UNTERRICHTSPROTOKOLL (${x.id})`,profileMetaLine(),'--------------------------------------------------------------------------',`Fach: ${sub} | Datum: ${x.date||'-'} ${x.time||''}`,`Thema: ${x.topic||'Ohne Thema'}`,'',...wrapLines(x.content||'Keine Angaben')];
- openPdfPreview(`${x.id}_${sub}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · UNTERRICHTSPROTOKOLL</small><h1>${esc(sub)} · ${esc(x.topic||'Unterrichtseintrag')}</h1></div><small>${esc(x.id)} · ${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Inhalt</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.content||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Ausblick</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.next||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Hausaufgaben</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.homework||'Keine Hausaufgaben eingetragen.')}</div></div>`,lines);
+ openPdfPreview(`${x.id}_${sub}.pdf`,`<div class="pdf-head"><div><small>NORTHSTAR COMMAND · UNTERRICHTSPROTOKOLL</small><h1>${esc(sub)} · ${esc(x.topic||'Unterrichtseintrag')}</h1></div><small>${esc(x.id)} · ${esc(profileMetaLine())}</small></div><div class="pdf-block"><h2>Inhalt</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.content||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Ausblick</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.next||'Keine Angaben hinterlegt.')}</div></div><div class="pdf-block"><h2>Hausaufgaben (HA)</h2><div class="pdf-row" style="white-space:pre-wrap">${esc(x.homework||'Keine Hausaufgaben eingetragen.')}</div></div>`,lines);
 }
 function exportReportPdf(){
  log('Gesamtbericht als PDF geöffnet',today());
@@ -1502,6 +1682,7 @@ function action(a,id){
  else if(a==='goWorldmap'){page='worldmap';commandSession='3D-Fachkugel';render()}
  else if(a==='goLessons'){page='lessons';commandSession='Unterricht';render()}
  else if(a==='goTasks'){page='tasks';commandSession='Aufgaben';render()}
+ else if(a==='quickLogSlot')quickLogSlot(id);
  else if(a==='reloadSchoolPlan'){
   if(!confirm('Stundenplan und Fächer auf den Plan aus dem Bild (5 WFOSWI 11.1, Do/Fr frei) zurücksetzen?'))return;
   const preset=buildSchoolPreset();db.subjects=preset.subjects;db.timetable=preset.timetable;
@@ -1547,7 +1728,6 @@ function action(a,id){
  else if(a==='reset'&&confirm(`Wirklich alle Daten im Profil "${db.label}" zurücksetzen? Erstelle vorher ein Backup.`)){const fresh=makeProfileData(db.label,store.activeProfile==='p1');store.profiles[store.activeProfile]=fresh;db=fresh;persist();log('Profil zurückgesetzt',db.label);render()}
 }
 
-// Räumliche 2D-Navigation nach tatsächlichen Bildschirmkoordinaten
 function isVisibleFocusable(el){
  if(!el||!(el instanceof HTMLElement))return false;
  if(el.closest('.hidden')||el.classList.contains('hidden'))return false;
@@ -1585,31 +1765,14 @@ function findDirectionalTarget(currentEl,dir){
   const dx=bx-ax, dy=by-ay;
 
   let valid=false, primaryDist=0, crossDist=0;
-  if(dir==='right'){
-   valid=dx>8;
-   primaryDist=dx;
-   crossDist=Math.abs(dy);
-  }else if(dir==='left'){
-   valid=dx<-8;
-   primaryDist=-dx;
-   crossDist=Math.abs(dy);
-  }else if(dir==='down'){
-   valid=dy>8;
-   primaryDist=dy;
-   crossDist=Math.abs(dx);
-  }else if(dir==='up'){
-   valid=dy<-8;
-   primaryDist=-dy;
-   crossDist=Math.abs(dx);
-  }
+  if(dir==='right'){valid=dx>8;primaryDist=dx;crossDist=Math.abs(dy)}
+  else if(dir==='left'){valid=dx<-8;primaryDist=-dx;crossDist=Math.abs(dy)}
+  else if(dir==='down'){valid=dy>8;primaryDist=dy;crossDist=Math.abs(dx)}
+  else if(dir==='up'){valid=dy<-8;primaryDist=-dy;crossDist=Math.abs(dx)}
   if(!valid)return;
 
-  // Starke Gewichtung der Achsen-Ausrichtung, damit man wirklich in die gedrückte Richtung läuft
   const score=primaryDist + crossDist*2.1;
-  if(score<bestScore){
-   bestScore=score;
-   best=el;
-  }
+  if(score<bestScore){bestScore=score;best=el}
  });
 
  return best||currentEl;
@@ -1633,43 +1796,28 @@ document.addEventListener('keydown',e=>{
  const activeEl=document.activeElement;
  const isTyping=activeEl&&(activeEl.tagName==='INPUT'||activeEl.tagName==='TEXTAREA'||activeEl.tagName==='SELECT');
 
- // ^ Taste: Exit vom aktuellen Befehl (nicht vom Programm)
  if(e.key==='^'){
   e.preventDefault();
-  if(document.getElementById('pdfOverlay').classList.contains('show')){
-   closePdfPreview();
-   return;
-  }
-  if(document.getElementById('modalback').classList.contains('show')){
-   closeModal();
-   return;
-  }
+  if(document.getElementById('pdfOverlay').classList.contains('show')){closePdfPreview();return}
+  if(document.getElementById('modalback').classList.contains('show')){closeModal();return}
   if(isTyping){
    activeEl.blur();
    document.getElementById('globalSearchPop').classList.remove('show');
-   kbdActive=true;
-   updateKbdFocus();
+   kbdActive=true;updateKbdFocus();
    return;
   }
   if(page!=='dashboard'){
-   page='dashboard';
-   commandSession='Leitstelle';
-   kbdCurrentEl=null;
-   render();
+   page='dashboard';commandSession='Leitstelle';kbdCurrentEl=null;render();
    return;
   }
   kbdActive=true;updateKbdFocus();
   return;
  }
 
- // U Taste: Direkter Sprung in den Stundenplan (wenn nicht in einem Eingabefeld)
  if(!isTyping&&(e.key==='u'||e.key==='U')){
   e.preventDefault();
   if(document.getElementById('modalback').classList.contains('show'))closeModal();
-  page='timetable';
-  commandSession='Stundenplan (Untis)';
-  kbdCurrentEl=null;
-  render();
+  page='timetable';commandSession='Stundenplan (Untis)';kbdCurrentEl=null;render();
   return;
  }
 
@@ -1692,11 +1840,7 @@ document.addEventListener('keydown',e=>{
   const target=(kbdCurrentEl && targets.includes(kbdCurrentEl)) ? kbdCurrentEl : targets[0];
   kbdCurrentEl=target;
   if(target){
-   if(target.matches('input,select,textarea')){
-    target.focus();
-   }else{
-    target.click();
-   }
+   if(target.matches('input,select,textarea')){target.focus()}else{target.click()}
   }
  }
 });
