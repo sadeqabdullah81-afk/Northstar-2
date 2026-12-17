@@ -271,7 +271,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
  <div>
   <div class="navlabel">COMMAND CENTER</div>
   <nav class="nav">
-   <button type="button" class="active" data-page="dashboard"><span class="ico">▦</span>Leitstelle</button>
+   <button type="button" class="kbd-nav active" data-page="dashboard"><span class="ico">▦</span>Leitstelle</button>
    <button type="button" class="kbd-nav" data-page="timetable"><span class="ico">⊞</span>Stundenplan (Untis)</button>
    <button type="button" class="kbd-nav" data-page="calendar"><span class="ico">◫</span>Kalender</button>
    <button type="button" class="kbd-nav" data-page="worldmap"><span class="ico">◎</span>3D-Fachkugel</button>
@@ -298,9 +298,9 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
  </div>
  <div class="cmdbar">
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
-  <span id="cmdHintText">↑↓←→ bewegen · Enter ausführen · ^ Befehl verlassen</span>
+  <span id="cmdHintText">↑↓←→ Raum-Steuerung · U Plan · Enter · ^ Exit</span>
  </div>
- <div class="sidefoot">VERSION 2.0.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.1.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -313,8 +313,8 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
    <div class="searchpop" id="globalSearchPop"></div>
   </div>
   <div class="topright">
-   <button type="button" class="timerpill" id="timerBtn" title="Fokus-Timer starten / verwalten">⏱ <span id="timerDisplay">25:00</span></button>
-   <button type="button" class="btn sm ghost" id="quickStyleBtn" title="Schrift & Design anpassen">✦ Stil</button>
+   <button type="button" class="kbd-item timerpill" id="timerBtn" title="Fokus-Timer starten / verwalten">⏱ <span id="timerDisplay">25:00</span></button>
+   <button type="button" class="kbd-item btn sm ghost" id="quickStyleBtn" title="Schrift & Design anpassen">✦ Stil</button>
    <span class="badge" id="topProfileBadge">PROFIL 1</span>
    <span class="live"><i class="dot"></i> AKTIV</span>
    <span class="clocklabel" id="dateNow"></span>
@@ -329,9 +329,9 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
  <div class="pdf-bar">
   <strong style="font-size:13px;letter-spacing:.7px">PDF-VORSCHAU & DOWNLOAD</strong>
   <div class="actions">
-   <button type="button" class="btn primary" id="pdfDirectDownloadBtn">⇩ PDF-Datei direkt laden (.pdf)</button>
-   <button type="button" class="btn" id="pdfPrintBtn">⎙ Drucken / Als PDF sichern</button>
-   <button type="button" class="btn ghost" id="pdfCloseBtn">Schließen (^)</button>
+   <button type="button" class="kbd-item btn primary" id="pdfDirectDownloadBtn">⇩ PDF-Datei direkt laden (.pdf)</button>
+   <button type="button" class="kbd-item btn" id="pdfPrintBtn">⎙ Drucken / Als PDF sichern</button>
+   <button type="button" class="kbd-item btn ghost" id="pdfCloseBtn">Schließen (^)</button>
   </div>
  </div>
  <div class="pdf-scroll">
@@ -461,7 +461,7 @@ let page=db.prefs?.startPage||'dashboard',modalSave=null,currentPdfPayload=null;
 let weekFilter='auto';
 let calYear=(new Date()).getFullYear(),calMonth=(new Date()).getMonth();
 let globeRotX=0.25,globeRotY=0,selectedGlobeSubId='';
-let kbdIndex=0,kbdActive=false,commandSession='Bereit';
+let kbdCurrentEl=null,kbdActive=true,commandSession='Bereit';
 let timerState={durationMin:25,remainingSec:25*60,running:false,subjectId:'',intervalId:null};
 
 function getCalendarWeek(d=new Date()){
@@ -772,7 +772,6 @@ function initGlobe3D(){
  if(!subs.length)return;
  if(!selectedGlobeSubId||!subs.some(s=>s.id===selectedGlobeSubId))selectedGlobeSubId=subs[0].id;
 
- // Gleichmäßige Punkte auf der Kugel (Fibonacci Sphere)
  const points=subs.map((s,i)=>{
   const n=subs.length;
   const y=1-(i/Math.max(1,n-1))*2;
@@ -788,7 +787,6 @@ function initGlobe3D(){
   const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,R=Math.min(w,h)*0.42;
   ctx.clearRect(0,0,w,h);
 
-  // Kugel-Schattierung
   const grad=ctx.createRadialGradient(cx-R*0.35,cy-R*0.35,R*0.1,cx,cy,R);
   grad.addColorStop(0,'rgba(77,163,217,0.28)');
   grad.addColorStop(0.65,'rgba(17,29,40,0.92)');
@@ -801,7 +799,6 @@ function initGlobe3D(){
   ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#4da3d9';
   ctx.stroke();
 
-  // Breiten- & Längengrade rotieren
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx,cy,R-1,0,Math.PI*2);
@@ -825,7 +822,6 @@ function initGlobe3D(){
   }
   ctx.restore();
 
-  // 3D-Rotation X und Y
   const cosY=Math.cos(globeRotY),sinY=Math.sin(globeRotY);
   const cosX=Math.cos(globeRotX),sinX=Math.sin(globeRotX);
 
@@ -952,7 +948,7 @@ function timetablePage(){
 function calendarPage(){
  const monthNames=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
  const firstDay=new Date(calYear,calMonth,1);
- const startOffset=(firstDay.getDay()+6)%7; // Mo=0..So=6
+ const startOffset=(firstDay.getDay()+6)%7;
  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
  const prevMonthDays=new Date(calYear,calMonth,0).getDate();
  const todStr=today();
@@ -1023,7 +1019,7 @@ function dashboardPage(){
   <section class="card section">
    <div class="sectionhead">
     <h2>STUNDENPLAN HEUTE (${wd.toUpperCase()} · ${activeWeekAB()}-WOCHE)</h2>
-    <div class="actions">${smBtn('Untis-Plan →','goTimetable','','ghost')}</div>
+    <div class="actions">${smBtn('Untis-Plan (U) →','goTimetable','','ghost')}</div>
    </div>
    ${todayPlan.length?todayPlan.map(slot=>{
      const s=subjectObj(slot.subject);
@@ -1054,16 +1050,16 @@ function dashboardPage(){
   </section>
   <section class="card section"><div class="sectionhead"><h2>SCHNELLNAVIGATION</h2><small>ALLE BEREICHE</small></div>
    <div class="grid three">
-    <button type="button" class="kbd-item btn" data-goto="timetable">⊞ Untis-Plan</button>
+    <button type="button" class="kbd-item btn" data-goto="timetable">⊞ Untis-Plan (U)</button>
     <button type="button" class="kbd-item btn" data-goto="calendar">◫ Kalender</button>
     <button type="button" class="kbd-item btn" data-goto="worldmap">◎ 3D-Kugel</button>
     <button type="button" class="kbd-item btn" data-goto="subjects">▤ Fachakten</button>
     <button type="button" class="kbd-item btn" data-goto="exams">▣ Arbeiten</button>
     <button type="button" class="kbd-item btn" data-goto="reports">▥ Berichte</button>
    </div>
-   <div class="notice" style="margin-top:12px">Tastatur: <strong>↑ ↓ ← →</strong> bewegen · <strong>Enter</strong> starten · <strong>^</strong> Befehl verlassen.</div>
+   <div class="notice" style="margin-top:12px">Tasten: <strong>↑ ↓ ← →</strong> Richtung · <strong>U</strong> Stundenplan · <strong>Enter</strong> starten · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.0.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.1.0</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
@@ -1108,7 +1104,7 @@ function settingsPage(){
  const fontOpts=Object.entries(FONTS).map(([k,f])=>`<option value="${k}" ${p.fontFamily===k?'selected':''}>${esc(f.label)}</option>`).join('');
  const weightOpts=[['300','Leicht (300)'],['400','Normal (400)'],['500','Mittel (500)'],['600','Halbfett (600)'],['700','Fett (700)'],['800','Extra Fett (800)']].map(([v,l])=>`<option value="${v}" ${String(p.fontWeight)===v?'selected':''}>${l}</option>`).join('');
 
- return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Seitenleiste fixiert links · Tastatur-Steuerung mit ↑↓←→, Enter & ^.')+
+ return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Seitenleiste fixiert links · Tastatur-Steuerung mit ↑↓←→, U, Enter & ^.')+
  `<section class="card section" style="margin-bottom:12px">
   <div class="sectionhead"><h2>PROFILE WECHSELN & BENENNEN</h2><small>2 GETRENNTE PROFILE</small></div>
   <div class="profilebar">
@@ -1173,7 +1169,7 @@ function settingsPage(){
  </div>
  <div class="grid two" style="margin-top:12px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.0.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.1.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
@@ -1187,14 +1183,14 @@ function openModal(title,body,save,extraFoot='',saveLabel='Eintrag speichern'){
  document.getElementById('cancelModal').onclick=closeModal;
  document.getElementById('saveModal').onclick=()=>{if(modalSave)modalSave(formData())};
  document.getElementById('modalback').classList.add('show');
- kbdIndex=0;kbdActive=true;updateKbdFocus();
+ kbdCurrentEl=null;kbdActive=true;updateKbdFocus();
 }
 function closeModal(){
  document.getElementById('modalback').classList.remove('show');
  modalSave=null;
  commandSession=page;
  applyLayout();
- kbdIndex=0;updateKbdFocus();
+ kbdCurrentEl=null;updateKbdFocus();
 }
 function field(label,name,placeholder='',type='text',value=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value)}"></div>`}
 function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options}</select></div>`}
@@ -1246,7 +1242,7 @@ function viewSubject(id){
  const s=db.subjects.find(x=>x.id===id);if(!s)return alert('Dieses Fach existiert nicht mehr.');
  commandSession='Fachakte · '+s.name;
  const col=subjectColor(s);
- const slots=db.timetable.filter(x=>x.subject===id),lessons=db.lessons.filter(x=>x.subject===id),tasks=db.tasks.filter(x=>x.subject===id),learning=db.learning.filter(x=>x.subject===id),exams=db.exams.filter(x=>x.subject===id);
+ const slots=db.timetable.filter(x=>x.subject===id),lessons=db.lessons.filter(x=>x.subject===id),tasks=db.tasks.filter(x=>x.subject===id),exams=db.exams.filter(x=>x.subject===id);
  openModal(
   'KOMPLETTE FACHAKTE · '+s.name.toUpperCase(),
   `<div class="notice" style="border-left:6px solid ${esc(col)}"><strong>${esc(s.id)}</strong> · ${esc(db.label)} · Farbe: <span style="color:${esc(col)};font-weight:800">${esc(col)}</span></div>
@@ -1429,8 +1425,8 @@ function exportReportPdf(){
 }
 
 function wire(){
- document.querySelectorAll('[data-page]').forEach(b=>{b.onclick=()=>{page=b.dataset.page;commandSession=page;kbdIndex=0;render()}});
- document.querySelectorAll('[data-goto]').forEach(el=>{el.onclick=()=>{page=el.dataset.goto;commandSession=page;kbdIndex=0;render()}});
+ document.querySelectorAll('[data-page]').forEach(b=>{b.onclick=()=>{page=b.dataset.page;commandSession=page;kbdCurrentEl=null;render()}});
+ document.querySelectorAll('[data-goto]').forEach(el=>{el.onclick=()=>{page=el.dataset.goto;commandSession=page;kbdCurrentEl=null;render()}});
  document.querySelectorAll('#content [data-action]').forEach(b=>{b.onclick=e=>{e.stopPropagation();action(b.dataset.action,b.dataset.id)}});
  document.querySelectorAll('[data-stop-action]').forEach(el=>{el.onclick=e=>{e.stopPropagation();action(el.dataset.stopAction,el.dataset.id)}});
  document.querySelectorAll('[data-weekfilter]').forEach(b=>{b.onclick=()=>{weekFilter=b.dataset.weekfilter;render()}});
@@ -1475,7 +1471,7 @@ function wire(){
  const dockSel=document.getElementById('prefAutoDock');if(dockSel)dockSel.onchange=()=>{db.prefs.autoDockMobile=dockSel.value==='1';persist();applyLayout()};
  const startSel=document.getElementById('prefStartPage');if(startSel)startSel.onchange=()=>{db.prefs.startPage=startSel.value;persist()};
 
- kbdIndex=0;
+ kbdCurrentEl=null;
  updateKbdFocus();
 }
 
@@ -1551,32 +1547,86 @@ function action(a,id){
  else if(a==='reset'&&confirm(`Wirklich alle Daten im Profil "${db.label}" zurücksetzen? Erstelle vorher ein Backup.`)){const fresh=makeProfileData(db.label,store.activeProfile==='p1');store.profiles[store.activeProfile]=fresh;db=fresh;persist();log('Profil zurückgesetzt',db.label);render()}
 }
 
-// Tastatur-Steuerung: ↑ ↓ ← →, Enter und ^ (Exit vom Befehl)
-function getKbdTargets(){
+// Räumliche 2D-Navigation nach tatsächlichen Bildschirmkoordinaten
+function isVisibleFocusable(el){
+ if(!el||!(el instanceof HTMLElement))return false;
+ if(el.closest('.hidden')||el.classList.contains('hidden'))return false;
+ const r=el.getBoundingClientRect();
+ return r.width>2 && r.height>2;
+}
+
+function getAllKbdTargets(){
  const modalOpen=document.getElementById('modalback').classList.contains('show');
  const pdfOpen=document.getElementById('pdfOverlay').classList.contains('show');
+ let raw=[];
  if(pdfOpen){
-  return Array.from(document.querySelectorAll('#pdfOverlay button'));
+  raw=Array.from(document.querySelectorAll('#pdfOverlay button'));
+ }else if(modalOpen){
+  raw=Array.from(document.querySelectorAll('#modalback .kbd-item, #modalback input, #modalback select, #modalback textarea, #modalback button'));
+ }else{
+  raw=Array.from(document.querySelectorAll('aside .kbd-nav, .topbar .kbd-item, #content .kbd-item'));
  }
- if(modalOpen){
-  return Array.from(document.querySelectorAll('#modalback .kbd-item, #modalback input, #modalback select, #modalback textarea, #modalback button'));
- }
- const navBtns=Array.from(document.querySelectorAll('aside .nav button[data-page]'));
- const contentItems=Array.from(document.querySelectorAll('#content .kbd-item'));
- return [...navBtns,...contentItems];
+ return raw.filter(isVisibleFocusable);
+}
+
+function findDirectionalTarget(currentEl,dir){
+ const targets=getAllKbdTargets().filter(el=>el!==currentEl);
+ if(!targets.length)return currentEl;
+ if(!currentEl||!isVisibleFocusable(currentEl))return targets[0];
+
+ const a=currentEl.getBoundingClientRect();
+ const ax=a.left+a.width/2, ay=a.top+a.height/2;
+
+ let best=null, bestScore=Infinity;
+
+ targets.forEach(el=>{
+  const b=el.getBoundingClientRect();
+  const bx=b.left+b.width/2, by=b.top+b.height/2;
+  const dx=bx-ax, dy=by-ay;
+
+  let valid=false, primaryDist=0, crossDist=0;
+  if(dir==='right'){
+   valid=dx>8;
+   primaryDist=dx;
+   crossDist=Math.abs(dy);
+  }else if(dir==='left'){
+   valid=dx<-8;
+   primaryDist=-dx;
+   crossDist=Math.abs(dy);
+  }else if(dir==='down'){
+   valid=dy>8;
+   primaryDist=dy;
+   crossDist=Math.abs(dx);
+  }else if(dir==='up'){
+   valid=dy<-8;
+   primaryDist=-dy;
+   crossDist=Math.abs(dx);
+  }
+  if(!valid)return;
+
+  // Starke Gewichtung der Achsen-Ausrichtung, damit man wirklich in die gedrückte Richtung läuft
+  const score=primaryDist + crossDist*2.1;
+  if(score<bestScore){
+   bestScore=score;
+   best=el;
+  }
+ });
+
+ return best||currentEl;
+}
+
+function setKbdFocusEl(el){
+ document.querySelectorAll('.kbd-focus').forEach(x=>x.classList.remove('kbd-focus'));
+ if(!kbdActive)return;
+ const targets=getAllKbdTargets();
+ if(!targets.length){kbdCurrentEl=null;return}
+ kbdCurrentEl=(el && targets.includes(el)) ? el : targets[0];
+ kbdCurrentEl.classList.add('kbd-focus');
+ kbdCurrentEl.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 
 function updateKbdFocus(){
- document.querySelectorAll('.kbd-focus').forEach(el=>el.classList.remove('kbd-focus'));
- if(!kbdActive)return;
- const list=getKbdTargets();
- if(!list.length)return;
- kbdIndex=((kbdIndex%list.length)+list.length)%list.length;
- const target=list[kbdIndex];
- if(target){
-  target.classList.add('kbd-focus');
-  target.scrollIntoView({block:'nearest',inline:'nearest'});
- }
+ setKbdFocusEl(kbdCurrentEl);
 }
 
 document.addEventListener('keydown',e=>{
@@ -1604,43 +1654,43 @@ document.addEventListener('keydown',e=>{
   if(page!=='dashboard'){
    page='dashboard';
    commandSession='Leitstelle';
-   kbdIndex=0;
+   kbdCurrentEl=null;
    render();
    return;
   }
-  kbdIndex=0;kbdActive=true;updateKbdFocus();
+  kbdActive=true;updateKbdFocus();
+  return;
+ }
+
+ // U Taste: Direkter Sprung in den Stundenplan (wenn nicht in einem Eingabefeld)
+ if(!isTyping&&(e.key==='u'||e.key==='U')){
+  e.preventDefault();
+  if(document.getElementById('modalback').classList.contains('show'))closeModal();
+  page='timetable';
+  commandSession='Stundenplan (Untis)';
+  kbdCurrentEl=null;
+  render();
   return;
  }
 
  if(isTyping&&e.key!=='Enter')return;
 
- const list=getKbdTargets();
- if(e.key==='ArrowDown'||e.key==='ArrowRight'){
-  if(!list.length)return;
+ const dirMap={'ArrowRight':'right','ArrowLeft':'left','ArrowDown':'down','ArrowUp':'up'};
+ if(dirMap[e.key]){
   e.preventDefault();
   kbdActive=true;
-  if(page==='worldmap'&&e.key==='ArrowRight'&&!document.getElementById('modalback').classList.contains('show')){
-   globeRotY+=0.25;
-   const cv=document.getElementById('globeCanvas');
-   if(cv&&cv._redrawGlobe)cv._redrawGlobe();
+  if(page==='worldmap'&&!document.getElementById('modalback').classList.contains('show')){
+   if(e.key==='ArrowRight'){globeRotY+=0.25;const cv=document.getElementById('globeCanvas');if(cv&&cv._redrawGlobe)cv._redrawGlobe()}
+   if(e.key==='ArrowLeft'){globeRotY-=0.25;const cv=document.getElementById('globeCanvas');if(cv&&cv._redrawGlobe)cv._redrawGlobe()}
   }
-  kbdIndex=(kbdIndex+1)%list.length;
-  updateKbdFocus();
- }else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
-  if(!list.length)return;
-  e.preventDefault();
-  kbdActive=true;
-  if(page==='worldmap'&&e.key==='ArrowLeft'&&!document.getElementById('modalback').classList.contains('show')){
-   globeRotY-=0.25;
-   const cv=document.getElementById('globeCanvas');
-   if(cv&&cv._redrawGlobe)cv._redrawGlobe();
-  }
-  kbdIndex=(kbdIndex-1+list.length)%list.length;
-  updateKbdFocus();
+  const nextEl=findDirectionalTarget(kbdCurrentEl,dirMap[e.key]);
+  setKbdFocusEl(nextEl);
  }else if(e.key==='Enter'&&!isTyping){
-  if(!list.length)return;
+  const targets=getAllKbdTargets();
+  if(!targets.length)return;
   e.preventDefault();
-  const target=list[kbdIndex];
+  const target=(kbdCurrentEl && targets.includes(kbdCurrentEl)) ? kbdCurrentEl : targets[0];
+  kbdCurrentEl=target;
   if(target){
    if(target.matches('input,select,textarea')){
     target.focus();
