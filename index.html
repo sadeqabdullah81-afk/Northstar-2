@@ -37,7 +37,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-wrap:break-word;word-wrap:break-word}
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
-button{cursor:pointer;touch-action:manipulation}
+button,[role="button"],.click,.untis-slot,.untis-empty,.cal-day,.globe-chip,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn{cursor:pointer;touch-action:manipulation}
 
 .kbd-focus{
  outline:2px solid var(--accent)!important;
@@ -203,7 +203,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:.15s}
 .stat{padding:14px}
-.stat.click:hover{border-color:var(--accent);background:var(--hover);cursor:pointer;box-shadow:var(--glow)}
+.stat.click:hover{border-color:var(--accent);background:var(--hover);box-shadow:var(--glow)}
 .stat .label{font-size:0.72em;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
 .stat .num{font-size:1.75em;font-weight:800;margin:4px 0 2px;line-height:1.15}
 .stat .hint{font-size:0.78em;color:var(--muted)}
@@ -381,14 +381,14 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .untis-slot{
  height:100%;width:100%;border-radius:calc(var(--radius) - 3px);padding:6px 7px;
  display:flex;flex-direction:column;justify-content:space-between;gap:2px;
- border:1.5px solid var(--accent);background:var(--panel2);cursor:pointer;transition:.12s;text-align:left
+ border:1.5px solid var(--accent);background:var(--panel2);transition:.12s;text-align:left
 }
 .untis-slot:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .untis-slot-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
 .untis-sub{font-weight:800;font-size:0.88em;letter-spacing:.4px}
 .untis-room{font-size:0.7em;font-weight:700;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.28);color:#fff}
 .untis-meta{font-size:0.72em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.untis-empty{height:100%;width:100%;border:1px dashed transparent;border-radius:calc(var(--radius) - 3px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.74em;opacity:.55;cursor:pointer}
+.untis-empty{height:100%;width:100%;border:1px dashed transparent;border-radius:calc(var(--radius) - 3px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.74em;opacity:.55}
 .untis-empty:hover{opacity:1;border-color:var(--accent);color:var(--accent);background:var(--hover)}
 
 /* 3D Weltkugel (DECKEND & KRÄFTIG) */
@@ -403,7 +403,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 /* Kalender */
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-dow{text-align:center;font-size:0.72em;font-weight:800;color:var(--muted);padding:6px 4px;letter-spacing:.8px}
-.cal-day{min-height:98px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.cal-day{min-height:98px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px;display:flex;flex-direction:column;gap:4px}
 .cal-day:hover{border-color:var(--accent);background:var(--hover)}
 .cal-day.other{opacity:.42}
 .cal-day.today{border:2px solid var(--accent);background:var(--panel2)}
@@ -417,7 +417,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .sectionhead small{color:var(--muted);font-size:0.72em}
 .rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px 10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:calc(var(--radius) - 2px);flex-wrap:wrap;background:var(--input)}
 .rowitem:last-child{margin-bottom:0}
-.rowitem.click:hover{background:var(--hover);cursor:pointer}
+.rowitem.click:hover{background:var(--hover)}
 .itemtitle{font-weight:700;font-size:0.92em}
 .itemmeta{font-size:0.78em;color:var(--muted);margin-top:2px}
 .badge{font-size:0.7em;letter-spacing:.5px;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:calc(var(--radius) - 4px);font-weight:700;display:inline-block;max-width:100%}
@@ -433,11 +433,11 @@ tr:hover td{background:var(--hover)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:0.78em}
 .empty{padding:18px;text-align:center;color:var(--muted);font-size:0.88em}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
-input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px 10px;width:100%;outline:none;min-height:38px}
-input[type="color"]{padding:4px;cursor:pointer}
-input[type="checkbox"]{width:auto;min-height:auto;transform:scale(1.15);cursor:pointer;flex-shrink:0}
+input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px 10px;width:100%;outline:none;min-height:38px;touch-action:manipulation}
+input[type="color"]{padding:4px}
+input[type="checkbox"]{width:auto;min-height:auto;transform:scale(1.15);flex-shrink:0}
 input[type="range"]{padding:4px 0;background:transparent;border:0;min-height:auto}
-.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);margin-bottom:10px;font-size:0.88em;cursor:pointer}
+.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);margin-bottom:10px;font-size:0.88em}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 textarea{min-height:78px;resize:vertical}
 .field{display:grid;gap:4px;margin-bottom:10px}
@@ -460,7 +460,7 @@ textarea{min-height:78px;resize:vertical}
 .dossiersec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .dossiersec h4{margin:0 0 8px;font-size:0.78em;letter-spacing:.9px;color:var(--accent);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .minirow{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.86em;flex-wrap:wrap}
-.minirow.click:hover{border-color:var(--accent);cursor:pointer}
+.minirow.click:hover{border-color:var(--accent)}
 .presetgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px}
 .presetbtn{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:calc(var(--radius) - 1px);padding:9px;text-align:left;display:grid;gap:4px}
 .presetbtn.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--glow)}
@@ -576,7 +576,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
   <span id="cmdHintText">´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan</span>
  </div>
- <div class="sidefoot">VERSION 2.6.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.6.1 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -1180,15 +1180,11 @@ function triggerVirtualClick(){
  if(!target)return;
 
  const el=target.closest('button,a,input,select,textarea,[role="button"],.untis-slot,.untis-empty,.cal-day,.globe-chip,.rowitem.click,.stat.click,.minirow.click,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn')||target;
- if(typeof el.focus==='function'){
-  try{el.focus({preventScroll:true});}catch(e){try{el.focus();}catch(_){}}
- }
  if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){
+  if(typeof el.focus==='function'){try{el.focus({preventScroll:true});}catch(_){}}
   el.click();
   return;
  }
- el.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,clientX:vMouseX,clientY:vMouseY,view:window}));
- el.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,clientX:vMouseX,clientY:vMouseY,view:window}));
  el.click();
  setTimeout(()=>renderVirtualCursor(),40);
 }
@@ -1397,13 +1393,13 @@ function renderPhoneOverlay(){
     </div>
    </div>
    <div class="iphone-panel">
-    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px;cursor:pointer">
+    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
      <span>WLAN</span><input type="checkbox" id="pSetWifi" ${pd.wifi?'checked':''}>
     </label>
-    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px;cursor:pointer">
+    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
      <span>Flugmodus</span><input type="checkbox" id="pSetAir" ${pd.airplane?'checked':''}>
     </label>
-    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px;cursor:pointer">
+    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
      <span>Töne & Signale</span><input type="checkbox" id="pSetSound" ${pd.sound?'checked':''}>
     </label>
    </div>
@@ -2109,9 +2105,8 @@ function renderWorldMap(c){
  let dragging=false,moved=false,lx=0,ly=0;
  canvas.addEventListener('pointerdown',e=>{
   dragging=true;moved=false;lx=e.clientX;ly=e.clientY;
-  canvas.setPointerCapture(e.pointerId);
  });
- canvas.addEventListener('pointermove',e=>{
+ window.addEventListener('pointermove',e=>{
   if(!dragging)return;
   const dx=e.clientX-lx,dy=e.clientY-ly;
   if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
@@ -2120,7 +2115,7 @@ function renderWorldMap(c){
   globePitch=Math.max(-1.1,Math.min(1.1,globePitch+dy*0.012));
   drawGlobe();
  });
- canvas.addEventListener('pointerup',e=>{
+ window.addEventListener('pointerup',e=>{
   if(!dragging)return;
   dragging=false;
   if(!moved){
