@@ -102,7 +102,6 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 .two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .three{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 
-/* Aktuelle Stunde Banner auf Leitstelle */
 .live-period-banner{
  border:1.5px solid var(--accent);
  background:var(--panel);
@@ -119,7 +118,6 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 }
 .live-period-banner:hover{background:var(--hover)}
 
-/* Dünner Fachfarben-Rahmen */
 .thin-sub-frame{
  border:1.5px solid var(--sub-color, var(--accent))!important;
 }
@@ -312,7 +310,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 .app.dock-mode .sidebar .nav .ico{width:auto;font-size:1.15em}
 .app.dock-mode .mobilemenu{display:none!important}
 
-.pdf-overlay{position:fixed;inset:0;background:#091118;z-index:50;display:none;flex-direction:column}
+.pdf-overlay{position:fixed;inset:0;background:#091118;z-index:70;display:none;flex-direction:column}
 .pdf-overlay.show{display:flex}
 .pdf-bar{background:var(--panel);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pdf-scroll{flex:1;overflow:auto;padding:18px;background:#394854}
@@ -384,7 +382,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
   <span id="cmdHintText">↑↓←→ Raum-Steuerung · U Plan · Enter · ^ Exit</span>
  </div>
- <div class="sidefoot">VERSION 2.3.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.4.0 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -409,12 +407,15 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
 </main>
 </div>
 
-<!-- VERBORGENER PATRICK-JANE-MODUS (MIND PALACE) -->
+<!-- VERBORGENER MODUS -->
 <div class="jane-overlay" id="janeOverlay">
  <div class="jane-topbar">
   <button type="button" class="jane-exit" id="janeExitBtn">← Exit</button>
-  <div class="jane-title">MIND PALACE · PATRICK JANE</div>
-  <div class="jane-muted" id="janeClock">--:--</div>
+  <div class="jane-title">MIND PALACE · AKTE</div>
+  <div style="display:flex;align-items:center;gap:10px">
+   <button type="button" class="jane-btn" id="janePdfBtn">⇩ Akte als PDF</button>
+   <span class="jane-muted" id="janeClock">--:--</span>
+  </div>
  </div>
  <div class="jane-body" id="janeBody"></div>
 </div>
@@ -535,7 +536,7 @@ function makeProfileData(label,withSchoolSubjects){
   subjects:preset.subjects,
   timetable:preset.timetable,
   lessons:[],tasks:[],learning:[],exams:[],activity:[],focusMinutes:0,
-  jane:{observations:[],anchors:[],predictions:[]},
+  jane:{observations:[],anchors:[],predictions:[],dumps:[]},
   prefs:clonePrefs()
  };
 }
@@ -622,7 +623,7 @@ function normalizeProfile(raw,fallbackLabel,withSchool){
  if(Array.isArray(raw.exams))d.exams=raw.exams;
  if(Array.isArray(raw.activity))d.activity=raw.activity;
  d.focusMinutes=Number(raw.focusMinutes)||0;
- d.jane=Object.assign({observations:[],anchors:[],predictions:[]},raw.jane||{});
+ d.jane=Object.assign({observations:[],anchors:[],predictions:[],dumps:[]},raw.jane||{});
  d.prefs=Object.assign(clonePrefs(),raw.prefs||{});
  if(!d.prefs.janePass)d.prefs.janePass='Jane';
  return d;
@@ -711,27 +712,35 @@ function triggerConfetti(){
  }
 }
 
-/* ==================== PATRICK JANE MIND PALACE ==================== */
+/* ==================== VERBORGENER MODUS & AKTE ==================== */
 const JANE_INFO={
  threads:{
-  title:'Das „Red John“-Faden-Radar',
-  body:'So funktioniert es:\n\nDas Radar scannt im Hintergrund deine offenen Aufgaben, deine unklaren Themen aus dem Lernlabor und deine angekündigten Arbeiten.\n\nSobald ein Fach an mehreren Stellen gleichzeitig auftaucht (z. B. offene Aufgabe + unklarer Stoff + kommende Arbeit), wird ein roter Faden gezogen. So erkennst du auf einen Blick, wo es wirklich brennt – noch bevor es jemand merkt.'
+  title:'Rotes Faden-Radar',
+  body:'So funktioniert es:\n\nDas Radar prüft automatisch, wo sich offene Aufgaben, unklare Themen aus dem Lernlabor und angekündigte Arbeiten überschneiden.\n\nTaucht ein Fach an mehreren Stellen gleichzeitig auf, wird ein roter Faden gezogen – damit du sofort siehst, wo du zuerst ansetzen solltest.'
+ },
+ blindspots:{
+  title:'Offene Fäden & blinde Flecken',
+  body:'So funktioniert es:\n\nHier siehst du auf einen Blick, was gerade liegen bleibt oder lange nicht aktualisiert wurde – z. B. Fächer ohne frischen Unterrichtseintrag, offene Aufgaben oder unklare Themen.\n\nSo fällt dir kein Thema mehr unbemerkt durch die Lappen.'
  },
  observations:{
   title:'Beobachtungen („Cold Reading“)',
-  body:'So funktioniert es:\n\nPatrick Jane merkt sich die kleinen Dinge, die andere übersehen. Trag hier ein, was im Unterricht „zwischen den Zeilen“ gesagt wurde – z. B. Lieblingsbeispiele einer Lehrkraft, typische Klausur-Fallen oder Dinge, die immer wieder betont werden.\n\nAlles bleibt diskret nur in diesem verborgenen Bereich gespeichert.'
+  body:'So funktioniert es:\n\nHalte hier fest, was im Unterricht oder Alltag zwischen den Zeilen auffällt: Lieblingsbeispiele von Lehrkräften, typische Fehlerquellen oder Hinweise auf kommende Schwerpunkte.\n\nAlles bleibt diskret in diesem Bereich gespeichert.'
  },
  anchors:{
   title:'Mentale Anker (Gedächtnispalast)',
-  body:'So funktioniert es:\n\nStatt lange Zusammenfassungen auswendig zu lernen, speicherst du pro Fach oder Thema genau EINEN kurzen, klaren Merksatz.\n\nEin guter Anker ist ein Satz, der sofort das ganze Bild in deinem Kopf aufklappt – ruhig, einfach und unvergesslich.'
+  body:'So funktioniert es:\n\nSpeichere pro Thema oder Fach genau EINEN kurzen, klaren Merksatz.\n\nEin guter Anker bringt den Zusammenhang sofort auf den Punkt, ohne dass du lange Texte durchlesen musst.'
  },
  predictions:{
   title:'Prognose vor der Arbeit („Der Trick“)',
-  body:'So funktioniert es:\n\nBevor eine Arbeit ansteht, schreibst du hier deinen Tipp auf: Welche 2 Themen kommen fast sicher dran, und wie sicher bist du dir (in %)?\n\nNach der Arbeit kannst du kurz festhalten, ob dein Riecher gestimmt hat. Mit der Zeit trainierst du damit genau den Blick, den Jane so gefährlich macht.'
+  body:'So funktioniert es:\n\nSchreib vor einer Arbeit auf, welche Themen fast sicher drankommen und wie sicher du dich fühlst (in %).\n\nSo trainierst du dein Gefühl dafür, was wirklich wichtig ist.'
  },
- tea:{
-  title:'Ruhiger Tee- & Fokus-Impuls',
-  body:'So funktioniert es:\n\nHektik macht blind. Wenn du den Mind Palace öffnest, bekommst du eine ruhige Übersicht deiner gesammelten Fokuszeit und kannst direkt eine 25-Minuten-Einheit starten.\n\nDer Gedanke dahinter: Erst durchatmen, kurz sortieren – dann mit ruhiger Hand den nächsten Zug machen.'
+ dumps:{
+  title:'Schneller Gedanken-Dump',
+  body:'So funktioniert es:\n\nWenn dir mitten beim Lernen oder Arbeiten eine Idee, Frage oder Aufgabe durch den Kopf schießt, wirf sie hier sofort rein.\n\nDanach kannst du sie einfach abhaken oder löschen, sobald sie erledigt ist.'
+ },
+ dossier:{
+  title:'Mind-Palace-Akte & PDF',
+  body:'So funktioniert es:\n\nOben rechts findest du „Akte als PDF“.\n\nDamit wird deine gesamte Mind-Palace-Akte (rote Fäden, blinde Flecken, Beobachtungen, mentale Anker, Prognosen und Gedanken-Dump) übersichtlich als PDF-Vorschau geöffnet und kann direkt als .pdf heruntergeladen oder gedruckt werden.'
  }
 };
 
@@ -763,15 +772,77 @@ function getRedThreads(){
  return Object.values(map).sort((a,b)=>b.score-a.score||b.plannedExams-a.plannedExams);
 }
 
+function getBlindSpots(){
+ const spots=[];
+ const openTasks=db.tasks.filter(t=>t.status!=='Erledigt');
+ if(openTasks.length)spots.push({label:`${openTasks.length} offene Aufgabe(n) warten auf Erledigung`,tag:'AUFGABEN'});
+ const unclear=db.learning.filter(l=>l.status!=='Beherrscht');
+ if(unclear.length)spots.push({label:`${unclear.length} Lernthema/Themen noch nicht „Beherrscht“`,tag:'LERNLABOR'});
+ const activeSubs=db.subjects.filter(s=>s.active);
+ const unusedSubs=activeSubs.filter(s=>!db.lessons.some(l=>l.subject===s.id));
+ if(unusedSubs.length && db.lessons.length>0){
+  spots.push({label:`Fächer ohne Unterrichtseintrag: ${unusedSubs.slice(0,4).map(x=>x.name).join(', ')}`,tag:'BLINDER FLECK'});
+ }
+ return spots;
+}
+
+function exportJanePdf(){
+ if(!db.jane)db.jane={observations:[],anchors:[],predictions:[],dumps:[]};
+ const threads=getRedThreads();
+ const spots=getBlindSpots();
+ const lines=[
+  'NORTHSTAR COMMAND - MIND PALACE AKTE',
+  profileMetaLine(),
+  '--------------------------------------------------------------------------',
+  '',
+  `ROTES FADEN-RADAR (${threads.length})`,
+  ...(threads.length?threads.map(th=>`- ${th.sub.name}: ${th.openTasks} offene Aufg., ${th.unclearLearn} unklare Themen, ${th.plannedExams} Arbeiten (Muster ${th.score}/3)`):['Keine auffälligen Überschneidungen.']),
+  '',
+  `OFFENE FÄDEN & BLINDE FLECKEN (${spots.length})`,
+  ...(spots.length?spots.map(sp=>`- [${sp.tag}] ${sp.label}`):['Keine blinden Flecken erkannt.']),
+  '',
+  `BEOBACHTUNGEN (${(db.jane.observations||[]).length})`,
+  ...((db.jane.observations||[]).length?(db.jane.observations||[]).flatMap(o=>wrapLines(`- (${o.date}) ${o.text}`)):['Keine Einträge.']),
+  '',
+  `MENTALE ANKER (${(db.jane.anchors||[]).length})`,
+  ...((db.jane.anchors||[]).length?(db.jane.anchors||[]).flatMap(a=>wrapLines(`- (${a.date}) „${a.text}“`)):['Keine Einträge.']),
+  '',
+  `PROGNOSTIZIERTE THEMEN (${(db.jane.predictions||[]).length})`,
+  ...((db.jane.predictions||[]).length?(db.jane.predictions||[]).flatMap(pr=>wrapLines(`- (${pr.date}) ${pr.topic} [Sicherheit: ${pr.conf||'?'}%]`)):['Keine Einträge.']),
+  '',
+  `GEDANKEN-DUMP (${(db.jane.dumps||[]).length})`,
+  ...((db.jane.dumps||[]).length?(db.jane.dumps||[]).flatMap(d=>wrapLines(`- (${d.date}) ${d.text}`)):['Keine Einträge.'])
+ ];
+
+ const blockHtml=(title,arr,emptyText)=>`<div class="pdf-block"><h2>${esc(title)}</h2>${arr.length?arr.map(x=>`<div class="pdf-row">${x}</div>`).join(''):`<div class="pdf-row">${esc(emptyText)}</div>`}</div>`;
+
+ openPdfPreview(
+  `MindPalace_Akte_${today()}.pdf`,
+  `<div class="pdf-head"><div><small>NORTHSTAR COMMAND · MIND-PALACE-AKTE</small><h1>Mind-Palace-Akte · ${esc(today())}</h1></div><small>${esc(profileMetaLine())}</small></div>`+
+  blockHtml('Rotes Faden-Radar',threads.map(th=>`<strong>${esc(th.sub.name)}</strong> — ${th.openTasks} offene Aufg. · ${th.unclearLearn} unklare Themen · ${th.plannedExams} geplante Arbeiten (Muster ${th.score}/3)`),'Keine auffälligen Überschneidungen.')+
+  blockHtml('Offene Fäden & blinde Flecken',spots.map(sp=>`<strong>[${esc(sp.tag)}]</strong> ${esc(sp.label)}`),'Keine blinden Flecken erkannt.')+
+  blockHtml('Beobachtungen', (db.jane.observations||[]).map(o=>`<strong>${esc(o.date)}:</strong> ${esc(o.text)}`),'Keine Beobachtungen notiert.')+
+  blockHtml('Mentale Anker', (db.jane.anchors||[]).map(a=>`<strong>${esc(a.date)}:</strong> „${esc(a.text)}“`),'Keine mentalen Anker gespeichert.')+
+  blockHtml('Prognosen vor Arbeiten', (db.jane.predictions||[]).map(pr=>`<strong>${esc(pr.date)}:</strong> ${esc(pr.topic)} <em>(${esc(pr.conf||'?')}% Sicherheit)</em>`),'Keine Prognosen abgegeben.')+
+  blockHtml('Gedanken-Dump', (db.jane.dumps||[]).map(d=>`<strong>${esc(d.date)}:</strong> ${esc(d.text)}`),'Keine Notizen im Gedanken-Dump.'),
+  lines
+ );
+}
+
 function renderJanePalace(){
- if(!db.jane)db.jane={observations:[],anchors:[],predictions:[]};
+ if(!db.jane)db.jane={observations:[],anchors:[],predictions:[],dumps:[]};
+ if(!Array.isArray(db.jane.dumps))db.jane.dumps=[];
  const body=document.getElementById('janeBody');
  const threads=getRedThreads();
- const focusMins=Number(db.focusMinutes)||0;
- const teaHint=focusMins>=90?'Du hast schon ordentlich durchgezogen – ein kurzer Tee und 5 Minuten Pause schärfen den Blick mehr als noch eine halbe Stunde Druck.':focusMins>0?`Bisher ${focusMins} Minuten Fokuszeit gesammelt. Ruhiges Tempo, klarer Kopf.`:'Noch keine Fokuszeit heute – starte klein und ruhig, ohne Hektik.';
+ const spots=getBlindSpots();
 
  body.innerHTML=`
-  <div class="jane-quote">„Menschen übersehen meistens die offensichtlichen Dinge, weil sie zu sehr damit beschäftigt sind, nach etwas Kompliziertem zu suchen.“ — Mind Palace · Zugang über geheimes Suchwort</div>
+  <div class="jane-quote">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <span>„Menschen übersehen meistens die offensichtlichen Dinge, weil sie zu sehr damit beschäftigt sind, nach etwas Kompliziertem zu suchen.“</span>
+    <button type="button" class="jane-info-btn" data-jane-info="dossier" title="Info zur Mind-Palace-Akte & PDF">i</button>
+   </div>
+  </div>
   <div class="jane-grid">
 
    <section class="jane-card red-thread">
@@ -788,6 +859,19 @@ function renderJanePalace(){
       <span class="badge red">MUSTER ${th.score}/3</span>
      </div>
     `).join(''):`<div class="jane-muted">Momentan keine auffälligen Überschneidungen. Alles ruhig.</div>`}
+   </section>
+
+   <section class="jane-card">
+    <div class="jane-cardhead">
+     <h2>Offene Fäden & blinde Flecken</h2>
+     <button type="button" class="jane-info-btn" data-jane-info="blindspots" title="Erklärung öffnen">i</button>
+    </div>
+    ${spots.length?spots.map(sp=>`
+     <div class="jane-item">
+      <div>${esc(sp.label)}</div>
+      <span class="badge amber">${esc(sp.tag)}</span>
+     </div>
+    `).join(''):`<div class="jane-muted">Keine offenen Fäden oder blinden Flecken erkannt.</div>`}
    </section>
 
    <section class="jane-card">
@@ -846,16 +930,19 @@ function renderJanePalace(){
 
    <section class="jane-card">
     <div class="jane-cardhead">
-     <h2>Ruhiger Tee- & Fokus-Impuls</h2>
-     <button type="button" class="jane-info-btn" data-jane-info="tea" title="Erklärung öffnen">i</button>
+     <h2>Schneller Gedanken-Dump</h2>
+     <button type="button" class="jane-info-btn" data-jane-info="dumps" title="Erklärung öffnen">i</button>
     </div>
-    <div class="jane-item" style="flex-direction:column;gap:8px">
-     <div>${esc(teaHint)}</div>
-     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button type="button" class="jane-btn" id="janeStartFocus">25 Min. Fokus starten</button>
-      <span class="jane-muted">Aktuell: ${formatSec(timerState.remainingSec)} ${timerState.running?'(läuft)':''}</span>
+    <div style="display:flex;gap:6px">
+     <input id="janeDumpInput" class="jane-input" placeholder="Spontane Idee, Frage oder Notiz rauswerfen…">
+     <button type="button" class="jane-btn" id="janeDumpAdd">Ablegen</button>
+    </div>
+    ${db.jane.dumps.length?db.jane.dumps.map((d,i)=>`
+     <div class="jane-item">
+      <div>${esc(d.text)}<div class="jane-muted">${esc(d.date)}</div></div>
+      <button type="button" class="jane-btn red" style="padding:3px 7px;font-size:0.75em" data-jane-del-dump="${i}">×</button>
      </div>
-    </div>
+    `).join(''):`<div class="jane-muted">Gedanken-Dump ist leer.</div>`}
    </section>
 
   </div>
@@ -875,12 +962,14 @@ function renderJanePalace(){
   const c=body.querySelector('#janePredConf').value.trim()||'70';
   db.jane.predictions.unshift({topic:t,conf:c,date:today()});persist();renderJanePalace();
  };
+ body.querySelector('#janeDumpAdd').onclick=()=>{
+  const v=body.querySelector('#janeDumpInput').value.trim();if(!v)return;
+  db.jane.dumps.unshift({text:v,date:today()});persist();renderJanePalace();
+ };
  body.querySelectorAll('[data-jane-del-obs]').forEach(b=>b.onclick=()=>{db.jane.observations.splice(Number(b.dataset.janeDelObs),1);persist();renderJanePalace()});
  body.querySelectorAll('[data-jane-del-anc]').forEach(b=>b.onclick=()=>{db.jane.anchors.splice(Number(b.dataset.janeDelAnc),1);persist();renderJanePalace()});
  body.querySelectorAll('[data-jane-del-pred]').forEach(b=>b.onclick=()=>{db.jane.predictions.splice(Number(b.dataset.janeDelPred),1);persist();renderJanePalace()});
- body.querySelector('#janeStartFocus').onclick=()=>{
-  timerState.durationMin=25;timerState.remainingSec=25*60;startTimerInterval();renderJanePalace();
- };
+ body.querySelectorAll('[data-jane-del-dump]').forEach(b=>b.onclick=()=>{db.jane.dumps.splice(Number(b.dataset.janeDelDump),1);persist();renderJanePalace()});
 }
 
 function applyTheme(){
@@ -972,7 +1061,6 @@ function runGlobalSearch(q){
  const term=raw.toLowerCase();
  const secret=String(db.prefs?.janePass||'Jane').trim().toLowerCase();
 
- // Geheimer Zugang zum Patrick-Jane-Modus
  if(term && secret && term===secret){
   pop.classList.remove('show');
   pop.innerHTML='';
@@ -1432,7 +1520,7 @@ function dashboardPage(){
    </div>
    <div class="notice" style="margin-top:12px">Tasten: <strong>↑ ↓ ← →</strong> Richtung · <strong>U</strong> Stundenplan · <strong>Enter</strong> starten · <strong>^</strong> Exit.</div>
   </section>
- </div><footer>NORTHSTAR COMMAND · VERSION 2.3.0</footer>`;
+ </div><footer>NORTHSTAR COMMAND · VERSION 2.4.0</footer>`;
 }
 
 function subjectsPage(){return head('STAMMDATEN · REGISTER 01','Fachakten','Fächer mit kräftigen Farben ansehen, bearbeiten, als PDF speichern oder löschen.',btn('＋ Neue Fachakte','newSubject',true)+btn('◎ 3D-Fachkugel','goWorldmap'))+`<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>FARBE</th><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`}
@@ -1477,19 +1565,8 @@ function settingsPage(){
  const fontOpts=Object.entries(FONTS).map(([k,f])=>`<option value="${k}" ${p.fontFamily===k?'selected':''}>${esc(f.label)}</option>`).join('');
  const weightOpts=[['300','Leicht (300)'],['400','Normal (400)'],['500','Mittel (500)'],['600','Halbfett (600)'],['700','Fett (700)'],['800','Extra Fett (800)']].map(([v,l])=>`<option value="${v}" ${String(p.fontWeight)===v?'selected':''}>${l}</option>`).join('');
 
- return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Seitenleiste fixiert links · Geheimer Zugang im Suchfeld konfigurierbar.')+
+ return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Seitenleiste fixiert links · Darstellungs- und Systemoptionen.')+
  `<section class="card section" style="margin-bottom:12px">
-  <div class="sectionhead"><h2>GEHEIMER MODUS (MIND PALACE)</h2><small>ZUGANG ÜBER SCHNELLSUCHE</small></div>
-  <div class="formgrid">
-   <div class="field full">
-    <label>Codewort / Passwort (im Suchfeld eingeben)</label>
-    <input id="prefJanePass" type="text" placeholder="z. B. Jane" value="${esc(p.janePass||'Jane')}">
-   </div>
-  </div>
-  <div class="actions">${btn('Codewort speichern','savePrefs',true)}</div>
- </section>
-
- <section class="card section" style="margin-bottom:12px">
   <div class="sectionhead"><h2>PROFILE WECHSELN & BENENNEN</h2><small>2 GETRENNTE PROFILE</small></div>
   <div class="profilebar">
    <button type="button" class="kbd-item profilecard ${store.activeProfile==='p1'?'active':''}" data-switchprofile="p1">
@@ -1548,12 +1625,13 @@ function settingsPage(){
    <div class="sectionhead"><h2>PROFIL-INFOS (FÜR PDF)</h2><small>KOPFZEILE</small></div>
    <div class="field"><label>Name</label><input id="prefUserName" value="${esc(p.userName)}"></div>
    <div class="field"><label>Klasse / Gruppe</label><input id="prefSchoolClass" value="${esc(p.schoolClass)}"></div>
+   <div class="field"><label>Such-Kürzel</label><input id="prefJanePass" type="text" value="${esc(p.janePass||'Jane')}"></div>
    <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
   </section>
  </div>
  <div class="grid two" style="margin-top:12px">
   <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere alle Profile als JSON-Backup oder lade ein Backup wieder ein.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.3.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Aktives Profil</span><strong>${esc(db.label)}</strong></div><div class="kv"><span>Version</span><strong>2.4.0</strong></div><div class="kv"><span>Schriftart</span><strong>${esc(FONTS[p.fontFamily]?.label||'System')}</strong></div><div class="kv"><span>Fokuszeit</span><strong>${Number(db.focusMinutes)||0} Min.</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div></section>
  </div>
  <section class="card section" style="margin-top:12px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Setzt nur das aktuell ausgewählte Profil (<strong>${esc(db.label)}</strong>) zurück.</div><button type="button" class="btn danger" data-action="reset">Aktives Profil zurücksetzen</button></section>`;
 }
@@ -2065,8 +2143,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='^'){
   e.preventDefault();
   if(document.getElementById('modalback').classList.contains('show')){closeModal();return}
-  if(document.getElementById('janeOverlay').classList.contains('show')){closeJanePalace();return}
   if(document.getElementById('pdfOverlay').classList.contains('show')){closePdfPreview();return}
+  if(document.getElementById('janeOverlay').classList.contains('show')){closeJanePalace();return}
   if(isTyping){
    activeEl.blur();
    document.getElementById('globalSearchPop').classList.remove('show');
@@ -2120,6 +2198,7 @@ function download(blob,name){const a=document.createElement('a');a.href=URL.crea
 function importBackup(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=='object')throw Error();if(x.profiles&&(x.profiles.p1||x.profiles.p2)){if(confirm('Backup mit beiden Profilen importieren und aktuelle Daten ersetzen?')){store={activeProfile:x.activeProfile==='p2'?'p2':'p1',profiles:{p1:normalizeProfile(x.profiles.p1,'Profil 1 · Schule (5 WFOSWI 11.1)',true),p2:normalizeProfile(x.profiles.p2,'Profil 2 · Bereich 2',false)}};db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else if(Array.isArray(x.subjects)&&Array.isArray(x.tasks)&&Array.isArray(x.lessons)){if(confirm('Backup ins aktive Profil importieren?')){store.profiles[store.activeProfile]=normalizeProfile(x,db.label,store.activeProfile==='p1');db=currentProfileData();persist();render();alert('Backup erfolgreich importiert.')}}else{throw Error()}}catch(err){alert('Datei ist kein gültiges NORTHSTAR-Backup.')}};r.readAsText(file)}
 
 document.getElementById('janeExitBtn').onclick=closeJanePalace;
+document.getElementById('janePdfBtn').onclick=exportJanePdf;
 document.getElementById('globalSearch').oninput=e=>runGlobalSearch(e.target.value);
 document.addEventListener('click',e=>{if(!e.target.closest('.topsearchwrap'))document.getElementById('globalSearchPop').classList.remove('show')});
 document.getElementById('timerBtn').onclick=openTimerModal;
