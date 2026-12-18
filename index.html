@@ -5,3041 +5,536 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101923" id="metaThemeColor">
 <title>NORTHSTAR COMMAND · 5 WFOSWI 11.1</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="NORTHSTAR">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23132635'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%238bd5e7'%3ENS%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23132635'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%238bd5e7'%3ENS%3C/text%3E%3C/svg%3E">
 <style>
 :root{
- --bg:#0b121a;
- --panel:#111d28;
- --panel2:#172532;
- --surface:#0e1822;
- --input:#0d1821;
- --hover:#162632;
- --line:#2a3c4b;
- --text:#e7edf2;
- --muted:#91a2b1;
- --accent:#4da3d9;
- --accent-text:#ffffff;
- --accent-soft:rgba(77,163,217,.16);
- --green:#57c69a;
- --amber:#e3b45e;
- --red:#e47777;
- --shadow:0 10px 26px rgba(0,0,0,.32);
- --font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
- --font-size:14px;
- --font-weight:400;
- --radius:9px;
- --glow:none;
+ --bg:#0b121a;--panel:#111d28;--panel2:#172532;--surface:#0e1822;--input:#0d1821;--hover:#162632;
+ --line:#2a3c4b;--text:#e7edf2;--muted:#91a2b1;--accent:#4da3d9;--accent-text:#ffffff;
+ --accent-soft:rgba(77,163,217,.16);--green:#57c69a;--amber:#e3b45e;--red:#e47777;
+ --shadow:0 10px 26px rgba(0,0,0,.32);--radius:9px;--glow:none;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(77,163,217,.22);min-width:0}
-html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-wrap:break-word;word-wrap:break-word;touch-action:manipulation}
+html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45;touch-action:manipulation}
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%;touch-action:manipulation}
-button,[role="button"],.click,.untis-slot,.untis-empty,.cal-day,.globe-chip,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-input,textarea,select{user-select:auto;-webkit-user-select:auto}
-
-.kbd-focus{
- outline:2px solid var(--accent)!important;
- outline-offset:2px;
- box-shadow:0 0 0 4px var(--accent-soft),var(--glow)!important;
-}
-
-/* FLÜSSIGER KREUZ-CURSER (´-MODUS) */
-.v-mouse-pill{
- display:none;align-items:center;gap:6px;
- padding:5px 10px;border-radius:999px;
- border:1.5px solid var(--accent);
- background:var(--accent-soft);color:var(--accent);
- font-size:0.75em;font-weight:800;letter-spacing:.6px;
-}
-.v-mouse-pill.active{display:inline-flex}
-
-.v-crosshair{
- position:fixed;left:0;top:0;width:42px;height:42px;
- margin-left:-21px;margin-top:-21px;
- pointer-events:none;z-index:120;display:none;
- will-change:transform;
- filter:drop-shadow(0 0 4px rgba(0,0,0,.95)) drop-shadow(0 0 8px var(--accent));
-}
-.v-crosshair.show{display:block}
-.v-crosshair .ch-ring{
- position:absolute;left:50%;top:50%;
- width:22px;height:22px;margin:-11px 0 0 -11px;
- border-radius:50%;
- border:2px solid var(--accent);
- background:rgba(77,163,217,.16);
- transition:transform .1s ease, background .1s ease, border-color .1s ease;
-}
-.v-crosshair .ch-h{
- position:absolute;left:2px;right:2px;top:50%;height:2.5px;margin-top:-1.25px;
- background:var(--accent);border-radius:2px;
-}
-.v-crosshair .ch-v{
- position:absolute;top:2px;bottom:2px;left:50%;width:2.5px;margin-left:-1.25px;
- background:var(--accent);border-radius:2px;
-}
-.v-crosshair .ch-dot{
- position:absolute;left:50%;top:50%;
- width:6px;height:6px;margin:-3px 0 0 -3px;
- border-radius:50%;background:#ffffff;
-}
-.v-crosshair.style-fine .ch-ring{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:1.5px;background:rgba(77,163,217,.12)}
-.v-crosshair.style-fine .ch-h{left:5px;right:5px;height:2px}
-.v-crosshair.style-fine .ch-v{top:5px;bottom:5px;width:2px}
-.v-crosshair.style-dot .ch-ring{width:26px;height:26px;margin:-13px 0 0 -13px;border-style:dashed}
-.v-crosshair.style-dot .ch-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent)}
-
-.v-crosshair.clicking .ch-ring{
- transform:scale(0.62);
- background:var(--accent);
- border-color:#ffffff;
-}
-.v-hover-ring{
- outline:2px solid var(--accent)!important;
- outline-offset:2px!important;
-}
-
-/* APPLE-STYLE EINSTELLUNGEN */
-.ios-settings{
- display:grid;
- grid-template-columns:255px minmax(0,1fr);
- gap:14px;
- align-items:start;
-}
-.ios-sidebar{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:var(--radius);
- padding:8px;
- display:flex;
- flex-direction:column;
- gap:4px;
- box-shadow:var(--shadow);
- position:sticky;
- top:72px;
-}
-.ios-tab{
- width:100%;
- border:1px solid transparent;
- background:transparent;
- color:var(--text);
- padding:10px 12px;
- border-radius:calc(var(--radius) - 2px);
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- text-align:left;
- font-size:0.9em;
- font-weight:600;
- transition:.12s;
-}
-.ios-tab:hover{background:var(--hover)}
-.ios-tab.active{
- background:var(--accent);
- color:var(--accent-text);
- font-weight:700;
- box-shadow:var(--glow);
-}
-.ios-tab .ios-ico{
- width:26px;height:26px;border-radius:7px;
- display:grid;place-items:center;
- background:var(--accent-soft);color:var(--accent);
- font-size:0.95em;flex-shrink:0;
-}
-.ios-tab.active .ios-ico{
- background:rgba(255,255,255,.22);color:var(--accent-text);
-}
-.ios-pane{min-width:0}
-
-.app{min-height:100dvh;display:grid;grid-template-columns:minmax(240px,275px) minmax(0,1fr);align-items:start}
-.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-right:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 10px 14px;display:flex;flex-direction:column;gap:10px;z-index:15}
+button{cursor:pointer}
+.app{min-height:100dvh;display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start}
+.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:10px;z-index:15}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--line)}
-.brandmark{width:38px;height:38px;border:1px solid var(--accent);background:var(--panel2);border-radius:var(--radius);display:grid;place-items:center;color:var(--accent);font-weight:800;letter-spacing:1px;flex-shrink:0}
-.brand strong{display:block;font-size:0.95em;letter-spacing:1.2px;font-weight:800}
-.brand small{display:block;color:var(--muted);font-size:0.72em;letter-spacing:1px}
-.navlabel{font-size:0.72em;color:var(--muted);letter-spacing:1.3px;padding:0 8px;margin:4px 0;font-weight:700}
+.brandmark{width:38px;height:38px;border:1px solid var(--accent);background:var(--panel2);border-radius:var(--radius);display:grid;place-items:center;color:var(--accent);font-weight:800}
+.brand strong{display:block;font-size:.95em;letter-spacing:1.2px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:.72em}
+.navlabel{font-size:.72em;color:var(--muted);letter-spacing:1.3px;padding:0 8px;margin:4px 0;font-weight:700}
 .nav{display:grid;gap:3px}
-.nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:8px 10px;border-radius:calc(var(--radius) - 2px);display:flex;gap:9px;align-items:center;font-weight:inherit;line-height:1.25}
+.nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:8px 10px;border-radius:calc(var(--radius) - 2px);display:flex;gap:9px;align-items:center}
 .nav button:hover{background:var(--hover);color:var(--text)}
-.nav button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:700;box-shadow:var(--glow)}
-.nav .ico{width:20px;text-align:center;color:var(--accent);font-size:1.05em;flex-shrink:0}
-.cmdbar{border:1px solid var(--line);background:var(--panel);border-radius:calc(var(--radius) - 2px);padding:8px 9px;font-size:0.72em;color:var(--muted);line-height:1.4}
-.cmdbar strong{color:var(--accent);display:block;margin-bottom:2px;letter-spacing:.5px}
-.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px;color:var(--muted);font-size:0.75em}
-
+.nav button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:700}
+.cmdbar{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 9px;font-size:.72em;color:var(--muted)}
+.cmdbar strong{color:var(--accent);display:block;margin-bottom:2px}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px;color:var(--muted);font-size:.75em}
 .main{min-height:100dvh;display:flex;flex-direction:column;min-width:0}
-.topbar{min-height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:var(--surface);position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.crumb{color:var(--muted);font-size:0.8em;letter-spacing:.6px;font-weight:700}
+.topbar{min-height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;background:var(--surface);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.crumb{color:var(--muted);font-size:.8em;font-weight:700}
 .topsearchwrap{position:relative;flex:1 1 180px;max-width:300px}
-.topsearch{padding:7px 11px;font-size:0.85em;background:var(--input);border-radius:var(--radius)}
-.searchpop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:25;max-height:320px;overflow:auto;display:none}
+.topsearch{width:100%;padding:7px 11px;font-size:.85em;background:var(--input);border:1px solid var(--line);border-radius:var(--radius)}
+.searchpop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:25;max-height:300px;overflow:auto;display:none}
 .searchpop.show{display:block}
-.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:0.85em;cursor:pointer}
-.searchhit:last-child{border-bottom:0}
+.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:.85em;cursor:pointer}
 .searchhit:hover{background:var(--hover)}
-.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:0.8em;flex-wrap:wrap}
-.live{display:flex;gap:5px;align-items:center;color:var(--green);font-weight:700;white-space:nowrap}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
-.timerpill{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px 10px;color:var(--text);font-size:0.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
-.timerpill.running{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow)}
-
-.content{padding:18px 20px;max-width:1280px;width:100%;margin:0 auto}
-.app.compact .content{padding:13px 15px}
+.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8em;flex-wrap:wrap}
+.timerpill{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text);font-family:ui-monospace,monospace}
+.content{padding:18px 20px;max-width:1260px;width:100%;margin:0 auto}
 .pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.eyebrow{color:var(--accent);font-size:0.72em;letter-spacing:1.6px;font-weight:700}
-h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height:1.25}
-.sub{color:var(--muted);font-size:0.88em}
+.eyebrow{color:var(--accent);font-size:.72em;letter-spacing:1.6px;font-weight:700}
+h1{font-size:1.55em;margin:3px 0;font-weight:800}
+.sub{color:var(--muted);font-size:.88em}
 .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;display:inline-flex;align-items:center;gap:6px;transition:.12s;line-height:1.3;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.86em;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--accent);background:var(--hover)}
-.btn:active{transform:scale(0.98)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700;box-shadow:var(--glow)}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
-.btn.danger{background:rgba(228,119,119,.16);border-color:var(--red);color:var(--red)}
-.btn.sm{padding:5px 9px;font-size:0.78em}
-
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 9px;font-size:.78em}
 .grid{display:grid;gap:12px}
 .stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:.12s}
-.stat{padding:14px}
-.stat.click:hover{border-color:var(--accent);background:var(--hover);box-shadow:var(--glow)}
-.stat .label{font-size:0.72em;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
-.stat .num{font-size:1.75em;font-weight:800;margin:4px 0 2px;line-height:1.15}
-.stat .hint{font-size:0.78em;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:14px;cursor:pointer}
+.stat:hover{border-color:var(--accent);background:var(--hover)}
+.stat .label{font-size:.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.stat .num{font-size:1.75em;font-weight:800;margin:4px 0 2px}
+.stat .hint{font-size:.78em;color:var(--muted)}
 .two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.three{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-
-.live-period-banner{
- border:1.5px solid var(--accent);
- background:var(--panel);
- border-radius:var(--radius);
- padding:14px 16px;
- margin-bottom:14px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
- box-shadow:var(--shadow);
- cursor:pointer;
-}
-.live-period-banner:hover{background:var(--hover)}
-
-.thin-sub-frame{
- border:1.5px solid var(--sub-color, var(--accent))!important;
-}
-.modal.thin-sub-frame{
- border:1.5px solid var(--sub-color, var(--accent))!important;
- box-shadow:0 0 0 1px var(--sub-color, transparent), 0 25px 70px rgba(0,0,0,.45)!important;
-}
-
-.info-pill-btn{
- width:24px;height:24px;border-radius:50%;
- border:1px solid var(--accent);
- background:var(--accent-soft);color:var(--accent);
- font-weight:800;font-size:0.78em;
- display:inline-grid;place-items:center;flex-shrink:0;
-}
-.info-pill-btn:hover{background:var(--accent);color:var(--accent-text)}
-
-/* VERBORGENER MODUS (MIND PALACE) */
-.jane-overlay{
- position:fixed;inset:0;z-index:60;display:none;flex-direction:column;
- background:radial-gradient(circle at 20% 15%, rgba(196,69,69,.09), transparent 40%), linear-gradient(160deg,#0f0d0c 0%,#151210 55%,#0c0b0a 100%);
- color:#ece6dc;overflow-y:auto;-webkit-overflow-scrolling:touch;
-}
-.jane-overlay.show{display:flex}
-.jane-topbar{
- position:sticky;top:0;z-index:5;
- display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
- padding:calc(12px + env(safe-area-inset-top)) 20px 12px;
- background:rgba(15,13,12,.92);backdrop-filter:blur(10px);
- border-bottom:1px solid rgba(212,175,110,.22);
-}
-.jane-exit{
- border:1px solid rgba(212,175,110,.45);background:rgba(212,175,110,.1);color:#f3dfb8;
- padding:8px 14px;border-radius:8px;font-weight:800;letter-spacing:.9px;font-size:0.84em;
- display:inline-flex;align-items:center;gap:6px;
-}
-.jane-exit:hover{background:rgba(212,175,110,.22)}
-.jane-title{font-family:Georgia,"Times New Roman",serif;font-size:1.15em;letter-spacing:1.4px;color:#e6cfa2;font-weight:700}
-.jane-body{max-width:1180px;width:100%;margin:0 auto;padding:20px}
-.jane-quote{
- font-family:Georgia,"Times New Roman",serif;font-style:italic;
- color:#d7c7aa;border-left:2px solid #b84242;padding:8px 14px;margin-bottom:18px;
- background:rgba(255,255,255,.02);border-radius:0 8px 8px 0;font-size:0.96em;
-}
-.jane-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
-.jane-card{
- background:rgba(25,21,18,.88);border:1px solid rgba(212,175,110,.2);border-radius:10px;padding:16px;
- box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:10px;
-}
-.jane-card.red-thread{border-color:rgba(196,69,69,.5)}
-.jane-cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.jane-cardhead h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1em;letter-spacing:.6px;color:#f0dec0;display:flex;align-items:center;gap:7px}
-.jane-info-btn{
- width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,175,110,.45);
- background:rgba(212,175,110,.1);color:#f0dec0;font-weight:800;font-size:0.8em;
- display:inline-grid;place-items:center;flex-shrink:0;
-}
-.jane-info-btn:hover{background:#d4af6e;color:#14110f}
-.jane-item{
- background:rgba(12,10,9,.65);border:1px solid rgba(212,175,110,.16);border-radius:7px;padding:9px 11px;font-size:0.86em;
- display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
-}
-.jane-item.red-dot{border-left:3px solid #c44545}
-.jane-dot{width:8px;height:8px;border-radius:50%;background:#c44545;box-shadow:0 0 8px #c44545;display:inline-block;margin-right:6px}
-.jane-input{
- background:#0f0d0b;border:1px solid rgba(212,175,110,.26);color:#ece6dc;border-radius:7px;padding:8px 10px;width:100%;font-size:0.86em;
-}
-.jane-btn{
- border:1px solid rgba(212,175,110,.45);background:rgba(212,175,110,.14);color:#f3dfb8;
- padding:7px 12px;border-radius:7px;font-size:0.82em;font-weight:700;
-}
-.jane-btn:hover{background:rgba(212,175,110,.26)}
-.jane-btn.red{border-color:rgba(196,69,69,.6);background:rgba(196,69,69,.18);color:#f6b4b4}
-.jane-muted{color:#9e927f;font-size:0.78em}
-
-/* GEHEIMES IPHONE-OVERLAY ("phone") */
-.phone-overlay{
- position:fixed;inset:0;z-index:92;display:none;
- align-items:center;justify-content:center;padding:16px;
- background:rgba(4,8,14,.84);backdrop-filter:blur(14px);
-}
-.phone-overlay.show{display:flex}
-.iphone-frame{
- width:min(410px,100%);height:min(800px,92dvh);
- border-radius:44px;padding:12px;
- background:#1b1e24;
- border:3px solid #484f5c;
- box-shadow:0 28px 80px rgba(0,0,0,.75), inset 0 0 0 2px #0b0d10;
- display:flex;flex-direction:column;position:relative;overflow:hidden;
-}
-.iphone-screen{
- flex:1;border-radius:33px;overflow:hidden;
- display:flex;flex-direction:column;position:relative;
- background:linear-gradient(155deg,#1d3557 0%,#2b2d42 48%,#121620 100%);
- color:#ffffff;
-}
-.iphone-screen.wall-sunset{background:linear-gradient(155deg,#ff7b54 0%,#ffb26b 45%,#4a2545 100%)}
-.iphone-screen.wall-mint{background:linear-gradient(155deg,#0f766e 0%,#155e75 50%,#0f172a 100%)}
-.iphone-screen.wall-light{background:linear-gradient(155deg,#e2e8f0 0%,#cbd5e1 55%,#94a3b8 100%);color:#0f172a}
-.iphone-island{
- margin:10px auto 6px;width:118px;height:28px;border-radius:999px;
- background:#05070a;display:flex;align-items:center;justify-content:space-between;
- padding:0 12px;font-size:10px;color:#94a3b8;flex-shrink:0;
-}
-.iphone-island-cam{width:10px;height:10px;border-radius:50%;background:#1e293b;border:1px solid #334155}
-.iphone-statusbar{
- display:flex;justify-content:space-between;align-items:center;
- padding:0 20px 6px;font-size:12px;font-weight:700;flex-shrink:0;
-}
-.iphone-body{
- flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
- padding:10px 16px 18px;display:flex;flex-direction:column;gap:12px;
-}
-.iphone-appgrid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px;
-}
-.iphone-appbtn{
- background:transparent;border:0;padding:4px 2px;
- display:flex;flex-direction:column;align-items:center;gap:5px;
- color:inherit;font-size:11px;font-weight:600;text-align:center;
-}
-.iphone-appicon{
- width:54px;height:54px;border-radius:14px;
- display:grid;place-items:center;font-size:24px;
- box-shadow:0 8px 18px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);
-}
-.iphone-panel{
- background:rgba(15,23,42,.86);backdrop-filter:blur(12px);
- border:1px solid rgba(255,255,255,.16);border-radius:18px;
- padding:12px;color:#f8fafc;display:grid;gap:9px;
-}
-.iphone-screen.wall-light .iphone-panel{
- background:rgba(255,255,255,.88);color:#0f172a;border-color:rgba(15,23,42,.14);
-}
-.iphone-homebar-wrap{
- padding:6px 0 8px;display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;
-}
-.iphone-homebar{
- width:126px;height:5px;border-radius:999px;
- background:currentColor;opacity:.55;border:0;padding:0;
-}
-
-/* Untis-Stundenplan Grid */
-.untis-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
-.untis-table{width:100%;border-collapse:collapse;min-width:780px;table-layout:fixed}
-.untis-table th{background:var(--panel2);color:var(--text);font-size:0.78em;letter-spacing:.7px;padding:10px 8px;border:1px solid var(--line);text-align:center;font-weight:800}
-.untis-table th.today-col{background:var(--accent-soft);color:var(--accent);border-bottom:2px solid var(--accent)}
-.untis-table td.std-col{background:var(--surface);border:1px solid var(--line);padding:8px 6px;width:96px;text-align:center;vertical-align:middle}
-.untis-table td.std-col .std-nr{font-weight:800;font-size:0.9em;color:var(--accent);display:block}
-.untis-table td.std-col .std-tm{font-size:0.7em;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.untis-cell{border:1px solid var(--line);padding:4px;vertical-align:top;height:86px;background:var(--input)}
-.untis-cell.today-col{background:rgba(77,163,217,.04)}
-.untis-slot{
- height:100%;width:100%;border-radius:calc(var(--radius) - 3px);padding:6px 7px;
- display:flex;flex-direction:column;justify-content:space-between;gap:2px;
- border:1.5px solid var(--accent);background:var(--panel2);transition:.12s;text-align:left
-}
-.untis-slot:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.untis-slot-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
-.untis-sub{font-weight:800;font-size:0.88em;letter-spacing:.4px}
-.untis-room{font-size:0.7em;font-weight:700;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.28);color:#fff}
-.untis-meta{font-size:0.72em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.untis-empty{height:100%;width:100%;border:1px dashed transparent;border-radius:calc(var(--radius) - 3px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.74em;opacity:.55}
-.untis-empty:hover{opacity:1;border-color:var(--accent);color:var(--accent);background:var(--hover)}
-
-/* 3D Weltkugel (DECKEND & KRÄFTIG) */
-.globe-layout{display:grid;grid-template-columns:minmax(290px,1.25fr) minmax(250px,1fr);gap:14px;align-items:start}
-.globe-stage{background:var(--panel2);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.globe-canvas{width:100%;max-width:460px;aspect-ratio:1/1;border-radius:50%;cursor:grab;touch-action:none;display:block;background:#091726;box-shadow:0 16px 38px rgba(0,0,0,.48)}
-.globe-canvas:active{cursor:grabbing}
-.globe-chip-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
-.globe-chip{border:1.5px solid var(--line);background:var(--panel2);border-radius:calc(var(--radius) - 2px);padding:8px 10px;text-align:left;display:grid;gap:2px}
-.globe-chip:hover,.globe-chip.selected{border-color:var(--accent);background:var(--hover)}
-
-/* Kalender */
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.cal-dow{text-align:center;font-size:0.72em;font-weight:800;color:var(--muted);padding:6px 4px;letter-spacing:.8px}
-.cal-day{min-height:98px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px;display:flex;flex-direction:column;gap:4px}
-.cal-day:hover{border-color:var(--accent);background:var(--hover)}
-.cal-day.other{opacity:.42}
-.cal-day.today{border:2px solid var(--accent);background:var(--panel2)}
-.cal-daynum{font-weight:800;font-size:0.82em;display:flex;justify-content:space-between;align-items:center}
-.cal-ev{font-size:0.7em;padding:2px 5px;border-radius:4px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid rgba(255,255,255,.65)}
-.cal-ev.exam{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-
 .section{padding:15px}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:8px;flex-wrap:wrap}
-.sectionhead h2{font-size:0.92em;letter-spacing:.6px;margin:0;font-weight:700}
-.sectionhead small{color:var(--muted);font-size:0.72em}
-.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px 10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:calc(var(--radius) - 2px);flex-wrap:wrap;background:var(--input)}
-.rowitem:last-child{margin-bottom:0}
-.rowitem.click:hover{background:var(--hover)}
-.itemtitle{font-weight:700;font-size:0.92em}
-.itemmeta{font-size:0.78em;color:var(--muted);margin-top:2px}
-.badge{font-size:0.7em;letter-spacing:.5px;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:calc(var(--radius) - 4px);font-weight:700;display:inline-block;max-width:100%}
-.badge.green{color:var(--green);border-color:var(--green);background:rgba(87,198,154,.14)}
+.sectionhead h2{font-size:.92em;margin:0;font-weight:700}
+.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:8px;background:var(--input);cursor:pointer}
+.rowitem:hover{background:var(--hover)}
+.itemtitle{font-weight:700;font-size:.92em}
+.itemmeta{font-size:.78em;color:var(--muted)}
+.badge{font-size:.7em;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:6px;font-weight:700}
 .badge.amber{color:var(--amber);border-color:var(--amber);background:rgba(227,180,94,.16)}
 .badge.red{color:var(--red);border-color:var(--red);background:rgba(228,119,119,.16)}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+.live-banner{border:1.5px solid var(--accent);background:var(--panel);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
 
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th{text-align:left;color:var(--muted);font-size:0.72em;letter-spacing:1px;font-weight:700;padding:9px;border-bottom:1px solid var(--line)}
-td{padding:10px 9px;border-bottom:1px solid var(--line);font-size:0.86em;color:var(--text);vertical-align:middle}
-tr:hover td{background:var(--hover)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:0.78em}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:0.88em}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
-input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:9px 10px;width:100%;outline:none;min-height:38px;touch-action:manipulation}
-input[type="color"]{padding:4px}
-input[type="checkbox"]{width:auto;min-height:auto;transform:scale(1.15);flex-shrink:0}
-input[type="range"]{padding:4px 0;background:transparent;border:0;min-height:auto}
-.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);margin-bottom:10px;font-size:0.88em}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-textarea{min-height:78px;resize:vertical}
-.field{display:grid;gap:4px;margin-bottom:10px}
-.field label{font-size:0.72em;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;font-weight:700}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 12px}
-.full{grid-column:1/-1}
+/* KREUZ-MAUS */
+.v-crosshair{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;pointer-events:none;z-index:120;display:none;will-change:transform;filter:drop-shadow(0 0 6px var(--accent))}
+.v-crosshair.show{display:block}
+.v-crosshair .ch-ring{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--accent);background:rgba(77,163,217,.16)}
+.v-crosshair .ch-h{position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:var(--accent)}
+.v-crosshair .ch-v{position:absolute;top:2px;bottom:2px;left:50%;width:2px;margin-left:-1px;background:var(--accent)}
+.v-crosshair .ch-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
+.v-mouse-pill{display:none;padding:4px 9px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:.75em;font-weight:800}
+.v-mouse-pill.active{display:inline-flex}
 
+/* ECHTES IPHONE-OVERLAY */
+.phone-overlay{position:fixed;inset:0;z-index:92;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,14,.84);backdrop-filter:blur(14px)}
+.phone-overlay.show{display:flex}
+.iphone-frame{width:min(415px,100%);height:min(820px,92dvh);border-radius:48px;padding:12px;background:#1c1f26;border:3px solid #525968;box-shadow:0 28px 80px rgba(0,0,0,.78);display:flex;flex-direction:column;overflow:hidden}
+.iphone-screen{flex:1;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:linear-gradient(155deg,#1d3557 0%,#2b2d42 48%,#121620 100%) center/cover no-repeat;color:#fff}
+.iphone-screen.has-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,.45));pointer-events:none}
+.iphone-screen > *{position:relative;z-index:1}
+.iphone-island{margin:10px auto 6px;width:124px;height:30px;border-radius:999px;background:#05070a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;color:#94a3b8;flex-shrink:0}
+.iphone-statusbar{display:flex;justify-content:space-between;align-items:center;padding:0 22px 6px;font-size:12px;font-weight:700;flex-shrink:0}
+.iphone-body{flex:1;overflow-y:auto;padding:8px 16px 14px;display:flex;flex-direction:column;gap:11px}
+.iphone-widgets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iphone-widget{background:rgba(20,28,42,.58);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:11px;font-size:12px}
+.iphone-appgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.iphone-appbtn{background:transparent;border:0;padding:2px;display:flex;flex-direction:column;align-items:center;gap:5px;color:inherit;font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.iphone-appicon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 18px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
+.iphone-dock{margin:0 14px 6px;padding:9px 10px;border-radius:26px;background:rgba(255,255,255,.18);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0}
+.iphone-panel{background:rgba(15,23,42,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px;color:#f8fafc;display:grid;gap:9px}
+.iphone-homebar-wrap{padding:6px 0 10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0}
+.iphone-homebar{width:130px;height:5px;border-radius:999px;background:#fff;opacity:.75;border:0}
+
+/* MIND PALACE */
+.jane-overlay{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:linear-gradient(160deg,#0f0d0c 0%,#151210 55%,#0c0b0a 100%);color:#ece6dc;overflow-y:auto}
+.jane-overlay.show{display:flex}
+.jane-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(15,13,12,.92);border-bottom:1px solid rgba(212,175,110,.22)}
+.jane-exit,.jane-btn{border:1px solid rgba(212,175,110,.45);background:rgba(212,175,110,.14);color:#f3dfb8;padding:7px 12px;border-radius:7px;font-weight:700;font-size:.82em}
+.jane-body{max-width:1160px;width:100%;margin:0 auto;padding:20px}
+.jane-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.jane-card{background:rgba(25,21,18,.88);border:1px solid rgba(212,175,110,.2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.jane-input{background:#0f0d0b;border:1px solid rgba(212,175,110,.26);color:#ece6dc;border-radius:7px;padding:8px 10px;width:100%}
+.jane-item{background:rgba(12,10,9,.65);border:1px solid rgba(212,175,110,.16);border-radius:7px;padding:9px 11px;display:flex;justify-content:space-between;gap:8px}
+
+/* MODAL */
 .modalback{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:75;display:none;align-items:center;justify-content:center;padding:14px}
 .modalback.show{display:flex}
-.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(720px,100%);max-height:88vh;overflow:auto;box-shadow:0 25px 70px rgba(0,0,0,.55)}
-.modalhead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--panel);z-index:2}
-.modalhead h3{margin:0;font-size:0.95em;letter-spacing:.7px;font-weight:800}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(680px,100%);max-height:86vh;overflow:auto}
+.modalhead,.modalfoot{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.modalfoot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end}
 .modalbody{padding:16px 18px}
-.modalfoot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--panel)}
-.x{background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1}
-.notice{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text);padding:10px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;margin-bottom:12px}
-.kv{display:grid;grid-template-columns:minmax(110px,140px) minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:0.86em}
-.kv span:first-child{color:var(--muted)}
-.detailbox{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:11px;margin-top:6px;font-size:0.88em;white-space:pre-wrap;line-height:1.5}
-.dossiersec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.dossiersec h4{margin:0 0 8px;font-size:0.78em;letter-spacing:.9px;color:var(--accent);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.minirow{background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.86em;flex-wrap:wrap}
-.minirow.click:hover{border-color:var(--accent)}
-.presetgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px}
-.presetbtn{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:calc(var(--radius) - 1px);padding:9px;text-align:left;display:grid;gap:4px}
-.presetbtn.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--glow)}
-.swatchrow{display:flex;gap:5px;align-items:center}
-.swatch{width:15px;height:15px;border-radius:4px;border:1px solid rgba(128,128,128,.35)}
-.profilebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
-.profilecard{border:1px solid var(--line);background:var(--input);border-radius:calc(var(--radius) - 1px);padding:11px;text-align:left;color:var(--text);display:grid;gap:3px}
-.profilecard.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--glow)}
-.hidden{display:none!important}
-.mobilemenu{display:none}
-footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
-
-.app.dock-mode{grid-template-columns:1fr;padding-bottom:76px}
-.app.dock-mode .sidebar{
- position:fixed;left:50%;bottom:10px;top:auto;right:auto;transform:translateX(-50%);
- width:min(1080px,calc(100% - 16px));height:auto;max-height:none;flex-direction:row;align-items:center;
- gap:4px;padding:6px 8px;border:1px solid var(--line);border-radius:16px;
- background:var(--surface);backdrop-filter:blur(12px);z-index:20;
- box-shadow:0 14px 36px rgba(0,0,0,.38);overflow-x:auto
-}
-.app.dock-mode .sidebar .brand,
-.app.dock-mode .sidebar .navlabel,
-.app.dock-mode .sidebar .cmdbar,
-.app.dock-mode .sidebar .sidefoot{display:none}
-.app.dock-mode .sidebar > div{display:flex;align-items:center}
-.app.dock-mode .sidebar .nav{display:flex;flex-direction:row;gap:3px}
-.app.dock-mode .sidebar .nav button{
- flex-direction:column;gap:2px;padding:6px 8px;border-radius:10px;
- min-width:56px;text-align:center;font-size:0.7em;white-space:nowrap
-}
-.app.dock-mode .sidebar .nav .ico{width:auto;font-size:1.15em}
-.app.dock-mode .mobilemenu{display:none!important}
-
-.pdf-overlay{position:fixed;inset:0;background:#091118;z-index:70;display:none;flex-direction:column}
-.pdf-overlay.show{display:flex}
-.pdf-bar{background:var(--panel);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pdf-scroll{flex:1;overflow:auto;padding:18px;background:#394854}
-.pdf-sheet{max-width:820px;margin:0 auto;padding:24px;color:#111;background:#fff;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.pdf-head{border-bottom:2px solid #1b3446;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.pdf-head h1{font-size:19px;margin:0;color:#0e1822}
-.pdf-head small{color:#4b5d6b;font-size:11px}
-.pdf-block{margin-bottom:14px;border:1px solid #d5dfe6;border-radius:6px;padding:11px 13px;page-break-inside:avoid}
-.pdf-block h2{font-size:11px;margin:0 0 7px;color:#1b3446;text-transform:uppercase;letter-spacing:.6px}
-.pdf-row{padding:5px 0;border-bottom:1px solid #edf2f5;font-size:11px;color:#1b252e}
-.pdf-row:last-child{border-bottom:0}
-
-.confetti-piece{position:fixed;top:-12px;width:9px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:fall 1.2s ease-out forwards}
-@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(95vh) rotate(540deg);opacity:0}}
-
-@media print{
- body{background:#fff!important;color:#111!important;font-size:12px}
- .app,.modalback,.pdf-bar,.jane-overlay,.phone-overlay,.v-crosshair{display:none!important}
- .pdf-overlay{position:static!important;display:block!important;background:#fff!important}
- .pdf-scroll{padding:0!important;background:#fff!important;overflow:visible!important}
- .pdf-sheet{box-shadow:none!important;max-width:100%!important;padding:10px!important}
-}
-
-@media(max-width:760px){
- .globe-layout{grid-template-columns:1fr}
- .ios-settings{grid-template-columns:1fr}
- .ios-sidebar{position:static;flex-direction:row;overflow-x:auto}
- .ios-tab{width:auto;white-space:nowrap}
-}
-@media(max-width:680px){
- .app:not(.dock-mode){grid-template-columns:1fr}
- .app:not(.dock-mode) .sidebar{position:fixed;z-index:25;inset:0 auto 0 0;width:255px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
- .app:not(.dock-mode) .sidebar.open{transform:translateX(0)}
- .app:not(.dock-mode) .mobilemenu{display:inline-flex}
- .topright .clocklabel{display:none}
+.field{display:grid;gap:4px;margin-bottom:10px}
+.field label{font-size:.72em;color:var(--muted);font-weight:700;text-transform:uppercase}
+input,select,textarea{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+@media(max-width:720px){
+ .app{grid-template-columns:1fr}
+ .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
 }
 </style>
 </head>
 <body>
-<div class="v-crosshair" id="vCrosshair" aria-hidden="true">
- <span class="ch-h"></span>
- <span class="ch-v"></span>
- <span class="ch-ring"></span>
- <span class="ch-dot"></span>
+<div class="v-crosshair" id="vCrosshair">
+ <span class="ch-h"></span><span class="ch-v"></span><span class="ch-ring"></span><span class="ch-dot"></span>
 </div>
 
 <div class="app" id="appRoot">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small id="sideProfileSub">5 WFOSWI 11.1</small></div></div>
- <div>
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small>5 WFOSWI 11.1</small></div></div>
   <div class="navlabel">COMMAND CENTER</div>
-  <nav class="nav">
-   <button type="button" class="kbd-nav active" data-page="dashboard"><span class="ico">▦</span>Leitstelle</button>
-   <button type="button" class="kbd-nav" data-page="timetable"><span class="ico">⊞</span>Stundenplan (Untis)</button>
-   <button type="button" class="kbd-nav" data-page="calendar"><span class="ico">◫</span>Kalender</button>
-   <button type="button" class="kbd-nav" data-page="worldmap"><span class="ico">◎</span>3D-Länderkugel</button>
-   <button type="button" class="kbd-nav" data-page="subjects"><span class="ico">▤</span>Fachakten</button>
-   <button type="button" class="kbd-nav" data-page="lessons"><span class="ico">◷</span>Unterrichtsprotokoll</button>
-   <button type="button" class="kbd-nav" data-page="tasks"><span class="ico">☷</span>Aufgabenverwaltung</button>
-   <button type="button" class="kbd-nav" data-page="learning"><span class="ico">⌕</span>Lernlabor</button>
-   <button type="button" class="kbd-nav" data-page="exams"><span class="ico">▣</span>Prüfungsübersicht</button>
+  <nav class="nav" id="mainNav">
+   <button type="button" class="active" data-page="dashboard">▦ Leitstelle</button>
+   <button type="button" data-page="tasks">☷ Aufgaben</button>
+   <button type="button" data-page="subjects">▤ Fächer</button>
+   <button type="button" data-page="exams">▣ Prüfungen</button>
+   <button type="button" data-page="settings">⚙ Einstellungen</button>
   </nav>
- </div>
- <div>
-  <div class="navlabel">DOKUMENTATION</div>
-  <nav class="nav">
-   <button type="button" class="kbd-nav" data-page="reports"><span class="ico">▥</span>Berichte & Auswertung</button>
-   <button type="button" class="kbd-nav" data-page="archive"><span class="ico">▧</span>Archiv</button>
-  </nav>
- </div>
- <div>
-  <div class="navlabel">SYSTEM</div>
-  <nav class="nav">
-   <button type="button" class="kbd-nav" data-page="settings"><span class="ico">⚙</span>Einstellungen</button>
-   <button type="button" class="kbd-nav" data-action="openOrigNotes" title="OrigNotes öffnen"><span class="ico">✎</span>OrigNotes</button>
-  </nav>
- </div>
- <div class="cmdbar">
-  <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
-  <span id="cmdHintText">´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan</span>
- </div>
- <div class="sidefoot">VERSION 2.6.2 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
-</aside>
-<main class="main">
- <header class="topbar">
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-   <button type="button" class="btn ghost mobilemenu" id="menuBtn">☰</button>
+  <div class="cmdbar">
+   <strong>BEFEHL</strong>
+   ´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick
+  </div>
+  <div class="sidefoot">VERSION 2.6.3 · PROFIL 1</div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
    <div class="crumb" id="crumb">COMMAND CENTER / LEITSTELLE</div>
-  </div>
-  <div class="topsearchwrap">
-   <input type="search" class="topsearch" id="globalSearch" placeholder="Schnellsuche (Fächer, Aufgaben, phone …)">
-   <div class="searchpop" id="globalSearchPop"></div>
-  </div>
-  <div class="topright">
-   <span class="v-mouse-pill" id="vMousePill">✚ KREUZ-MAUS (´) · ENTER KLICK</span>
-   <button type="button" class="kbd-item timerpill" id="timerBtn" title="Fokus-Timer starten / verwalten">⏱ <span id="timerDisplay">25:00</span></button>
-   <button type="button" class="kbd-item btn sm ghost" id="quickStyleBtn" title="Schrift & Design anpassen">✦ Stil</button>
-   <span class="badge" id="topProfileBadge">PROFIL 1</span>
-   <span class="live"><i class="dot"></i> AKTIV</span>
-   <span class="clocklabel" id="dateNow"></span>
-   <strong id="clock" style="color:var(--text)"></strong>
-  </div>
- </header>
- <div class="content" id="content"></div>
-</main>
+   <div class="topsearchwrap">
+    <input type="search" class="topsearch" id="globalSearch" placeholder="Suche (phone, Jane, Fach…)">
+    <div class="searchpop" id="globalSearchPop"></div>
+   </div>
+   <div class="topright">
+    <span class="v-mouse-pill" id="vMousePill">✚ KREUZ-MAUS (´)</span>
+    <button type="button" class="timerpill" id="timerBtn">⏱ <span id="timerDisplay">25:00</span></button>
+    <strong id="clock"></strong>
+   </div>
+  </header>
+  <div class="content" id="content"></div>
+ </main>
 </div>
 
-<!-- GEHEIMES IPHONE-OVERLAY ("phone") -->
-<div class="phone-overlay" id="phoneOverlay" role="dialog" aria-label="Geheimes iPhone">
+<!-- IPHONE OVERLAY -->
+<div class="phone-overlay" id="phoneOverlay" role="dialog" aria-label="iPhone">
  <div class="iphone-frame">
   <div class="iphone-screen" id="iphoneScreen">
-   <div class="iphone-island">
-    <span>5G</span>
-    <span class="iphone-island-cam"></span>
-    <span>●</span>
-   </div>
-   <div class="iphone-statusbar">
-    <span id="iphoneStatusClock">16:57</span>
-    <span id="iphoneStatusConn">📶 · 🔋 94%</span>
-   </div>
+   <div class="iphone-island"><span>5G</span><span>●</span></div>
+   <div class="iphone-statusbar"><span id="iphoneClock">09:15</span><span>📶 · 🔋 94%</span></div>
    <div class="iphone-body" id="iphoneBody"></div>
+   <div class="iphone-dock">
+    <button type="button" class="iphone-appbtn" data-papp="google"><span class="iphone-appicon" style="background:#4285f4">🔍</span><span>Google</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="notes"><span class="iphone-appicon" style="background:#f59e0b">📝</span><span>Notizen</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="wall"><span class="iphone-appicon" style="background:#8b5cf6">🖼</span><span>Bild</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="home"><span class="iphone-appicon" style="background:#334155">🏠</span><span>Home</span></button>
+   </div>
    <div class="iphone-homebar-wrap">
-    <button type="button" class="iphone-homebar" id="iphoneHomeBtn" title="Home-Screen"></button>
-    <button type="button" class="jane-btn" style="padding:4px 10px;font-size:11px" id="iphoneCloseBtn">Schließen (^)</button>
+    <button type="button" class="iphone-homebar" id="iphoneHomeBtn" title="Home"></button>
+    <button type="button" class="jane-btn" id="iphoneCloseBtn">Schließen</button>
    </div>
   </div>
  </div>
 </div>
 
-<!-- VERBORGENER MODUS (MIND PALACE) -->
+<!-- MIND PALACE -->
 <div class="jane-overlay" id="janeOverlay">
  <div class="jane-topbar">
   <button type="button" class="jane-exit" id="janeExitBtn">← Exit</button>
-  <div class="jane-title">MIND PALACE · AKTE</div>
-  <div style="display:flex;align-items:center;gap:10px">
-   <button type="button" class="jane-btn" id="janePdfBtn">⇩ Akte als PDF</button>
-   <span class="jane-muted" id="janeClock">--:--</span>
-  </div>
+  <strong>MIND PALACE · AKTE</strong>
+  <span id="janeClock">--:--</span>
  </div>
  <div class="jane-body" id="janeBody"></div>
 </div>
 
-<div class="pdf-overlay" id="pdfOverlay">
- <div class="pdf-bar">
-  <strong style="font-size:13px;letter-spacing:.7px">PDF-VORSCHAU & DOWNLOAD</strong>
-  <div class="actions">
-   <button type="button" class="kbd-item btn primary" id="pdfDirectDownloadBtn">⇩ PDF-Datei direkt laden (.pdf)</button>
-   <button type="button" class="kbd-item btn" id="pdfPrintBtn">⎙ Drucken / Als PDF sichern</button>
-   <button type="button" class="kbd-item btn ghost" id="pdfCloseBtn">Schließen (^)</button>
-  </div>
- </div>
- <div class="pdf-scroll">
-  <div class="pdf-sheet" id="pdfSheet"></div>
+<!-- MODAL -->
+<div class="modalback" id="modalback">
+ <div class="modal">
+  <div class="modalhead"><strong id="modalTitle">NEU</strong><button type="button" class="btn sm ghost" id="closeModal">×</button></div>
+  <div class="modalbody" id="modalBody"></div>
+  <div class="modalfoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Speichern</button></div>
  </div>
 </div>
 
-<div class="modalback" id="modalback"><div class="modal" id="modalBox"><div class="modalhead"><h3 id="modalTitle">NEUER EINTRAG</h3><button type="button" class="x" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Eintrag speichern</button></div></div></div>
-
 <script>
-const KEY='northstar_command_v1';
-const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const PERIOD_TIMES={
- '1':'07:30 - 08:15',
- '2':'08:15 - 09:00',
- '3':'09:15 - 10:00',
- '4':'10:00 - 10:45',
- '5':'11:05 - 11:50',
- '6':'11:50 - 12:35',
- '7':'12:35 - 13:20',
- '8':'13:20 - 14:05'
-};
-const SUBJECT_COLORS={
- 'MAT':'#00b4ff',
- 'DEU':'#ff4da6',
- 'BWL':'#ffb703',
- 'SOA':'#9b5de5',
- 'INF':'#00e676',
- 'FSP_ENG':'#ff595e',
- 'REWE':'#00bbf9',
- 'REL':'#6366f1',
- 'LIF':'#ff7b00',
- 'FSP_FRZ':'#8ac926'
-};
-const FALLBACK_COLORS=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#ff7b00','#00bbf9','#f15bb5'];
-
-const COUNTRY_SLOTS=[
- {country:'Deutschland',code:'DE',region:'Mitteleuropa',flag:'🇩🇪'},
- {country:'Frankreich',code:'FR',region:'Westeuropa',flag:'🇫🇷'},
- {country:'Großbritannien',code:'GB',region:'Nordwesteuropa',flag:'🇬🇧'},
- {country:'Schweiz',code:'CH',region:'Alpenraum',flag:'🇨🇭'},
- {country:'Kanada',code:'CA',region:'Nordamerika',flag:'🇨🇦'},
- {country:'Japan',code:'JP',region:'Ostasien',flag:'🇯🇵'},
- {country:'Schweden',code:'SE',region:'Skandinavien',flag:'🇸🇪'},
- {country:'Italien',code:'IT',region:'Südeuropa',flag:'🇮🇹'},
- {country:'Niederlande',code:'NL',region:'Benelux',flag:'🇳🇱'},
- {country:'Spanien',code:'ES',region:'Iberische Halbinsel',flag:'🇪🇸'},
- {country:'Norwegen',code:'NO',region:'Nordeuropa',flag:'🇳🇴'},
- {country:'Australien',code:'AU',region:'Ozeanien',flag:'🇦🇺'}
-];
-
-const THEMES={
- dark:{label:'Nordstern Dunkel',bg:'#0b121a',panel:'#111d28',panel2:'#172532',surface:'#0e1822',input:'#0d1821',hover:'#162632',line:'#2a3c4b',text:'#e7edf2',muted:'#91a2b1',accent:'#4da3d9',accentText:'#ffffff',light:false},
- whiteBeige:{label:'Weiß / Beige',bg:'#f5f1ea',panel:'#fcfaf6',panel2:'#efe9de',surface:'#faf7f2',input:'#f3eee4',hover:'#e9e1d2',line:'#d8cebe',text:'#23201c',muted:'#6d6459',accent:'#8c6239',accentText:'#ffffff',light:true},
- warmBeige:{label:'Beige / Sand',bg:'#e8dfd1',panel:'#f7f2e9',panel2:'#dfd4c3',surface:'#f2ece1',input:'#ebe2d3',hover:'#dcd0bd',line:'#c7b8a1',text:'#26211b',muted:'#665c4f',accent:'#9b5b2a',accentText:'#ffffff',light:true},
- ocean:{label:'Tiefsee Blau',bg:'#081421',panel:'#0f2236',panel2:'#162f49',surface:'#0b1929',input:'#091726',hover:'#142c45',line:'#23415e',text:'#e6f0f8',muted:'#8eaac2',accent:'#38bdf8',accentText:'#06131d',light:false},
- forest:{label:'Wald & Salbei',bg:'#0d1714',panel:'#15241f',panel2:'#1d312a',surface:'#101c18',input:'#0e1915',hover:'#1a2d27',line:'#2b423a',text:'#e6efe9',muted:'#91a89f',accent:'#4ec994',accentText:'#081711',light:false}
-};
-const FONTS={
- system:{label:'System (iPad Standard)',stack:'-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif'},
- modern:{label:'Modern / Clean Sans',stack:'Inter,ui-sans-serif,system-ui,-apple-system,sans-serif'},
- mono:{label:'Monospace (Tech / Code)',stack:'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace'},
- serif:{label:'Serif (Klassisch / Buch)',stack:'Georgia,"Times New Roman",Times,serif'},
- rounded:{label:'Rounded (Weich & Klar)',stack:'"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,sans-serif'}
-};
-const defaultPrefs={
- navMode:'sidebar',autoDockMobile:false,startPage:'dashboard',userName:'',schoolClass:'5 WFOSWI 11.1',
- origNotesUrl:'shortcuts://run-shortcut?name=OpenOrigNotes',
- shortcuts:[],
- janePass:'Jane',
- mouseSpeed:780,mouseBoost:2.2,cursorStyle:'crosshair',touchDragMouse:true,
- theme:'dark',customBg:'#0b121a',customPanel:'#111d28',customText:'#e7edf2',customAccent:'#4da3d9',
- fontFamily:'system',fontWeight:'400',fontSize:14,radius:9,compact:false,glow:true,confetti:true
+const KEY='northstar_v263';
+const defaultState={
+ page:'dashboard',
+ timer:{sec:1500,running:false},
+ subjects:[
+  {id:'MAT',name:'MAT',room:'D 1.09',teacher:'Geb'},
+  {id:'REWE',name:'REWE',room:'D 1.09',teacher:'Hül'},
+  {id:'INF',name:'INF',room:'D 3.06',teacher:'Stf'}
+ ],
+ tasks:[
+  {id:'T1',title:'MAT Übungsblatt Kurvendiskussion',subject:'MAT',due:'2026-12-20',prio:'Hoch',done:false},
+  {id:'T2',title:'REWE Buchungssätze wiederholen',subject:'REWE',due:'2026-12-22',prio:'Mittel',done:false}
+ ],
+ exams:[
+  {id:'E1',title:'Klassenarbeit Mathematik',subject:'MAT',date:'2026-12-21',status:'Geplant'}
+ ],
+ secret:{notes:[{id:'N1',text:'Roter Faden: Prüfungen priorisieren.'}]},
+ phone:{
+  wallpaper:'ocean',
+  customPhoto:'',
+  notes:[{id:'PN1',title:'Schule',body:'Logitech Rugged Combo 3 am iPad testen.'}]
+ }
 };
 
-function clonePrefs(){
- return Object.assign({},defaultPrefs,{
-  shortcuts:(defaultPrefs.shortcuts||[]).map(s=>Object.assign({},s))
- });
-}
-
-function buildSchoolPreset(){
- const subjects=[
-  {id:'NS-FACH-2026-001',name:'MAT',color:SUBJECT_COLORS.MAT,teacher:'Geb',room:'D 1.09',schedule:'Mo 1.–2. Std',notes:'Mathematik · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-002',name:'DEU',color:SUBJECT_COLORS.DEU,teacher:'Hem',room:'D 1.09',schedule:'Mo 3.–4. Std',notes:'Deutsch · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-003',name:'BWL',color:SUBJECT_COLORS.BWL,teacher:'Stf',room:'D 1.09',schedule:'Mo 5.–6. Std',notes:'Betriebswirtschaftslehre · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-004',name:'SOA',color:SUBJECT_COLORS.SOA,teacher:'Geb',room:'D 3.06',schedule:'Mo 7.–8. Std',notes:'Sozialkunde / Gemeinschaftskunde · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-005',name:'INF',color:SUBJECT_COLORS.INF,teacher:'Stf',room:'D 3.06',schedule:'Di 1.–2. Std',notes:'Informatik · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-006',name:'FSP_ENG',color:SUBJECT_COLORS.FSP_ENG,teacher:'Naj',room:'D 1.09',schedule:'Di 3.–4. Std',notes:'Fremdsprache Englisch · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-007',name:'REWE',color:SUBJECT_COLORS.REWE,teacher:'Hül',room:'D 1.09',schedule:'Di 5.–6. Std',notes:'Rechnungswesen · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-008',name:'REL',color:SUBJECT_COLORS.REL,teacher:'Rnk, Sei',room:'A -1.05 / D 1.09',schedule:'Di 7.–8. Std',notes:'Religion · 5 WFOSWI 11.1',active:true},
-  {id:'NS-FACH-2026-009',name:'LIF',color:SUBJECT_COLORS.LIF,teacher:'Bej / Wem',room:'E 1.01',schedule:'Mi 1.–2., 5.–6., 7.–8. Std',notes:'Lernfeld / Praxis · 5 WFOSWI 11.1, 5 WFOSWI 11.2',active:true},
-  {id:'NS-FACH-2026-010',name:'FSP_FRZ',color:SUBJECT_COLORS.FSP_FRZ,teacher:'Scg',room:'E 1.04',schedule:'Mi 3.–4. Std',notes:'Fremdsprache Französisch · 5 WFOSWI 11.1',active:true}
- ];
- const timetable=[
-  {id:'NS-STD-2026-0001',day:'Montag',subject:'NS-FACH-2026-001',period:'1',time:'07:30 - 08:15',week:'ALL',room:'D 1.09',note:'Geb · MAT'},
-  {id:'NS-STD-2026-0002',day:'Montag',subject:'NS-FACH-2026-001',period:'2',time:'08:15 - 09:00',week:'ALL',room:'D 1.09',note:'Geb · MAT'},
-  {id:'NS-STD-2026-0003',day:'Montag',subject:'NS-FACH-2026-002',period:'3',time:'09:15 - 10:00',week:'ALL',room:'D 1.09',note:'Hem · DEU'},
-  {id:'NS-STD-2026-0004',day:'Montag',subject:'NS-FACH-2026-002',period:'4',time:'10:00 - 10:45',week:'ALL',room:'D 1.09',note:'Hem · DEU'},
-  {id:'NS-STD-2026-0005',day:'Montag',subject:'NS-FACH-2026-003',period:'5',time:'11:05 - 11:50',week:'ALL',room:'D 1.09',note:'Stf · BWL'},
-  {id:'NS-STD-2026-0006',day:'Montag',subject:'NS-FACH-2026-003',period:'6',time:'11:50 - 12:35',week:'ALL',room:'D 1.09',note:'Stf · BWL'},
-  {id:'NS-STD-2026-0007',day:'Montag',subject:'NS-FACH-2026-004',period:'7',time:'12:35 - 13:20',week:'ALL',room:'D 3.06',note:'Geb · SOA'},
-  {id:'NS-STD-2026-0008',day:'Montag',subject:'NS-FACH-2026-004',period:'8',time:'13:20 - 14:05',week:'ALL',room:'D 3.06',note:'Geb · SOA'},
-  {id:'NS-STD-2026-0009',day:'Dienstag',subject:'NS-FACH-2026-005',period:'1',time:'07:30 - 08:15',week:'ALL',room:'D 3.06',note:'Stf · INF'},
-  {id:'NS-STD-2026-0010',day:'Dienstag',subject:'NS-FACH-2026-005',period:'2',time:'08:15 - 09:00',week:'ALL',room:'D 3.06',note:'Stf · INF'},
-  {id:'NS-STD-2026-0011',day:'Dienstag',subject:'NS-FACH-2026-006',period:'3',time:'09:15 - 10:00',week:'ALL',room:'D 1.09',note:'Naj · FSP_ENG'},
-  {id:'NS-STD-2026-0012',day:'Dienstag',subject:'NS-FACH-2026-006',period:'4',time:'10:00 - 10:45',week:'ALL',room:'D 1.09',note:'Naj · FSP_ENG'},
-  {id:'NS-STD-2026-0013',day:'Dienstag',subject:'NS-FACH-2026-007',period:'5',time:'11:05 - 11:50',week:'ALL',room:'D 1.09',note:'Hül · REWE'},
-  {id:'NS-STD-2026-0014',day:'Dienstag',subject:'NS-FACH-2026-007',period:'6',time:'11:50 - 12:35',week:'ALL',room:'D 1.09',note:'Hül · REWE'},
-  {id:'NS-STD-2026-0015',day:'Dienstag',subject:'NS-FACH-2026-008',period:'7',time:'12:35 - 13:20',week:'ALL',room:'A -1.05 / D 1.09',note:'Rnk, Sei · REL'},
-  {id:'NS-STD-2026-0016',day:'Dienstag',subject:'NS-FACH-2026-008',period:'8',time:'13:20 - 14:05',week:'ALL',room:'A -1.05 / D 1.09',note:'Rnk, Sei · REL'},
-  {id:'NS-STD-2026-0017',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'1',time:'07:30 - 08:15',week:'ALL',room:'E 1.01',note:'Bej / Wem · LIF (5 WFOSWI 11.1, 5 WFOSWI 11.2)'},
-  {id:'NS-STD-2026-0018',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'2',time:'08:15 - 09:00',week:'ALL',room:'E 1.01',note:'Bej / Wem · LIF (5 WFOSWI 11.1, 5 WFOSWI 11.2)'},
-  {id:'NS-STD-2026-0019',day:'Mittwoch',subject:'NS-FACH-2026-010',period:'3',time:'09:15 - 10:00',week:'ALL',room:'E 1.04',note:'Scg · FSP_FRZ'},
-  {id:'NS-STD-2026-0020',day:'Mittwoch',subject:'NS-FACH-2026-010',period:'4',time:'10:00 - 10:45',week:'ALL',room:'E 1.04',note:'Scg · FSP_FRZ'},
-  {id:'NS-STD-2026-0021',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'5',time:'11:05 - 11:50',week:'ALL',room:'E 1.01',note:'Bej / Wem · LIF (5 WFOSWI 11.1, 5 WFOSWI 11.2)'},
-  {id:'NS-STD-2026-0022',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'6',time:'11:50 - 12:35',week:'ALL',room:'E 1.01',note:'Bej / Wem · LIF (5 WFOSWI 11.1, 5 WFOSWI 11.2)'},
-  {id:'NS-STD-2026-0023',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'7',time:'12:35 - 13:20',week:'ALL',room:'E 1.01',note:'Bej / Wem · LIF (5 WFOSWI 11.1, 5 WFOSWI 11.2)'},
-  {id:'NS-STD-2026-0024',day:'Mittwoch',subject:'NS-FACH-2026-009',period:'8',time:'13:20 - 14:05',week:'ALL',room:'E 1.01',note:'Bej / Wem · LIF (5 WFOSWI 11.1, 5 WFOSWI 11.2)'}
- ];
- const lessons=[
-  {id:'NS-UNT-2026-001',date:'2026-10-12',subject:'NS-FACH-2026-001',topic:'Funktionen, Kurvendiskussion & Grundlagen',homework:'Übungsaufgaben S. 42–44 bearbeiten',status:'Erledigt',notes:'5 WFOSWI 11.1 · Geb'},
-  {id:'NS-UNT-2026-002',date:'2026-10-13',subject:'NS-FACH-2026-007',topic:'Buchungssätze, Kontenrahmen & Abschluss',homework:'Belege 1–8 im Übungsheft verbuchen',status:'Erledigt',notes:'5 WFOSWI 11.1 · Hül'},
-  {id:'NS-UNT-2026-003',date:'2026-10-14',subject:'NS-FACH-2026-009',topic:'Lernfeld-Projekt & Geschäftsprozesse',homework:'Projektstand dokumentieren',status:'Nacharbeiten',notes:'5 WFOSWI 11.1 / 11.2 · Bej / Wem'}
- ];
- const tasks=[
-  {id:'NS-AUF-2026-001',title:'MAT Übungsblatt Kurvendiskussion fertigstellen',subject:'NS-FACH-2026-001',due:'2026-10-18',prio:'Hoch',status:'In Arbeit',done:false,archived:false,notes:'Alle Teilaufgaben kontrollieren.'},
-  {id:'NS-AUF-2026-002',title:'REWE Buchungssätze & Konten wiederholen',subject:'NS-FACH-2026-007',due:'2026-10-20',prio:'Mittel',status:'Offen',done:false,archived:false,notes:'Soll/Haben-Logik festigen.'},
-  {id:'NS-AUF-2026-003',title:'LIF Lernfeld-Doku aktualisieren',subject:'NS-FACH-2026-009',due:'2026-10-22',prio:'Hoch',status:'Offen',done:false,archived:false,notes:'Aktuelle Schritte eintragen.'},
-  {id:'NS-AUF-2026-004',title:'INF Grundlagen & Modellierung durchgehen',subject:'NS-FACH-2026-005',due:'2026-10-24',prio:'Mittel',status:'Offen',done:false,archived:false,notes:'Zusammenfassung für Klausur anlegen.'}
- ];
- const learning=[
-  {id:'NS-LRN-2026-001',subject:'NS-FACH-2026-001',topic:'Ableitungsregeln & Extrempunkte',method:'Karteikarten + Übungsaufgaben',mastery:65,lastReview:'2026-10-12',notes:'Produkt- und Kettenregel sicher anwenden.'},
-  {id:'NS-LRN-2026-002',subject:'NS-FACH-2026-007',topic:'Abschreibungen & Bestandsveränderungen',method:'Zusammenfassung + Proberechnung',mastery:55,lastReview:'2026-10-13',notes:'Lineare Abschreibung und Buchungssätze üben.'},
-  {id:'NS-LRN-2026-003',subject:'NS-FACH-2026-003',topic:'Marktformen, Zielsystem & Beschaffung',method:'Strukturübersicht',mastery:70,lastReview:'2026-10-12',notes:'Wichtige Fachbegriffe im Überblick.'}
- ];
- const exams=[
-  {id:'NS-PRU-2026-001',title:'1. Klassenarbeit Mathematik',subject:'NS-FACH-2026-001',date:'2026-10-27',weight:'100%',grade:'',status:'Geplant',notes:'Funktionen & Ableitungen · 5 WFOSWI 11.1'},
-  {id:'NS-PRU-2026-002',title:'1. Klassenarbeit Rechnungswesen',subject:'NS-FACH-2026-007',date:'2026-10-29',weight:'100%',grade:'',status:'Geplant',notes:'Buchführung & Konten · 5 WFOSWI 11.1'}
- ];
- return{
-  subjects,timetable,lessons,tasks,learning,exams,
-  prefs:clonePrefs(),
-  secret:{
-   notes:[{id:'MP-1',text:'Roter Faden: Alle Termine und Prüfungen im Blick behalten.',red:true}],
-   links:[{id:'LK-1',title:'Stundenplan-Abgleich 5 WFOSWI 11.1',url:'Untis · Mo–Mi'}],
-   clues:[{id:'CL-1',text:'Offene Aufgaben priorisieren bevor neue Themen starten.'}]
-  },
-  phoneData:{
-   wallpaper:'ocean',
-   wifi:true,
-   airplane:false,
-   sound:true,
-   notes:[
-    {id:'PN-1',title:'5 WFOSWI 11.1 Checkliste',body:'MAT & REWE Unterlagen parat halten, iPad geladen.'},
-    {id:'PN-2',title:'Idee für Projekt',body:'Schnelle Notizen direkt über das geheime iPhone-Fenster sammeln.'}
-   ],
-   calcHistory:[]
-  }
- };
-}
-
-function buildEmptyPreset(){
- return{
-  subjects:[],timetable:[],lessons:[],tasks:[],learning:[],exams:[],
-  prefs:clonePrefs(),
-  secret:{notes:[],links:[],clues:[]},
-  phoneData:{wallpaper:'ocean',wifi:true,airplane:false,sound:true,notes:[],calcHistory:[]}
- };
-}
-
-function makeDefaultData(){
- const p1=buildSchoolPreset();
- const p2=buildEmptyPreset();
- p2.prefs.userName='';
- p2.prefs.schoolClass='Privat / Leer';
- return{
-  activeProfile:'p1',
-  profiles:{
-   p1:{id:'p1',name:'Profil 1',role:'5 WFOSWI 11.1',data:p1},
-   p2:{id:'p2',name:'Profil 2',role:'Leer / Eigener Start',data:p2}
-  },
-  seq:50,
-  timer:{sec:25*60,running:false,mode:'Fokus 25m'}
- };
-}
-
-function load(){
+function loadState(){
  try{
   const raw=localStorage.getItem(KEY);
-  if(!raw){const d=makeDefaultData();save(d);return d;}
-  const d=JSON.parse(raw);
-  if(!d.profiles||!d.profiles.p1||!d.profiles.p2){
-   const fresh=makeDefaultData();
-   if(d.subjects){
-    fresh.profiles.p1.data={
-     subjects:d.subjects||[],timetable:d.timetable||[],lessons:d.lessons||[],
-     tasks:d.tasks||[],learning:d.learning||[],exams:d.exams||[],
-     prefs:Object.assign(clonePrefs(),d.prefs||{}),
-     secret:d.secret||{notes:[],links:[],clues:[]},
-     phoneData:d.phoneData||{wallpaper:'ocean',wifi:true,airplane:false,sound:true,notes:[],calcHistory:[]}
-    };
-   }
-   if(d.seq)fresh.seq=d.seq;
-   if(d.timer)fresh.timer=d.timer;
-   save(fresh);
-   return fresh;
-  }
-  ['p1','p2'].forEach(pid=>{
-   const pr=d.profiles[pid];
-   pr.data=pr.data||{};
-   pr.data.subjects=pr.data.subjects||[];
-   pr.data.timetable=pr.data.timetable||[];
-   pr.data.lessons=pr.data.lessons||[];
-   pr.data.tasks=pr.data.tasks||[];
-   pr.data.learning=pr.data.learning||[];
-   pr.data.exams=pr.data.exams||[];
-   pr.data.prefs=Object.assign(clonePrefs(),pr.data.prefs||{});
-   if(!pr.data.secret)pr.data.secret={notes:[],links:[],clues:[]};
-   if(!pr.data.phoneData)pr.data.phoneData={wallpaper:'ocean',wifi:true,airplane:false,sound:true,notes:[],calcHistory:[]};
-  });
-  if(!d.activeProfile||!d.profiles[d.activeProfile])d.activeProfile='p1';
-  if(!d.timer)d.timer={sec:25*60,running:false,mode:'Fokus 25m'};
-  return d;
- }catch(e){
-  return makeDefaultData();
- }
+  if(!raw)return structuredClone(defaultState);
+  const parsed=JSON.parse(raw);
+  return Object.assign(structuredClone(defaultState),parsed);
+ }catch(_){return structuredClone(defaultState);}
 }
-function save(d){
- try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
-}
+function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}}
 
-let db=load();
-function getProfile(){return db.profiles[db.activeProfile]||db.profiles.p1;}
-function getActiveData(){return getProfile().data;}
-function getPrefs(){return getActiveData().prefs;}
-
-let page=getPrefs().startPage||'dashboard';
-let settingsTab='appearance';
-let selectedSubjectFilter='';
-let selectedGlobeSubjectId='';
-let calYear=2026, calMonth=9;
-let taskFilter='all', taskSearch='';
-let archiveMode=false;
-let modalAction=null;
-let janeUnlocked=false;
-let phoneOpen=false;
+let state=loadState();
 let phoneApp='home';
-let phoneCalcExpr='';
-let phoneCalcResult='0';
-let phoneReactionState='idle';
-let phoneReactionStart=0;
-let phoneReactionMs=null;
-let globeYaw=-0.45, globePitch=0.22;
+let modalSave=null;
 
-function nextId(prefix){
- db.seq=(db.seq||50)+1;
- return 'NS-'+prefix+'-2026-'+String(db.seq).padStart(3,'0');
-}
-function esc(s){
- return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-function subjName(id){
- const s=getActiveData().subjects.find(x=>x.id===id);
- return s?s.name:(id||'—');
-}
-function subjColor(id){
- const s=getActiveData().subjects.find(x=>x.id===id);
- if(s&&s.color)return s.color;
- const idx=Math.abs((id||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0))%FALLBACK_COLORS.length;
- return FALLBACK_COLORS[idx];
-}
-function prioBadge(p){
- if(p==='Hoch')return '<span class="badge red">Hoch</span>';
- if(p==='Niedrig')return '<span class="badge green">Niedrig</span>';
- return '<span class="badge amber">Mittel</span>';
-}
-function statusBadge(st){
- if(st==='Erledigt'||st==='Bestanden'||st==='Abgeschlossen')return '<span class="badge green">'+esc(st)+'</span>';
- if(st==='In Arbeit'||st==='Nacharbeiten'||st==='Geplant')return '<span class="badge amber">'+esc(st)+'</span>';
- if(st==='Nicht bestanden'||st==='Überfällig')return '<span class="badge red">'+esc(st)+'</span>';
- return '<span class="badge">'+esc(st||'Offen')+'</span>';
-}
-function confetti(){
- if(!getPrefs().confetti)return;
- const cols=['#57c69a','#4da3d9','#e3b45e','#e47777','#a78bfa'];
- for(let i=0;i<24;i++){
-  const el=document.createElement('div');
-  el.className='confetti-piece';
-  el.style.left=(Math.random()*100)+'vw';
-  el.style.background=cols[i%cols.length];
-  el.style.animationDelay=(Math.random()*0.25)+'s';
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),1500);
- }
-}
-
-function getEffectiveThemeColors(p){
- const preset=THEMES[p.theme]||THEMES.dark;
- if(p.theme==='custom'){
-  return{
-   bg:p.customBg||'#0b121a',
-   panel:p.customPanel||'#111d28',
-   panel2:p.customPanel||'#172532',
-   surface:p.customBg||'#0e1822',
-   input:p.customBg||'#0d1821',
-   hover:p.customPanel||'#162632',
-   line:'#2a3c4b',
-   text:p.customText||'#e7edf2',
-   muted:'#91a2b1',
-   accent:p.customAccent||'#4da3d9',
-   accentText:'#ffffff',
-   light:false
-  };
- }
- return preset;
-}
-
-function applyAppearance(){
- const p=getPrefs();
- const tc=getEffectiveThemeColors(p);
- const root=document.documentElement.style;
- root.setProperty('--bg',tc.bg);
- root.setProperty('--panel',tc.panel);
- root.setProperty('--panel2',tc.panel2);
- root.setProperty('--surface',tc.surface);
- root.setProperty('--input',tc.input);
- root.setProperty('--hover',tc.hover);
- root.setProperty('--line',tc.line);
- root.setProperty('--text',tc.text);
- root.setProperty('--muted',tc.muted);
- root.setProperty('--accent',tc.accent);
- root.setProperty('--accent-text',tc.accentText);
- root.setProperty('--accent-soft',tc.accent+'29');
- root.setProperty('--font-family',(FONTS[p.fontFamily]||FONTS.system).stack);
- root.setProperty('--font-weight',p.fontWeight||'400');
- root.setProperty('--font-size',(p.fontSize||14)+'px');
- root.setProperty('--radius',(p.radius!=null?p.radius:9)+'px');
- root.setProperty('--glow',p.glow?'0 0 14px '+tc.accent+'44':'none');
- const meta=document.getElementById('metaThemeColor');
- if(meta)meta.setAttribute('content',tc.bg);
-
- const app=document.getElementById('appRoot');
- const isMobile=window.innerWidth<=680;
- const useDock=(p.navMode==='dock')||(p.autoDockMobile&&isMobile);
- app.classList.toggle('dock-mode',useDock);
- app.classList.toggle('compact',!!p.compact);
-
- const pr=getProfile();
- const clsLabel=p.schoolClass||'5 WFOSWI 11.1';
- const userPart=p.userName?(p.userName+' · '):'';
- const elSub=document.getElementById('sideProfileSub');
- const elFoot=document.getElementById('sideProfileFoot');
- const elTop=document.getElementById('topProfileBadge');
- if(elSub)elSub.textContent=userPart+clsLabel;
- if(elFoot)elFoot.textContent=pr.name.toUpperCase()+' · '+clsLabel.toUpperCase();
- if(elTop)elTop.textContent=pr.name.toUpperCase();
-}
-
-function tick(){
- const now=new Date();
- const cl=document.getElementById('clock');
- const dt=document.getElementById('dateNow');
- const jc=document.getElementById('janeClock');
- const ic=document.getElementById('iphoneStatusClock');
- const timeStr=now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
- if(cl)cl.textContent=timeStr;
- if(jc)jc.textContent=timeStr;
- if(ic)ic.textContent=timeStr;
- if(dt)dt.textContent=now.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
-
- if(db.timer&&db.timer.running){
-  if(db.timer.sec>0){
-   db.timer.sec--;
-  }else{
-   db.timer.running=false;
-   confetti();
-  }
-  save(db);
- }
- updateTimerUI();
-}
-function updateTimerUI(){
- const sec=(db.timer&&typeof db.timer.sec==='number')?db.timer.sec:25*60;
- const m=String(Math.floor(sec/60)).padStart(2,'0');
- const s=String(sec%60).padStart(2,'0');
- const el=document.getElementById('timerDisplay');
- const btn=document.getElementById('timerBtn');
- if(el)el.textContent=m+':'+s;
- if(btn)btn.classList.toggle('running',!!(db.timer&&db.timer.running));
-}
-
-/* =====================================================================
-   IPAD-SICHERER KREUZ-MAUS-MODUS (´-TASTE)
-   ===================================================================== */
-let vMouseMode=false;
-let vMouseX=Math.round(window.innerWidth*0.5);
-let vMouseY=Math.round(window.innerHeight*0.42);
-const heldDirs={up:false,down:false,left:false,right:false};
-let heldShift=false;
-let vMouseRafId=null;
-let vMouseLastTs=0;
-let lastHoverEl=null;
-
-function syncCrosshairStyle(){
- const ch=document.getElementById('vCrosshair');
- if(!ch)return;
- const st=getPrefs().cursorStyle||'crosshair';
- ch.classList.remove('style-crosshair','style-fine','style-dot');
- ch.classList.add('style-'+st);
-}
-
-function updateHoverTargetAtCursor(){
- const ch=document.getElementById('vCrosshair');
- if(lastHoverEl&&lastHoverEl.isConnected){
-  lastHoverEl.classList.remove('v-hover-ring');
- }
- lastHoverEl=null;
- if(!vMouseMode||!ch)return;
- const target=document.elementFromPoint(vMouseX,vMouseY);
- if(!target)return;
- const clickable=target.closest('button,a,input,select,textarea,[role="button"],.untis-slot,.untis-empty,.cal-day,.globe-chip,.rowitem.click,.stat.click,.minirow.click,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn');
- if(clickable&&clickable!==ch){
-  clickable.classList.add('v-hover-ring');
-  lastHoverEl=clickable;
- }
-}
-
-function renderVirtualCursor(){
- const ch=document.getElementById('vCrosshair');
- if(!ch)return;
- vMouseX=Math.max(4,Math.min(window.innerWidth-4,vMouseX));
- vMouseY=Math.max(4,Math.min(window.innerHeight-4,vMouseY));
- ch.style.transform='translate3d('+Math.round(vMouseX)+'px,'+Math.round(vMouseY)+'px,0)';
- ch.classList.toggle('show',vMouseMode);
- updateHoverTargetAtCursor();
-}
-
-function clearHeldDirs(){
- heldDirs.up=false;
- heldDirs.down=false;
- heldDirs.left=false;
- heldDirs.right=false;
- heldShift=false;
-}
-
-function virtualMouseLoop(ts){
- if(!vMouseMode){
-  vMouseRafId=null;
-  vMouseLastTs=0;
-  return;
- }
- if(!vMouseLastTs)vMouseLastTs=ts;
- const dt=Math.min(0.05,Math.max(0.001,(ts-vMouseLastTs)/1000));
- vMouseLastTs=ts;
-
- const p=getPrefs();
- const baseSpeed=Number(p.mouseSpeed)||780;
- const boost=heldShift?(Number(p.mouseBoost)||2.2):1;
- const speed=baseSpeed*boost;
-
- let vx=(heldDirs.right?1:0)-(heldDirs.left?1:0);
- let vy=(heldDirs.down?1:0)-(heldDirs.up?1:0);
-
- if(vx!==0||vy!==0){
-  if(vx!==0&&vy!==0){
-   const inv=1/Math.SQRT2;
-   vx*=inv;vy*=inv;
-  }
-  const prevX=vMouseX, prevY=vMouseY;
-  vMouseX+=vx*speed*dt;
-  vMouseY+=vy*speed*dt;
-  vMouseX=Math.max(4,Math.min(window.innerWidth-4,vMouseX));
-  vMouseY=Math.max(4,Math.min(window.innerHeight-4,vMouseY));
-
-  const hitTop=(vMouseY<=10&&vy<0);
-  const hitBot=(vMouseY>=window.innerHeight-10&&vy>0);
-  if(hitTop||hitBot){
-   const step=(hitBot?1:-1)*speed*0.75*dt;
-   const under=document.elementFromPoint(vMouseX,vMouseY);
-   const scroller=under&&under.closest('.iphone-body,.pdf-scroll,.modal,.jane-overlay,.sidebar');
-   if(scroller&&scroller.scrollHeight>scroller.clientHeight){
-    scroller.scrollTop+=step;
-   }else{
-    window.scrollBy(0,step);
-   }
-  }
-
-  if(Math.abs(vMouseX-prevX)>0.1||Math.abs(vMouseY-prevY)>0.1){
-   renderVirtualCursor();
-  }
- }
- vMouseRafId=requestAnimationFrame(virtualMouseLoop);
-}
-
-function setVirtualMouse(on){
- vMouseMode=!!on;
- clearHeldDirs();
- syncCrosshairStyle();
- const pill=document.getElementById('vMousePill');
- if(pill)pill.classList.toggle('active',vMouseMode);
- if(vMouseMode){
-  if(!vMouseX||vMouseX>window.innerWidth||vMouseY>window.innerHeight){
-   vMouseX=Math.round(window.innerWidth*0.5);
-   vMouseY=Math.round(window.innerHeight*0.42);
-  }
-  renderVirtualCursor();
-  vMouseLastTs=0;
-  if(!vMouseRafId)vMouseRafId=requestAnimationFrame(virtualMouseLoop);
- }else{
-  if(vMouseRafId){cancelAnimationFrame(vMouseRafId);vMouseRafId=null;}
-  if(lastHoverEl&&lastHoverEl.isConnected){
-   lastHoverEl.classList.remove('v-hover-ring');
-  }
-  lastHoverEl=null;
-  renderVirtualCursor();
- }
-}
-
-function triggerVirtualClick(){
- const ch=document.getElementById('vCrosshair');
- if(!ch)return;
- ch.classList.add('clicking');
- setTimeout(()=>ch.classList.remove('clicking'),140);
-
- const target=document.elementFromPoint(vMouseX,vMouseY);
- if(!target)return;
-
- const el=target.closest('button,a,input,select,textarea,[role="button"],.untis-slot,.untis-empty,.cal-day,.globe-chip,.rowitem.click,.stat.click,.minirow.click,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn')||target;
- if(el.tagName==='INPUT'&&el.type==='checkbox'){
-  el.checked=!el.checked;
-  el.dispatchEvent(new Event('change',{bubbles:true}));
-  return;
- }
- if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){
-  if(typeof el.focus==='function'){try{el.focus({preventScroll:true});}catch(_){}}
-  return;
- }
- el.click();
-}
-
-function closeTopOverlayOrModal(){
- const mb=document.getElementById('modalback');
- if(mb&&mb.classList.contains('show')){closeModal();return true;}
- const po=document.getElementById('phoneOverlay');
- if(po&&po.classList.contains('show')){closePhoneOverlay();return true;}
- const jo=document.getElementById('janeOverlay');
- if(jo&&jo.classList.contains('show')){closeJaneMode();return true;}
- const pdf=document.getElementById('pdfOverlay');
- if(pdf&&pdf.classList.contains('show')){closePdfView();return true;}
- return false;
-}
-
-window.addEventListener('blur',clearHeldDirs);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearHeldDirs();});
-
-document.addEventListener('keyup',e=>{
- if(e.key==='Shift')heldShift=false;
- if(e.key==='ArrowUp')heldDirs.up=false;
- if(e.key==='ArrowDown')heldDirs.down=false;
- if(e.key==='ArrowLeft')heldDirs.left=false;
- if(e.key==='ArrowRight')heldDirs.right=false;
-});
-
-document.addEventListener('keydown',e=>{
- if(e.key==='Shift')heldShift=true;
- const tag=(e.target&&e.target.tagName)||'';
- const isTyping=(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable));
-
- if(e.key==='´'||e.code==='Equal'){
-  if(!isTyping){
-   e.preventDefault();
-   setVirtualMouse(!vMouseMode);
-  }
-  return;
- }
-
- if(vMouseMode){
-  if(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='ArrowLeft'||e.key==='ArrowRight'){
-   e.preventDefault();
-   e.stopPropagation();
-   if(e.key==='ArrowUp')heldDirs.up=true;
-   if(e.key==='ArrowDown')heldDirs.down=true;
-   if(e.key==='ArrowLeft')heldDirs.left=true;
-   if(e.key==='ArrowRight')heldDirs.right=true;
-   return;
-  }
-  if(e.key==='Enter'){
-   e.preventDefault();
-   e.stopPropagation();
-   triggerVirtualClick();
-   return;
-  }
-  if(e.key==='^'||e.key==='Escape'){
-   e.preventDefault();
-   clearHeldDirs();
-   if(!closeTopOverlayOrModal())setVirtualMouse(false);
-   return;
-  }
- }
-
- if(e.key==='^'||e.key==='Escape'){
-  if(closeTopOverlayOrModal()){
-   e.preventDefault();
-   return;
-  }
- }
-
- if(isTyping){
-  if(e.key==='Escape')e.target.blur();
-  return;
- }
-
- const k=(e.key||'').toLowerCase();
- if(k==='u'){e.preventDefault();go('timetable');return;}
- if(k==='w'){e.preventDefault();go('worldmap');return;}
- if(k==='t'){e.preventDefault();go('tasks');return;}
- if(k==='k'){e.preventDefault();go('calendar');return;}
- if(k==='s'){e.preventDefault();go('subjects');return;}
- if(k==='l'){e.preventDefault();go('learning');return;}
- if(k==='p'){e.preventDefault();go('exams');return;}
- if(k==='e'){e.preventDefault();go('settings');return;}
- if(k==='h'){e.preventDefault();go('dashboard');return;}
-});
-
-/* =====================================================================
-   GEHEIMES IPHONE-OVERLAY ("phone")
-   ===================================================================== */
-function openPhoneOverlay(){
- phoneOpen=true;
- phoneApp='home';
- const ov=document.getElementById('phoneOverlay');
- if(ov)ov.classList.add('show');
- renderPhoneOverlay();
-}
-function closePhoneOverlay(){
- phoneOpen=false;
- const ov=document.getElementById('phoneOverlay');
- if(ov)ov.classList.remove('show');
- const gs=document.getElementById('globalSearch');
- if(gs&&gs.value.trim().toLowerCase()==='phone')gs.value='';
-}
-
-function getPhoneData(){
- const d=getActiveData();
- if(!d.phoneData)d.phoneData={wallpaper:'ocean',wifi:true,airplane:false,sound:true,notes:[],calcHistory:[]};
- return d.phoneData;
-}
-
-function renderPhoneOverlay(){
- if(!phoneOpen)return;
- const pd=getPhoneData();
- const scr=document.getElementById('iphoneScreen');
- const body=document.getElementById('iphoneBody');
- const conn=document.getElementById('iphoneStatusConn');
- if(!scr||!body)return;
-
- scr.classList.remove('wall-sunset','wall-mint','wall-light');
- if(pd.wallpaper==='sunset')scr.classList.add('wall-sunset');
- else if(pd.wallpaper==='mint')scr.classList.add('wall-mint');
- else if(pd.wallpaper==='light')scr.classList.add('wall-light');
-
- const netTxt=pd.airplane?'✈️ Flugmodus':(pd.wifi?'📶 WLAN':'4G');
- const bellTxt=pd.sound?'🔔':'🔕';
- if(conn)conn.textContent=netTxt+' · '+bellTxt+' · 🔋 94%';
-
- if(phoneApp==='home'){
-  const now=new Date();
-  const timeStr=now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const dateStr=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-  body.innerHTML=`
-   <div style="text-align:center;padding:8px 0 4px">
-    <div style="font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-1px">${esc(timeStr)}</div>
-    <div style="font-size:13px;opacity:.88;margin-top:2px">${esc(dateStr)}</div>
-   </div>
-   <div class="iphone-appgrid">
-    <button type="button" class="iphone-appbtn" data-papp="google"><span class="iphone-appicon" style="background:linear-gradient(135deg,#4285f4,#34a853)">🔍</span><span>Google</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="notes"><span class="iphone-appicon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">📝</span><span>Notizen</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="settings"><span class="iphone-appicon" style="background:linear-gradient(135deg,#64748b,#334155)">⚙️</span><span>Einstellungen</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="calc"><span class="iphone-appicon" style="background:linear-gradient(135deg,#f97316,#ea580c)">🧮</span><span>Rechner</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="reflex"><span class="iphone-appicon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">⚡</span><span>Reflex</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="school"><span class="iphone-appicon" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">🎓</span><span>Schule</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="focus"><span class="iphone-appicon" style="background:linear-gradient(135deg,#10b981,#059669)">⏱</span><span>Timer</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="mind"><span class="iphone-appicon" style="background:linear-gradient(135deg,#991b1b,#450a0a)">🗝</span><span>Akte</span></button>
-   </div>
-   <div class="iphone-panel" style="margin-top:auto">
-    <div style="font-size:11px;font-weight:800;letter-spacing:.6px;opacity:.75">SCHNELL-NOTIZ</div>
-    <div style="font-size:12px">${pd.notes.length?esc(pd.notes[0].title+': '+pd.notes[0].body):'Noch keine Notiz angelegt.'}</div>
-   </div>
-  `;
- }else if(phoneApp==='google'){
-  const d=getActiveData();
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">🔍 Google</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel">
-    <div style="display:flex;gap:6px">
-     <input type="text" id="phoneGoogleQuery" placeholder="Was möchtest du suchen?" style="min-height:34px;font-size:12px;color:#0f172a;background:#f8fafc">
-     <button type="button" class="jane-btn" id="phoneGoogleRun">Los</button>
-    </div>
-    <div id="phoneGoogleResults" style="font-size:12px;display:grid;gap:6px">
-     <div style="opacity:.8">Tipp: Suche nach einem Fach (z. B. <b>MAT</b>, <b>REWE</b>, <b>INF</b>), einer Aufgabe oder einer Prüfung.</div>
-     ${d.subjects.slice(0,4).map(s=>`<div style="padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.08)"><b>${esc(s.name)}</b> · Raum ${esc(s.room||'—')} · ${esc(s.teacher||'—')}</div>`).join('')}
-    </div>
-   </div>
-  `;
- }else if(phoneApp==='notes'){
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">📝 Notizen</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel">
-    <input type="text" id="phoneNoteTitle" placeholder="Titel…" style="min-height:32px;font-size:12px;color:#0f172a;background:#f8fafc">
-    <textarea id="phoneNoteBody" placeholder="Notiz schreiben…" style="min-height:58px;font-size:12px;color:#0f172a;background:#f8fafc"></textarea>
-    <button type="button" class="jane-btn" id="phoneNoteAdd">+ Notiz speichern</button>
-   </div>
-   ${pd.notes.length?pd.notes.map(n=>`
-    <div class="iphone-panel">
-     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-      <strong style="font-size:13px">${esc(n.title)}</strong>
-      <button type="button" class="jane-btn red" style="padding:2px 7px;font-size:10px" data-delpnote="${esc(n.id)}">✕</button>
-     </div>
-     <div style="font-size:12px;opacity:.92;white-space:pre-wrap">${esc(n.body)}</div>
-    </div>
-   `).join(''):'<div class="iphone-panel" style="font-size:12px">Keine Notizen vorhanden.</div>'}
-  `;
- }else if(phoneApp==='settings'){
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">⚙️ Einstellungen</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel">
-    <div style="font-size:12px;font-weight:700">Hintergrundbild (Wallpaper)</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-     <button type="button" class="jane-btn" data-pwall="ocean">Ozean</button>
-     <button type="button" class="jane-btn" data-pwall="sunset">Sunset</button>
-     <button type="button" class="jane-btn" data-pwall="mint">Mint</button>
-     <button type="button" class="jane-btn" data-pwall="light">Hell</button>
-    </div>
-   </div>
-   <div class="iphone-panel">
-    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
-     <span>WLAN</span><input type="checkbox" id="pSetWifi" ${pd.wifi?'checked':''}>
-    </label>
-    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
-     <span>Flugmodus</span><input type="checkbox" id="pSetAir" ${pd.airplane?'checked':''}>
-    </label>
-    <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
-     <span>Töne & Signale</span><input type="checkbox" id="pSetSound" ${pd.sound?'checked':''}>
-    </label>
-   </div>
-  `;
- }else if(phoneApp==='calc'){
-  const keys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'];
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">🧮 Rechner</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel">
-    <div style="font-size:11px;opacity:.7;text-align:right;min-height:15px">${esc(phoneCalcExpr||' ')}</div>
-    <div style="font-size:26px;font-weight:800;text-align:right;font-family:ui-monospace,monospace">${esc(phoneCalcResult)}</div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
-     ${keys.map(k=>`<button type="button" class="jane-btn" style="padding:10px 4px;font-size:14px" data-pcalc="${esc(k)}">${esc(k)}</button>`).join('')}
-    </div>
-    <button type="button" class="jane-btn red" id="pCalcClear">AC Löschen</button>
-   </div>
-  `;
- }else if(phoneApp==='reflex'){
-  const msg=phoneReactionState==='idle'?'Start drücken und warten, bis GRÜN kommt!':
-            phoneReactionState==='wait'?'Warte auf GRÜN… noch nicht klicken!':
-            phoneReactionState==='go'?'JETZT KLICKEN!':
-            phoneReactionState==='early'?'Zu früh! Nochmal starten.':
-            'Reaktionszeit: '+phoneReactionMs+' ms';
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">⚡ Reflex-Test</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <button type="button" id="pReflexPad" style="min-height:190px;border-radius:20px;border:2px solid rgba(255,255,255,.25);font-size:16px;font-weight:800;padding:16px;background:${phoneReactionState==='go'?'#16a34a':phoneReactionState==='wait'?'#b45309':'rgba(15,23,42,.88)'};color:#fff">
-    ${esc(msg)}
-   </button>
-   <button type="button" class="jane-btn" id="pReflexStart">Neuen Durchlauf starten</button>
-  `;
- }else if(phoneApp==='school'){
-  const d=getActiveData();
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">🎓 Schul-Status</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel" style="font-size:12px">
-    <div><b>Klasse:</b> ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div>
-    <div><b>Offene Aufgaben:</b> ${d.tasks.filter(t=>!t.done&&!t.archived).length}</div>
-    <div><b>Prüfungen:</b> ${d.exams.length}</div>
-    <div><b>Fächer:</b> ${d.subjects.length}</div>
-   </div>
-  `;
- }else if(phoneApp==='focus'){
-  const sec=(db.timer&&db.timer.sec)||0;
-  const m=String(Math.floor(sec/60)).padStart(2,'0');
-  const s=String(sec%60).padStart(2,'0');
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">⏱ Fokus-Timer</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel" style="text-align:center">
-    <div style="font-size:34px;font-weight:800;font-family:ui-monospace,monospace">${m}:${s}</div>
-    <div style="display:flex;gap:8px;justify-content:center">
-     <button type="button" class="jane-btn" id="pTimerToggle">${db.timer.running?'Pause':'Start'}</button>
-     <button type="button" class="jane-btn" id="pTimerReset">25:00</button>
-    </div>
-   </div>
-  `;
- }else if(phoneApp==='mind'){
-  body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="font-size:17px">🗝 Mind Palace</strong>
-    <button type="button" class="jane-btn" style="padding:4px 9px;font-size:11px" data-papp="home">Home</button>
-   </div>
-   <div class="iphone-panel" style="font-size:12px">
-    <div>Mind Palace direkt aus dem iPhone öffnen?</div>
-    <button type="button" class="jane-btn" id="pOpenMindNow">Mind Palace öffnen</button>
-   </div>
-  `;
- }
-
- body.querySelectorAll('[data-papp]').forEach(b=>{
-  b.addEventListener('click',()=>{phoneApp=b.getAttribute('data-papp');renderPhoneOverlay();});
- });
- body.querySelectorAll('[data-pwall]').forEach(b=>{
-  b.addEventListener('click',()=>{pd.wallpaper=b.getAttribute('data-pwall');save(db);renderPhoneOverlay();});
- });
- const sw=body.querySelector('#pSetWifi');if(sw)sw.addEventListener('change',()=>{pd.wifi=sw.checked;save(db);renderPhoneOverlay();});
- const sa=body.querySelector('#pSetAir');if(sa)sa.addEventListener('change',()=>{pd.airplane=sa.checked;save(db);renderPhoneOverlay();});
- const ss=body.querySelector('#pSetSound');if(ss)ss.addEventListener('change',()=>{pd.sound=ss.checked;save(db);renderPhoneOverlay();});
-
- const pgr=body.querySelector('#phoneGoogleRun');
- if(pgr)pgr.addEventListener('click',()=>{
-  const q=(body.querySelector('#phoneGoogleQuery').value||'').trim().toLowerCase();
-  const resBox=body.querySelector('#phoneGoogleResults');
-  const d=getActiveData();
-  const hits=[];
-  d.subjects.forEach(s=>{if(!q||s.name.toLowerCase().includes(q)||(s.notes||'').toLowerCase().includes(q))hits.push('Fach: '+s.name+' ('+(s.room||'—')+')');});
-  d.tasks.forEach(t=>{if(!q||t.title.toLowerCase().includes(q))hits.push('Aufgabe: '+t.title);});
-  d.exams.forEach(ex=>{if(!q||ex.title.toLowerCase().includes(q))hits.push('Prüfung: '+ex.title+' ('+ex.date+')');});
-  resBox.innerHTML=hits.length?hits.slice(0,6).map(h=>`<div style="padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.1)">${esc(h)}</div>`).join(''):'<div style="opacity:.75">Keine Treffer im lokalen Index.</div>';
- });
-
- const pna=body.querySelector('#phoneNoteAdd');
- if(pna)pna.addEventListener('click',()=>{
-  const ti=(body.querySelector('#phoneNoteTitle').value||'').trim();
-  const bo=(body.querySelector('#phoneNoteBody').value||'').trim();
-  if(!ti&&!bo)return;
-  pd.notes.unshift({id:'PN-'+Date.now(),title:ti||'Notiz',body:bo});
-  save(db);
-  renderPhoneOverlay();
- });
- body.querySelectorAll('[data-delpnote]').forEach(b=>{
-  b.addEventListener('click',()=>{
-   pd.notes=pd.notes.filter(x=>x.id!==b.getAttribute('data-delpnote'));
-   save(db);
-   renderPhoneOverlay();
-  });
- });
-
- body.querySelectorAll('[data-pcalc]').forEach(b=>{
-  b.addEventListener('click',()=>{
-   const k=b.getAttribute('data-pcalc');
-   if(k==='='){
-    try{
-     const clean=(phoneCalcExpr||'0').replace(/[^0-9+\-*/().]/g,'');
-     const val=Function('"use strict";return ('+clean+')')();
-     phoneCalcResult=String(Number.isFinite(val)?Math.round(val*100000)/100000:'Fehler');
-     phoneCalcExpr=phoneCalcResult;
-    }catch(_){phoneCalcResult='Fehler';}
-   }else{
-    phoneCalcExpr+=k;
-    phoneCalcResult=phoneCalcExpr;
-   }
-   renderPhoneOverlay();
-  });
- });
- const pcc=body.querySelector('#pCalcClear');
- if(pcc)pcc.addEventListener('click',()=>{phoneCalcExpr='';phoneCalcResult='0';renderPhoneOverlay();});
-
- const prs=body.querySelector('#pReflexStart');
- if(prs)prs.addEventListener('click',()=>{
-  phoneReactionState='wait';
-  phoneReactionMs=null;
-  renderPhoneOverlay();
-  setTimeout(()=>{
-   if(phoneReactionState==='wait'){
-    phoneReactionState='go';
-    phoneReactionStart=performance.now();
-    renderPhoneOverlay();
-   }
-  },900+Math.floor(Math.random()*1600));
- });
- const prp=body.querySelector('#pReflexPad');
- if(prp)prp.addEventListener('click',()=>{
-  if(phoneReactionState==='wait'){phoneReactionState='early';renderPhoneOverlay();}
-  else if(phoneReactionState==='go'){
-   phoneReactionMs=Math.max(1,Math.round(performance.now()-phoneReactionStart));
-   phoneReactionState='done';
-   renderPhoneOverlay();
-  }
- });
-
- const ptt=body.querySelector('#pTimerToggle');
- if(ptt)ptt.addEventListener('click',()=>{db.timer.running=!db.timer.running;save(db);updateTimerUI();renderPhoneOverlay();});
- const ptr=body.querySelector('#pTimerReset');
- if(ptr)ptr.addEventListener('click',()=>{db.timer.running=false;db.timer.sec=25*60;save(db);updateTimerUI();renderPhoneOverlay();});
- const pom=body.querySelector('#pOpenMindNow');
- if(pom)pom.addEventListener('click',()=>{closePhoneOverlay();openJaneMode();});
-}
-
-/* =====================================================================
-   VERBORGENER MODUS (MIND PALACE)
-   ===================================================================== */
-function getSecret(){
- const d=getActiveData();
- if(!d.secret)d.secret={notes:[],links:[],clues:[]};
- if(!Array.isArray(d.secret.notes))d.secret.notes=[];
- if(!Array.isArray(d.secret.links))d.secret.links=[];
- if(!Array.isArray(d.secret.clues))d.secret.clues=[];
- return d.secret;
-}
-function openJaneMode(){
- janeUnlocked=true;
- const ov=document.getElementById('janeOverlay');
- if(ov)ov.classList.add('show');
- renderJaneMode();
-}
-function closeJaneMode(){
- janeUnlocked=false;
- const ov=document.getElementById('janeOverlay');
- if(ov)ov.classList.remove('show');
- const gs=document.getElementById('globalSearch');
- if(gs&&gs.value.trim().toLowerCase()===((getPrefs().janePass||'Jane').trim().toLowerCase()))gs.value='';
-}
-function openJaneInfo(topic){
- const infos={
-  threads:{title:'RED THREADS (WICHTIGE FÄDEN)',text:'Hier sammelst du offene Fäden, kritische Punkte oder Themen, die du sofort im Blick behalten musst.'},
-  links:{title:'LINKS & QUERVERWEISE',text:'Hier legst du wichtige Quellen, Notizen oder Zusammenhänge ab, die zu mehreren Themen passen.'},
-  clues:{title:'HINWEISE & NOTIZEN',text:'Hier hältst du Beobachtungen, Ideen und Denkanstöße fest.'}
- };
- const info=infos[topic]||{title:'HINWEIS',text:''};
- const box=document.getElementById('janeBody');
- if(!box)return;
- let banner=box.querySelector('#janeInfoBanner');
- if(!banner){
-  banner=document.createElement('div');
-  banner.id='janeInfoBanner';
-  banner.className='jane-quote';
-  box.insertBefore(banner,box.firstChild);
- }
- banner.innerHTML='<strong>'+esc(info.title)+':</strong> '+esc(info.text);
-}
-function renderJaneMode(){
- if(!janeUnlocked)return;
- const sec=getSecret();
- const box=document.getElementById('janeBody');
- if(!box)return;
- box.innerHTML=`
-  <div class="jane-quote">„Manchmal liegt die Antwort genau dort, wo niemand zuerst sucht.“</div>
-  <div class="jane-grid">
-   <div class="jane-card red-thread">
-    <div class="jane-cardhead"><h2><span class="jane-dot"></span>Red Threads</h2><button type="button" class="jane-info-btn" data-jinfo="threads" title="Info">i</button></div>
-    <div style="display:flex;gap:6px"><input type="text" class="jane-input" id="jNoteInp" placeholder="Neuen Faden eintragen…"><button type="button" class="jane-btn red" id="jNoteAdd">+</button></div>
-    <div id="jNoteList">${sec.notes.length?sec.notes.map(n=>`<div class="jane-item ${n.red?'red-dot':''}"><div>${esc(n.text)}</div><button type="button" class="jane-btn red" style="padding:3px 8px;font-size:11px" data-delnote="${esc(n.id)}">✕</button></div>`).join(''):'<div class="jane-muted">Noch keine Einträge.</div>'}</div>
-   </div>
-   <div class="jane-card">
-    <div class="jane-cardhead"><h2>Links & Querverweise</h2><button type="button" class="jane-info-btn" data-jinfo="links" title="Info">i</button></div>
-    <div style="display:grid;gap:6px"><input type="text" class="jane-input" id="jLinkTitle" placeholder="Titel / Thema…"><div style="display:flex;gap:6px"><input type="text" class="jane-input" id="jLinkUrl" placeholder="Referenz oder Notiz…"><button type="button" class="jane-btn" id="jLinkAdd">+</button></div></div>
-    <div id="jLinkList">${sec.links.length?sec.links.map(l=>`<div class="jane-item"><div><strong>${esc(l.title)}</strong><div class="jane-muted">${esc(l.url)}</div></div><button type="button" class="jane-btn red" style="padding:3px 8px;font-size:11px" data-dellink="${esc(l.id)}">✕</button></div>`).join(''):'<div class="jane-muted">Noch keine Links gespeichert.</div>'}</div>
-   </div>
-   <div class="jane-card">
-    <div class="jane-cardhead"><h2>Hinweise & Beobachtungen</h2><button type="button" class="jane-info-btn" data-jinfo="clues" title="Info">i</button></div>
-    <div style="display:flex;gap:6px"><input type="text" class="jane-input" id="jClueInp" placeholder="Neuen Hinweis festhalten…"><button type="button" class="jane-btn" id="jClueAdd">+</button></div>
-    <div id="jClueList">${sec.clues.length?sec.clues.map(c=>`<div class="jane-item"><div>${esc(c.text)}</div><button type="button" class="jane-btn red" style="padding:3px 8px;font-size:11px" data-delclue="${esc(c.id)}">✕</button></div>`).join(''):'<div class="jane-muted">Noch keine Hinweise notiert.</div>'}</div>
-   </div>
-  </div>
- `;
- box.querySelectorAll('[data-jinfo]').forEach(b=>b.addEventListener('click',()=>openJaneInfo(b.getAttribute('data-jinfo'))));
- const nAdd=box.querySelector('#jNoteAdd');
- if(nAdd)nAdd.addEventListener('click',()=>{
-  const inp=box.querySelector('#jNoteInp');
-  const v=(inp.value||'').trim();if(!v)return;
-  sec.notes.unshift({id:'MP-'+Date.now(),text:v,red:true});save(db);renderJaneMode();
- });
- box.querySelectorAll('[data-delnote]').forEach(b=>b.addEventListener('click',()=>{sec.notes=sec.notes.filter(x=>x.id!==b.getAttribute('data-delnote'));save(db);renderJaneMode();}));
- const lAdd=box.querySelector('#jLinkAdd');
- if(lAdd)lAdd.addEventListener('click',()=>{
-  const t=(box.querySelector('#jLinkTitle').value||'').trim();
-  const u=(box.querySelector('#jLinkUrl').value||'').trim();if(!t&&!u)return;
-  sec.links.unshift({id:'LK-'+Date.now(),title:t||'Verweis',url:u});save(db);renderJaneMode();
- });
- box.querySelectorAll('[data-dellink]').forEach(b=>b.addEventListener('click',()=>{sec.links=sec.links.filter(x=>x.id!==b.getAttribute('data-dellink'));save(db);renderJaneMode();}));
- const cAdd=box.querySelector('#jClueAdd');
- if(cAdd)cAdd.addEventListener('click',()=>{
-  const inp=box.querySelector('#jClueInp');
-  const v=(inp.value||'').trim();if(!v)return;
-  sec.clues.unshift({id:'CL-'+Date.now(),text:v});save(db);renderJaneMode();
- });
- box.querySelectorAll('[data-delclue]').forEach(b=>b.addEventListener('click',()=>{sec.clues=sec.clues.filter(x=>x.id!==b.getAttribute('data-delclue'));save(db);renderJaneMode();}));
-}
-
-function showPageInfo(title,text){
- openModal(title,`<div class="notice">${esc(text)}</div>`,{hideSave:true,cancelText:'Schließen'});
-}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 
 function go(p){
- if(p==='origNotes'){openOrigNotes();return;}
- page=p;
- if(p!=='archive')archiveMode=false;
- if(p!=='subjects')selectedSubjectFilter='';
- document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
- const titles={
-  dashboard:'LEITSTELLE',timetable:'STUNDENPLAN (UNTIS)',calendar:'KALENDER',
-  worldmap:'3D-LÄNDERKUGEL',subjects:'FACHAKTEN',lessons:'UNTERRICHTSPROTOKOLL',
-  tasks:'AUFGABENVERWALTUNG',learning:'LERNLABOR',exams:'PRÜFUNGSÜBERSICHT',
-  reports:'BERICHTE & AUSWERTUNG',archive:'ARCHIV',settings:'EINSTELLUNGEN'
- };
- document.getElementById('crumb').textContent='COMMAND CENTER / '+(titles[p]||'LEITSTELLE');
- const ctx=document.getElementById('cmdContextLabel');
- const hnt=document.getElementById('cmdHintText');
- if(ctx)ctx.textContent='BEFEHL: '+(titles[p]||'LEITSTELLE');
- if(hnt)hnt.textContent='´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan';
- document.getElementById('sidebar').classList.remove('open');
+ state.page=p;
+ saveState();
+ document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+ const map={dashboard:'LEITSTELLE',tasks:'AUFGABEN',subjects:'FÄCHER',exams:'PRÜFUNGEN',settings:'EINSTELLUNGEN'};
+ document.getElementById('crumb').textContent='COMMAND CENTER / '+(map[p]||'LEITSTELLE');
  render();
 }
 
-function openOrigNotes(){
- const u=(getPrefs().origNotesUrl||'').trim();
- if(u){window.location.href=u;}
- else{go('settings');}
-}
-
-function getCurrentPeriodInfo(){
- const now=new Date();
- const dayIdx=now.getDay()-1;
- const dayName=(dayIdx>=0&&dayIdx<6)?DAYS[dayIdx]:'Montag';
- const mins=now.getHours()*60+now.getMinutes();
- const slots=getActiveData().timetable.filter(x=>x.day===dayName);
- for(const s of slots){
-  const m=(s.time||'').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-  if(m){
-   const a=parseInt(m[1],10)*60+parseInt(m[2],10);
-   const b=parseInt(m[3],10)*60+parseInt(m[4],10);
-   if(mins>=a&&mins<=b)return{day:dayName,slot:s,live:true};
-  }
- }
- return{day:dayName,slot:slots[0]||null,live:false};
-}
-
 function render(){
- applyAppearance();
- const c=document.getElementById('content');
- if(page==='dashboard')renderDashboard(c);
- else if(page==='timetable')renderTimetable(c);
- else if(page==='calendar')renderCalendar(c);
- else if(page==='worldmap')renderWorldMap(c);
- else if(page==='subjects')renderSubjects(c);
- else if(page==='lessons')renderLessons(c);
- else if(page==='tasks')renderTasks(c);
- else if(page==='learning')renderLearning(c);
- else if(page==='exams')renderExams(c);
- else if(page==='reports')renderReports(c);
- else if(page==='archive')renderArchive(c);
- else if(page==='settings')renderSettings(c);
- if(vMouseMode)renderVirtualCursor();
-}
-
-function renderDashboard(c){
- const d=getActiveData();
- const openTasks=d.tasks.filter(t=>!t.done&&!t.archived);
- const activeSubj=d.subjects.filter(s=>s.active!==false);
- const avg=d.learning.length?Math.round(d.learning.reduce((a,b)=>a+(+b.mastery||0),0)/d.learning.length):0;
- const cur=getCurrentPeriodInfo();
- const bannerHtml=cur.slot?`
-  <div class="live-period-banner" id="livePeriodBanner" data-opensub="${esc(cur.slot.subject)}">
-   <div>
-    <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:var(--accent)">${cur.live?'JETZT IM UNTERRICHT':'HEUTIGER UNTERRICHT · '+esc(cur.day.toUpperCase())}</div>
-    <div style="font-size:16px;font-weight:800;margin-top:2px">${esc(subjName(cur.slot.subject))} · ${esc(cur.slot.period||'')}. Std (${esc(cur.slot.time||'')})</div>
-    <div class="sub">Raum ${esc(cur.slot.room||'—')} · ${esc(cur.slot.note||'5 WFOSWI 11.1')}</div>
-   </div>
-   <span class="btn primary sm">Fachakte öffnen →</span>
-  </div>
- `:'';
-
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">COMMAND CENTER · ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div><h1>Leitstelle</h1><div class="sub">Aktuelle Übersicht für Aufgaben, Unterricht, Prüfungen und Lernstand.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="dashboard" title="Info zur Leitstelle">i</button>
-    <button type="button" class="kbd-item btn" data-go="timetable">⊞ Stundenplan</button>
-    <button type="button" class="kbd-item btn" data-go="worldmap">◎ 3D-Länderkugel</button>
-    <button type="button" class="kbd-item btn primary" data-action="newTask">+ Neue Aufgabe</button>
-   </div>
-  </div>
-  ${bannerHtml}
-  <div class="grid stats">
-   <div class="kbd-item card stat click" data-go="tasks"><div class="label">Offene Aufgaben</div><div class="num">${openTasks.length}</div><div class="hint">${d.tasks.filter(t=>t.done&&!t.archived).length} erledigt</div></div>
-   <div class="kbd-item card stat click" data-go="exams"><div class="label">Prüfungen</div><div class="num">${d.exams.length}</div><div class="hint">Termine im Blick</div></div>
-   <div class="kbd-item card stat click" data-go="learning"><div class="label">Lernstand Ø</div><div class="num">${avg}%</div><div class="hint">${d.learning.length} Lerneinheiten</div></div>
-   <div class="kbd-item card stat click" data-go="subjects"><div class="label">Aktive Fächer</div><div class="num">${activeSubj.length}</div><div class="hint">${d.lessons.length} Protokolle</div></div>
-  </div>
-  <div class="grid two">
-   <div class="card section">
-    <div class="sectionhead"><h2>Nächste Aufgaben</h2><button type="button" class="kbd-item btn sm ghost" data-go="tasks">Alle →</button></div>
-    ${openTasks.length?openTasks.slice(0,5).map(t=>`<div class="kbd-item rowitem click" data-opentask="${esc(t.id)}"><div><div class="itemtitle">${esc(t.title)}</div><div class="itemmeta">${esc(subjName(t.subject))} · Fällig ${esc(t.due||'—')}</div></div>${prioBadge(t.prio)}</div>`).join(''):'<div class="empty">Keine offenen Aufgaben.</div>'}
-   </div>
-   <div class="card section">
-    <div class="sectionhead"><h2>Prüfungen & Lernstand</h2><button type="button" class="kbd-item btn sm ghost" data-go="exams">Alle →</button></div>
-    ${d.exams.length?d.exams.slice(0,5).map(ex=>`<div class="kbd-item rowitem click" data-openexam="${esc(ex.id)}"><div><div class="itemtitle">${esc(ex.title)}</div><div class="itemmeta">${esc(subjName(ex.subject))} · ${esc(ex.date||'—')}</div></div>${statusBadge(ex.status)}</div>`).join(''):'<div class="empty">Keine Prüfungen eingetragen.</div>'}
-   </div>
-  </div>
- `;
-}
-
-/* =====================================================================
-   STUNDENPLAN (UNTIS)
-   ===================================================================== */
-function renderTimetable(c){
- const d=getActiveData();
- const periods=['1','2','3','4','5','6','7','8'];
- const todayIdx=new Date().getDay()-1;
- const todayName=(todayIdx>=0&&todayIdx<6)?DAYS[todayIdx]:'';
-
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">UNTIS-STUNDENPLAN · ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div><h1>Stundenplan</h1><div class="sub">Klicke auf eine Stunde zum Bearbeiten oder auf ein freies Feld zum Eintragen.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="timetable" title="Info zum Stundenplan">i</button>
-    <button type="button" class="kbd-item btn primary" data-action="newSlot">+ Stunde hinzufügen</button>
-   </div>
-  </div>
-  <div class="untis-wrap">
-   <table class="untis-table">
-    <thead>
-     <tr>
-      <th style="width:96px">Std / Zeit</th>
-      ${DAYS.map(day=>`<th class="${day===todayName?'today-col':''}">${esc(day.slice(0,2).toUpperCase())} · ${esc(day)}</th>`).join('')}
-     </tr>
-    </thead>
-    <tbody>
-     ${periods.map(p=>`
-      <tr>
-       <td class="std-col"><span class="std-nr">${p}. Std</span><span class="std-tm">${esc(PERIOD_TIMES[p]||'')}</span></td>
-       ${DAYS.map(day=>{
-        const slot=d.timetable.find(x=>x.day===day&&String(x.period)===p);
-        if(slot){
-         const col=subjColor(slot.subject);
-         return `<td class="untis-cell ${day===todayName?'today-col':''}"><button type="button" class="kbd-item untis-slot" style="border-color:${col};background:${col}24" data-editslot="${esc(slot.id)}"><div class="untis-slot-top"><span class="untis-sub" style="color:${col}">${esc(subjName(slot.subject))}</span><span class="untis-room">${esc(slot.room||'—')}</span></div><div class="untis-meta">${esc(slot.note||slot.time||'')}</div></button></td>`;
-        }
-        return `<td class="untis-cell ${day===todayName?'today-col':''}"><button type="button" class="kbd-item untis-empty" data-newslot="${esc(day)}|${esc(p)}">+</button></td>`;
-       }).join('')}
-      </tr>
-     `).join('')}
-    </tbody>
-   </table>
-  </div>
- `;
-}
-
-function openSlotModal(id=null,preset={}){
- const d=getActiveData();
- const item=id?d.timetable.find(x=>x.id===id):null;
- const subjOpts=d.subjects.map(s=>`<option value="${esc(s.id)}" ${(item?item.subject:preset.subject)===s.id?'selected':''}>${esc(s.name)}</option>`).join('');
- const dayVal=item?item.day:(preset.day||'Montag');
- const perVal=item?String(item.period):(preset.period||'1');
- const timeVal=item?item.time:(PERIOD_TIMES[perVal]||'07:30 - 08:15');
- openModal(item?'STUNDE BEARBEITEN':'NEUE STUNDE',`
-  <div class="formgrid">
-   <div class="field"><label>Tag</label><select id="f_day">${DAYS.map(x=>`<option value="${x}" ${dayVal===x?'selected':''}>${x}</option>`).join('')}</select></div>
-   <div class="field"><label>Stunde</label><select id="f_period">${['1','2','3','4','5','6','7','8'].map(p=>`<option value="${p}" ${perVal===p?'selected':''}>${p}. Stunde</option>`).join('')}</select></div>
-   <div class="field"><label>Fach</label><select id="f_subject">${subjOpts}</select></div>
-   <div class="field"><label>Raum</label><input id="f_room" value="${esc(item?item.room:'D 1.09')}"></div>
-   <div class="field"><label>Zeit</label><input id="f_time" value="${esc(timeVal)}"></div>
-   <div class="field"><label>Notiz / Lehrkraft</label><input id="f_note" value="${esc(item?item.note:'')}"></div>
-  </div>
- `,{
-  onSave:()=>{
-   const rec={
-    id:item?item.id:nextId('STD'),
-    day:document.getElementById('f_day').value,
-    period:document.getElementById('f_period').value,
-    subject:document.getElementById('f_subject').value,
-    room:document.getElementById('f_room').value.trim(),
-    time:document.getElementById('f_time').value.trim(),
-    week:'ALL',
-    note:document.getElementById('f_note').value.trim()
-   };
-   if(item)d.timetable=d.timetable.map(x=>x.id===item.id?rec:x);
-   else d.timetable.push(rec);
-   save(db);render();
-  }
- });
-}
-
-/* =====================================================================
-   3D-LÄNDERKUGEL (DECKEND, KRÄFTIG & JEDEM LAND EIN FACH)
-   ===================================================================== */
-function renderWorldMap(c){
- const d=getActiveData();
- const subjects=d.subjects;
- const assignments=subjects.map((s,idx)=>{
-  const slot=COUNTRY_SLOTS[idx%COUNTRY_SLOTS.length];
-  return{
-   subject:s,
-   country:slot.country,
-   code:slot.code,
-   region:slot.region,
-   flag:slot.flag,
-   color:s.color||FALLBACK_COLORS[idx%FALLBACK_COLORS.length],
-   lat:((idx*43)%110)-52,
-   lon:((idx*67)%300)-150
-  };
- });
- if(!selectedGlobeSubjectId&&assignments.length){
-  selectedGlobeSubjectId=assignments[0].subject.id;
- }
- const activeAssign=assignments.find(a=>a.subject.id===selectedGlobeSubjectId)||assignments[0]||null;
-
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">LÄNDER-ATLAS · JEDEM LAND EIN FACH</div><h1>3D-Länderkugel</h1><div class="sub">Kräftige Weltkugel mit Länderzuordnung für jedes Fach. Ziehen zum Drehen, antippen zum Auswählen.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="worldmap" title="Info">i</button>
-    <button type="button" class="kbd-item btn" data-globe-spin="-0.35">↺ Drehen</button>
-    <button type="button" class="kbd-item btn" data-globe-spin="0.35">↻ Drehen</button>
-   </div>
-  </div>
-  <div class="globe-layout">
-   <div class="globe-stage">
-    <canvas class="globe-canvas" id="globeCanvas" width="460" height="460"></canvas>
-    <div style="font-size:12px;color:var(--muted);text-align:center">Tipp: Ziehe direkt auf der Kugel oder wähle rechts/unten ein Land &amp; Fach.</div>
-   </div>
-   <div class="card section">
-    <div class="sectionhead"><h2>Ausgewähltes Land &amp; Fach</h2>${activeAssign?`<span class="badge" style="border-color:${esc(activeAssign.color)};color:${esc(activeAssign.color)}">${esc(activeAssign.flag)} ${esc(activeAssign.country)}</span>`:''}</div>
-    ${activeAssign?`
-     <div class="kv"><span>Land</span><strong>${esc(activeAssign.flag)} ${esc(activeAssign.country)} (${esc(activeAssign.region)})</strong></div>
-     <div class="kv"><span>Fach</span><strong>${esc(activeAssign.subject.name)}</strong></div>
-     <div class="kv"><span>Raum / Lehrer</span><span>${esc(activeAssign.subject.room||'—')} · ${esc(activeAssign.subject.teacher||'—')}</span></div>
-     <div class="kv"><span>Unterricht</span><span>${esc(activeAssign.subject.schedule||'—')}</span></div>
-     <div class="detailbox">${esc(activeAssign.subject.notes||'Keine weiteren Notizen.')}</div>
-     <div class="actions" style="margin-top:12px">
-      <button type="button" class="kbd-item btn primary" data-opensub="${esc(activeAssign.subject.id)}">Fachakte öffnen →</button>
-      <button type="button" class="kbd-item btn" data-go="subjects">Alle Fächer</button>
+ const box=document.getElementById('content');
+ try{
+  if(state.page==='dashboard'){
+   const open=state.tasks.filter(t=>!t.done);
+   box.innerHTML=`
+    <div class="pagehead">
+     <div><div class="eyebrow">5 WFOSWI 11.1</div><h1>Leitstelle</h1><div class="sub">Schnelle Übersicht über Aufgaben, Fächer und Prüfungen.</div></div>
+     <div class="actions"><button type="button" class="btn primary" id="btnNewTask">+ Neue Aufgabe</button></div>
+    </div>
+    <div class="live-banner" id="openPhoneBanner">
+     <div><strong>iPhone-Overlay bereit</strong><div class="sub">Tippe in die Suche <code>phone</code> oder hier, um das iPhone zu öffnen.</div></div>
+     <span class="btn sm primary">phone öffnen</span>
+    </div>
+    <div class="grid stats">
+     <div class="card stat" data-go="tasks"><div class="label">Offene Aufgaben</div><div class="num">${open.length}</div><div class="hint">von ${state.tasks.length} gesamt</div></div>
+     <div class="card stat" data-go="subjects"><div class="label">Fächer</div><div class="num">${state.subjects.length}</div><div class="hint">Aktiv</div></div>
+     <div class="card stat" data-go="exams"><div class="label">Prüfungen</div><div class="num">${state.exams.length}</div><div class="hint">Geplant</div></div>
+    </div>
+    <div class="grid two">
+     <div class="card section">
+      <div class="sectionhead"><h2>Nächste Aufgaben</h2></div>
+      ${open.length?open.map(t=>`<div class="rowitem" data-toggle="${esc(t.id)}"><div><div class="itemtitle">${esc(t.title)}</div><div class="itemmeta">${esc(t.subject)} · Fällig ${esc(t.due)}</div></div><span class="badge amber">${esc(t.prio)}</span></div>`).join(''):'<div class="empty">Alles erledigt!</div>'}
      </div>
-    `:'<div class="empty">Noch keine Fächer angelegt.</div>'}
-   </div>
-  </div>
-  <div class="card section" style="margin-top:14px">
-   <div class="sectionhead"><h2>Länder- &amp; Fach-Übersicht</h2><small>${assignments.length} Länder zugeordnet</small></div>
-   <div class="globe-chip-list">
-    ${assignments.map(a=>`
-     <button type="button" class="kbd-item globe-chip ${a.subject.id===selectedGlobeSubjectId?'selected':''}" style="border-color:${a.color}" data-pickglobe="${esc(a.subject.id)}">
-      <span style="font-weight:800;font-size:13px">${esc(a.flag)} ${esc(a.country)}</span>
-      <span style="font-weight:800;font-size:12px;color:${esc(a.color)}">${esc(a.subject.name)}</span>
-      <span style="font-size:11px;color:var(--muted)">${esc(a.subject.room||'—')} · ${esc(a.region)}</span>
-     </button>
-    `).join('')}
-   </div>
-  </div>
- `;
-
- const canvas=c.querySelector('#globeCanvas');
- if(!canvas)return;
- const ctx=canvas.getContext('2d');
- const markerScreenHits=[];
-
- function projectLatLon(lat,lon,cx,cy,r){
-  const phi=(90-lat)*Math.PI/180;
-  const theta=(lon*Math.PI/180)+globeYaw;
-  const x3=Math.sin(phi)*Math.cos(theta);
-  const y3=Math.cos(phi);
-  const z3=Math.sin(phi)*Math.sin(theta);
-
-  const cosP=Math.cos(globePitch);
-  const sinP=Math.sin(globePitch);
-  const y2=y3*cosP-z3*sinP;
-  const z2=y3*sinP+z3*cosP;
-
-  return{
-   sx:cx+x3*r,
-   sy:cy-y2*r,
-   z:z2,
-   vis:z2>-0.08
-  };
- }
-
- function drawGlobe(){
-  const w=canvas.width,h=canvas.height;
-  const cx=w/2,cy=h/2,r=Math.min(w,h)/2-8;
-  ctx.clearRect(0,0,w,h);
-
-  const oceanGrad=ctx.createRadialGradient(cx-r*0.32,cy-r*0.32,r*0.08,cx,cy,r);
-  oceanGrad.addColorStop(0,'#2b7bba');
-  oceanGrad.addColorStop(0.55,'#154c79');
-  oceanGrad.addColorStop(1,'#09233b');
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx,cy,r,0,Math.PI*2);
-  ctx.fillStyle=oceanGrad;
-  ctx.fill();
-
-  ctx.strokeStyle='rgba(173,216,255,0.24)';
-  ctx.lineWidth=1.2;
-  for(let lat=-60;lat<=60;lat+=30){
-   ctx.beginPath();
-   let first=true;
-   for(let lon=-180;lon<=180;lon+=6){
-    const p=projectLatLon(lat,lon,cx,cy,r);
-    if(p.vis){
-     if(first){ctx.moveTo(p.sx,p.sy);first=false;}
-     else ctx.lineTo(p.sx,p.sy);
-    }else{first=true;}
-   }
-   ctx.stroke();
-  }
-  for(let lon=-150;lon<=180;lon+=30){
-   ctx.beginPath();
-   let first=true;
-   for(let lat=-80;lat<=80;lat+=6){
-    const p=projectLatLon(lat,lon,cx,cy,r);
-    if(p.vis){
-     if(first){ctx.moveTo(p.sx,p.sy);first=false;}
-     else ctx.lineTo(p.sx,p.sy);
-    }else{first=true;}
-   }
-   ctx.stroke();
-  }
-
-  const landPolys=[
-   [[48,-125],[58,-135],[68,-155],[60,-165],[45,-124],[34,-118],[22,-105],[12,-85],[25,-80],[38,-76],[47,-68]],
-   [[10,-75],[2,-78],[-15,-76],[-38,-72],[-54,-68],[-42,-62],[-18,-39],[-4,-35],[6,-60]],
-   [[36,-9],[43,-9],[48,-4],[52,4],[56,9],[60,6],[70,22],[64,28],[54,14],[46,14],[38,16],[36,24],[42,29],[45,8]],
-   [[70,28],[72,58],[56,60],[44,48],[41,30],[46,32],[55,28],[62,25]],
-   [[35,-5],[32,12],[22,36],[12,44],[4,40],[-12,35],[-26,32],[-34,18],[-22,14],[2,10],[14,-16],[26,-14]],
-   [[41,29],[36,36],[24,45],[14,43],[22,58],[30,60],[45,62],[65,70],[72,105],[60,138],[42,132],[34,128],[22,114],[10,104],[22,88],[28,72],[36,52]],
-   [[-14,130],[-18,144],[-28,153],[-38,148],[-34,115],[-20,114]]
-  ];
-  ctx.fillStyle='#3b8754';
-  ctx.strokeStyle='#78c68e';
-  ctx.lineWidth=1.4;
-  landPolys.forEach(poly=>{
-   ctx.beginPath();
-   let started=false;
-   for(let i=0;i<poly.length;i++){
-    const [lat,lon]=poly[i];
-    const p=projectLatLon(lat,lon,cx,cy,r);
-    if(p.vis){
-     if(!started){ctx.moveTo(p.sx,p.sy);started=true;}
-     else ctx.lineTo(p.sx,p.sy);
-    }
-   }
-   if(started){
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-   }
-  });
-
-  markerScreenHits.length=0;
-  const visibleMarkers=[];
-  assignments.forEach(a=>{
-   const p=projectLatLon(a.lat,a.lon,cx,cy,r);
-   if(p.vis)visibleMarkers.push({a,p});
-  });
-  visibleMarkers.sort((m1,m2)=>m1.p.z-m2.p.z);
-
-  visibleMarkers.forEach(({a,p})=>{
-   const isSel=(a.subject.id===selectedGlobeSubjectId);
-   const rad=isSel?11:8;
-
-   ctx.beginPath();
-   ctx.arc(p.sx,p.sy,rad+4,0,Math.PI*2);
-   ctx.fillStyle=isSel?'rgba(255,255,255,0.32)':'rgba(0,0,0,0.45)';
-   ctx.fill();
-
-   ctx.beginPath();
-   ctx.arc(p.sx,p.sy,rad,0,Math.PI*2);
-   ctx.fillStyle=a.color;
-   ctx.fill();
-   ctx.lineWidth=isSel?3:2;
-   ctx.strokeStyle='#ffffff';
-   ctx.stroke();
-
-   ctx.font='800 11px sans-serif';
-   const label=a.code+' · '+a.subject.name;
-   const tw=ctx.measureText(label).width;
-   const lx=p.sx+rad+5;
-   const ly=p.sy+4;
-   ctx.fillStyle='rgba(7,15,24,0.88)';
-   ctx.fillRect(lx-3,ly-11,tw+6,15);
-   ctx.fillStyle='#ffffff';
-   ctx.fillText(label,lx,ly);
-
-   markerScreenHits.push({subjectId:a.subject.id,x:p.sx,y:p.sy,r:rad+8});
-  });
-
-  ctx.beginPath();
-  ctx.arc(cx,cy,r,0,Math.PI*2);
-  ctx.lineWidth=3;
-  ctx.strokeStyle='#67b7f7';
-  ctx.stroke();
-  ctx.restore();
- }
-
- drawGlobe();
-
- let dragging=false,moved=false,lx=0,ly=0;
- const onDown=e=>{
-  dragging=true;moved=false;lx=e.clientX;ly=e.clientY;
- };
- const onMove=e=>{
-  if(!dragging)return;
-  const dx=e.clientX-lx,dy=e.clientY-ly;
-  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-  lx=e.clientX;ly=e.clientY;
-  globeYaw+=dx*0.012;
-  globePitch=Math.max(-1.1,Math.min(1.1,globePitch+dy*0.012));
-  drawGlobe();
- };
- const onUp=e=>{
-  if(!dragging)return;
-  dragging=false;
-  if(!moved){
-   const rect=canvas.getBoundingClientRect();
-   const sx=(e.clientX-rect.left)*(canvas.width/rect.width);
-   const sy=(e.clientY-rect.top)*(canvas.height/rect.height);
-   for(let i=markerScreenHits.length-1;i>=0;i--){
-    const m=markerScreenHits[i];
-    if(Math.hypot(sx-m.x,sy-m.y)<=m.r){
-     selectedGlobeSubjectId=m.subjectId;
-     renderWorldMap(c);
-     return;
-    }
-   }
-  }
- };
- canvas.addEventListener('pointerdown',onDown);
- window.addEventListener('pointermove',onMove);
- window.addEventListener('pointerup',onUp);
-}
-
-/* =====================================================================
-   KALENDER
-   ===================================================================== */
-function renderCalendar(c){
- const d=getActiveData();
- const first=new Date(calYear,calMonth,1);
- const last=new Date(calYear,calMonth+1,0);
- const monthLabel=first.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
- const startDow=(first.getDay()+6)%7;
- const totalDays=last.getDate();
-
- const events=[];
- d.tasks.filter(t=>!t.archived&&t.due).forEach(t=>{
-  events.push({date:t.due,title:'Aufgabe: '+t.title,color:subjColor(t.subject),kind:'task',id:t.id});
- });
- d.exams.forEach(ex=>{
-  if(ex.date)events.push({date:ex.date,title:'Prüfung: '+ex.title,color:subjColor(ex.subject),kind:'exam',id:ex.id});
- });
- d.lessons.forEach(ls=>{
-  if(ls.date)events.push({date:ls.date,title:'Protokoll: '+subjName(ls.subject),color:subjColor(ls.subject),kind:'lesson',id:ls.id});
- });
-
- const cells=[];
- for(let i=0;i<startDow;i++){
-  const prevNum=new Date(calYear,calMonth,0).getDate()-startDow+i+1;
-  cells.push({dayNum:prevNum,other:true,dateStr:''});
- }
- for(let day=1;day<=totalDays;day++){
-  const mm=String(calMonth+1).padStart(2,'0');
-  const dd=String(day).padStart(2,'0');
-  cells.push({dayNum:day,other:false,dateStr:`${calYear}-${mm}-${dd}`});
- }
- while(cells.length%7!==0){
-  cells.push({dayNum:cells.length%7+1,other:true,dateStr:''});
- }
-
- const todayStr=new Date().toISOString().slice(0,10);
-
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">TERMINPLANER · MONATSANSICHT</div><h1>Kalender</h1><div class="sub">Aufgaben, Prüfungen und Protokolle nach Datum. Klicke auf einen Tag für einen neuen Eintrag.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="calendar" title="Info">i</button>
-    <button type="button" class="kbd-item btn" data-calnav="-1">←</button>
-    <span class="badge" style="padding:7px 11px;font-size:12px">${esc(monthLabel.toUpperCase())}</span>
-    <button type="button" class="kbd-item btn" data-calnav="1">→</button>
-    <button type="button" class="kbd-item btn primary" data-action="newTask">+ Termin / Aufgabe</button>
-   </div>
-  </div>
-  <div class="card section">
-   <div class="cal-grid">
-    ${['MO','DI','MI','DO','FR','SA','SO'].map(w=>`<div class="cal-dow">${w}</div>`).join('')}
-    ${cells.map(cell=>{
-     const dayEvs=cell.dateStr?events.filter(e=>e.date===cell.dateStr):[];
-     const isToday=!cell.other&&cell.dateStr===todayStr;
-     return `
-      <div class="kbd-item cal-day ${cell.other?'other':''} ${isToday?'today':''}" data-caldate="${esc(cell.dateStr)}">
-       <div class="cal-daynum"><span>${cell.dayNum}</span>${dayEvs.length?`<span class="badge">${dayEvs.length}</span>`:''}</div>
-       ${dayEvs.slice(0,3).map(ev=>`<div class="cal-ev ${ev.kind}" style="background:${esc(ev.color)}" data-evkind="${esc(ev.kind)}" data-evid="${esc(ev.id)}">${esc(ev.title)}</div>`).join('')}
-      </div>
-     `;
-    }).join('')}
-   </div>
-  </div>
- `;
-}
-
-/* =====================================================================
-   FACHAKTEN & AKTENANSICHTEN
-   ===================================================================== */
-function renderSubjects(c){
- const d=getActiveData();
- const list=selectedSubjectFilter?d.subjects.filter(s=>s.id===selectedSubjectFilter):d.subjects;
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">FACHAKTEN · ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div><h1>Fachakten</h1><div class="sub">Klicke auf ein Fach, um die vollständige Fachakte zu öffnen.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="subjects" title="Info">i</button>
-    ${selectedSubjectFilter?'<button type="button" class="kbd-item btn ghost" data-action="clearSubFilter">Filter aufheben</button>':''}
-    <button type="button" class="kbd-item btn primary" data-action="newSubject">+ Fach anlegen</button>
-   </div>
-  </div>
-  <div class="grid two">
-   ${list.length?list.map(s=>{
-    const col=s.color||subjColor(s.id);
-    const tCount=d.tasks.filter(t=>t.subject===s.id&&!t.archived).length;
-    const lCount=d.lessons.filter(l=>l.subject===s.id).length;
-    const eCount=d.exams.filter(ex=>ex.subject===s.id).length;
-    return `
-     <div class="kbd-item card section rowitem click thin-sub-frame" style="--sub-color:${esc(col)}" data-opensub="${esc(s.id)}">
-      <div style="flex:1">
-       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="badge" style="border-color:${esc(col)};color:${esc(col)}">${esc(s.name)}</span>
-        <span class="itemmeta">Raum ${esc(s.room||'—')} · ${esc(s.teacher||'—')}</span>
-       </div>
-       <div class="itemmeta" style="margin-top:6px">${esc(s.schedule||'—')}</div>
-       <div class="itemmeta" style="margin-top:4px">${tCount} Aufgaben · ${lCount} Protokolle · ${eCount} Prüfungen</div>
-      </div>
-      <span class="btn sm">Akte →</span>
-     </div>
-    `;
-   }).join(''):'<div class="card section empty">Noch keine Fächer angelegt.</div>'}
-  </div>
- `;
-}
-
-function openSubjectModal(id=null){
- const d=getActiveData();
- const s=id?d.subjects.find(x=>x.id===id):null;
- openModal(s?'FACH BEARBEITEN':'NEUES FACH',`
-  <div class="formgrid">
-   <div class="field"><label>Kürzel / Name</label><input id="f_name" value="${esc(s?s.name:'')}"></div>
-   <div class="field"><label>Farbe</label><input type="color" id="f_color" value="${esc(s?s.color:'#4da3d9')}"></div>
-   <div class="field"><label>Lehrkraft</label><input id="f_teacher" value="${esc(s?s.teacher:'')}"></div>
-   <div class="field"><label>Raum</label><input id="f_room" value="${esc(s?s.room:'')}"></div>
-   <div class="field full"><label>Zeiten</label><input id="f_schedule" value="${esc(s?s.schedule:'')}"></div>
-   <div class="field full"><label>Notizen</label><textarea id="f_notes">${esc(s?s.notes:'')}</textarea></div>
-  </div>
- `,{
-  onSave:()=>{
-   const name=document.getElementById('f_name').value.trim();
-   if(!name)return;
-   const rec={
-    id:s?s.id:nextId('FACH'),
-    name,
-    color:document.getElementById('f_color').value||'#4da3d9',
-    teacher:document.getElementById('f_teacher').value.trim(),
-    room:document.getElementById('f_room').value.trim(),
-    schedule:document.getElementById('f_schedule').value.trim(),
-    notes:document.getElementById('f_notes').value.trim(),
-    active:true
-   };
-   if(s)d.subjects=d.subjects.map(x=>x.id===s.id?rec:x);
-   else d.subjects.push(rec);
-   save(db);render();
-  }
- });
-}
-
-function openSubjectDossier(subId){
- const d=getActiveData();
- const s=d.subjects.find(x=>x.id===subId);
- if(!s)return;
- const col=s.color||subjColor(s.id);
- const tList=d.tasks.filter(t=>t.subject===s.id&&!t.archived);
- const lList=d.lessons.filter(l=>l.subject===s.id);
- const eList=d.exams.filter(ex=>ex.subject===s.id);
- openModal('FACHAKTE · '+esc(s.name),`
-  <div class="kv"><span>Lehrkraft</span><strong>${esc(s.teacher||'—')}</strong></div>
-  <div class="kv"><span>Raum</span><span>${esc(s.room||'—')}</span></div>
-  <div class="kv"><span>Zeiten</span><span>${esc(s.schedule||'—')}</span></div>
-  <div class="detailbox">${esc(s.notes||'Keine Notizen.')}</div>
-  <div class="dossiersec"><h4>Aufgaben (${tList.length}) <button type="button" class="btn sm primary" id="dosAddTask">+ Aufgabe</button></h4>${tList.length?tList.map(t=>`<div class="minirow click" data-dostask="${esc(t.id)}"><span>${esc(t.title)}</span>${prioBadge(t.prio)}</div>`).join(''):'<div class="empty">Keine Aufgaben in diesem Fach.</div>'}</div>
-  <div class="dossiersec"><h4>Protokolle (${lList.length}) <button type="button" class="btn sm" id="dosAddLesson">+ Protokoll</button></h4>${lList.length?lList.map(l=>`<div class="minirow click" data-doslesson="${esc(l.id)}"><span>${esc(l.date)} · ${esc(l.topic)}</span>${statusBadge(l.status)}</div>`).join(''):'<div class="empty">Keine Protokolle.</div>'}</div>
-  <div class="dossiersec"><h4>Prüfungen (${eList.length})</h4>${eList.length?eList.map(ex=>`<div class="minirow click" data-dosexam="${esc(ex.id)}"><span>${esc(ex.title)} (${esc(ex.date||'—')})</span>${statusBadge(ex.status)}</div>`).join(''):'<div class="empty">Keine Prüfungen.</div>'}</div>
- `,{
-  subColor:col,
-  hideSave:true,
-  cancelText:'Schließen',
-  extraButtons:[{label:'Fach bearbeiten',cls:'btn',onClick:()=>{closeModal();openSubjectModal(s.id);}}]
- });
- setTimeout(()=>{
-  const bt=document.getElementById('dosAddTask');if(bt)bt.addEventListener('click',()=>{closeModal();openTaskModal(null,{subject:s.id});});
-  const bl=document.getElementById('dosAddLesson');if(bl)bl.addEventListener('click',()=>{closeModal();openLessonModal(null,{subject:s.id});});
-  document.querySelectorAll('[data-dostask]').forEach(el=>el.addEventListener('click',()=>{closeModal();openTaskDossier(el.getAttribute('data-dostask'));}));
-  document.querySelectorAll('[data-doslesson]').forEach(el=>el.addEventListener('click',()=>{closeModal();openLessonDossier(el.getAttribute('data-doslesson'));}));
-  document.querySelectorAll('[data-dosexam]').forEach(el=>el.addEventListener('click',()=>{closeModal();openExamDossier(el.getAttribute('data-dosexam'));}));
- },0);
-}
-
-/* =====================================================================
-   UNTERRICHTSPROTOKOLL
-   ===================================================================== */
-function renderLessons(c){
- const d=getActiveData();
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">DOKUMENTATION</div><h1>Unterrichtsprotokoll</h1><div class="sub">Themen, Hausaufgaben und Nacharbeiten je Stunde.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="lessons" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" data-action="newLesson">+ Protokoll</button>
-   </div>
-  </div>
-  <div class="card section">
-   <div class="tablewrap">
-    <table>
-     <thead><tr><th>Datum</th><th>Fach</th><th>Thema</th><th>Hausaufgabe</th><th>Status</th></tr></thead>
-     <tbody>
-      ${d.lessons.length?d.lessons.map(l=>`<tr class="kbd-item" style="cursor:pointer" data-openlesson="${esc(l.id)}"><td class="mono">${esc(l.date)}</td><td><span class="badge" style="border-color:${esc(subjColor(l.subject))};color:${esc(subjColor(l.subject))}">${esc(subjName(l.subject))}</span></td><td><strong>${esc(l.topic)}</strong></td><td>${esc(l.homework||'—')}</td><td>${statusBadge(l.status)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Keine Protokolle vorhanden.</td></tr>'}
-     </tbody>
-    </table>
-   </div>
-  </div>
- `;
-}
-
-function openLessonModal(id=null,preset={}){
- const d=getActiveData();
- const l=id?d.lessons.find(x=>x.id===id):null;
- const subjOpts=d.subjects.map(s=>`<option value="${esc(s.id)}" ${(l?l.subject:preset.subject)===s.id?'selected':''}>${esc(s.name)}</option>`).join('');
- openModal(l?'PROTOKOLL BEARBEITEN':'NEUES PROTOKOLL',`
-  <div class="formgrid">
-   <div class="field"><label>Datum</label><input type="date" id="f_date" value="${esc(l?l.date:new Date().toISOString().slice(0,10))}"></div>
-   <div class="field"><label>Fach</label><select id="f_subject">${subjOpts}</select></div>
-   <div class="field full"><label>Thema</label><input id="f_topic" value="${esc(l?l.topic:'')}"></div>
-   <div class="field full"><label>Hausaufgabe</label><input id="f_homework" value="${esc(l?l.homework:'')}"></div>
-   <div class="field"><label>Status</label><select id="f_status">${['Erledigt','Nacharbeiten','Offen'].map(st=>`<option value="${st}" ${(l&&l.status===st)?'selected':''}>${st}</option>`).join('')}</select></div>
-   <div class="field full"><label>Notizen</label><textarea id="f_notes">${esc(l?l.notes:'')}</textarea></div>
-  </div>
- `,{
-  onSave:()=>{
-   const topic=document.getElementById('f_topic').value.trim();
-   if(!topic)return;
-   const rec={
-    id:l?l.id:nextId('UNT'),
-    date:document.getElementById('f_date').value,
-    subject:document.getElementById('f_subject').value,
-    topic,
-    homework:document.getElementById('f_homework').value.trim(),
-    status:document.getElementById('f_status').value,
-    notes:document.getElementById('f_notes').value.trim()
-   };
-   if(l)d.lessons=d.lessons.map(x=>x.id===l.id?rec:x);
-   else d.lessons.unshift(rec);
-   save(db);render();
-  }
- });
-}
-
-function openLessonDossier(id){
- const d=getActiveData();
- const l=d.lessons.find(x=>x.id===id);
- if(!l)return;
- openModal('PROTOKOLL · '+esc(subjName(l.subject)),`
-  <div class="kv"><span>Datum</span><strong class="mono">${esc(l.date)}</strong></div>
-  <div class="kv"><span>Thema</span><strong>${esc(l.topic)}</strong></div>
-  <div class="kv"><span>Hausaufgabe</span><span>${esc(l.homework||'—')}</span></div>
-  <div class="kv"><span>Status</span><span>${statusBadge(l.status)}</span></div>
-  <div class="detailbox">${esc(l.notes||'Keine Notizen.')}</div>
- `,{
-  subColor:subjColor(l.subject),
-  hideSave:true,
-  cancelText:'Schließen',
-  extraButtons:[{label:'Bearbeiten',cls:'btn primary',onClick:()=>{closeModal();openLessonModal(l.id);}}]
- });
-}
-
-/* =====================================================================
-   AUFGABENVERWALTUNG
-   ===================================================================== */
-function renderTasks(c){
- const d=getActiveData();
- let list=d.tasks.filter(t=>!t.archived);
- if(taskFilter==='open')list=list.filter(t=>!t.done);
- if(taskFilter==='done')list=list.filter(t=>t.done);
- if(taskSearch.trim()){
-  const q=taskSearch.trim().toLowerCase();
-  list=list.filter(t=>t.title.toLowerCase().includes(q)||subjName(t.subject).toLowerCase().includes(q));
- }
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">AUFGABEN · FÄLLIGKEITEN</div><h1>Aufgabenverwaltung</h1><div class="sub">Aufgaben abhaken, filtern oder im Detail öffnen.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="tasks" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" data-action="newTask">+ Neue Aufgabe</button>
-   </div>
-  </div>
-  <div class="card section">
-   <div class="toolbar">
-    <button type="button" class="kbd-item btn sm ${taskFilter==='all'?'primary':''}" data-tf="all">Alle</button>
-    <button type="button" class="kbd-item btn sm ${taskFilter==='open'?'primary':''}" data-tf="open">Offen</button>
-    <button type="button" class="kbd-item btn sm ${taskFilter==='done'?'primary':''}" data-tf="done">Erledigt</button>
-    <input type="search" id="taskFilterInp" placeholder="Aufgaben suchen…" value="${esc(taskSearch)}" style="max-width:240px">
-   </div>
-   ${list.length?list.map(t=>`
-    <div class="kbd-item rowitem thin-sub-frame" style="--sub-color:${esc(subjColor(t.subject))}">
-     <div style="display:flex;align-items:center;gap:10px;flex:1">
-      <input type="checkbox" data-toggledone="${esc(t.id)}" ${t.done?'checked':''}>
-      <div style="cursor:pointer;flex:1" data-opentask="${esc(t.id)}">
-       <div class="itemtitle" style="${t.done?'text-decoration:line-through;opacity:.65':''}">${esc(t.title)}</div>
-       <div class="itemmeta">${esc(subjName(t.subject))} · Fällig ${esc(t.due||'—')}</div>
-      </div>
-     </div>
-     <div style="display:flex;align-items:center;gap:6px">
-      ${prioBadge(t.prio)}
-      <button type="button" class="btn sm ghost" data-archtask="${esc(t.id)}">Archiv</button>
+     <div class="card section">
+      <div class="sectionhead"><h2>Prüfungen</h2></div>
+      ${state.exams.map(e=>`<div class="rowitem"><div><div class="itemtitle">${esc(e.title)}</div><div class="itemmeta">${esc(e.subject)} · ${esc(e.date)}</div></div><span class="badge">${esc(e.status)}</span></div>`).join('')}
      </div>
     </div>
-   `).join(''):'<div class="empty">Keine passenden Aufgaben.</div>'}
-  </div>
- `;
- const tfi=c.querySelector('#taskFilterInp');
- if(tfi)tfi.addEventListener('input',()=>{taskSearch=tfi.value;renderTasks(c);});
-}
-
-function openTaskModal(id=null,preset={}){
- const d=getActiveData();
- const t=id?d.tasks.find(x=>x.id===id):null;
- const subjOpts=d.subjects.map(s=>`<option value="${esc(s.id)}" ${(t?t.subject:preset.subject)===s.id?'selected':''}>${esc(s.name)}</option>`).join('');
- openModal(t?'AUFGABE BEARBEITEN':'NEUE AUFGABE',`
-  <div class="formgrid">
-   <div class="field full"><label>Titel</label><input id="f_title" value="${esc(t?t.title:'')}"></div>
-   <div class="field"><label>Fach</label><select id="f_subject">${subjOpts}</select></div>
-   <div class="field"><label>Fällig am</label><input type="date" id="f_due" value="${esc(t?t.due:(preset.due||new Date().toISOString().slice(0,10)))}"></div>
-   <div class="field"><label>Priorität</label><select id="f_prio">${['Hoch','Mittel','Niedrig'].map(p=>`<option value="${p}" ${(t&&t.prio===p)?'selected':(!t&&p==='Mittel'?'selected':'')}>${p}</option>`).join('')}</select></div>
-   <div class="field"><label>Status</label><select id="f_status">${['Offen','In Arbeit','Erledigt'].map(st=>`<option value="${st}" ${(t&&t.status===st)?'selected':''}>${st}</option>`).join('')}</select></div>
-   <div class="field full"><label>Notizen</label><textarea id="f_notes">${esc(t?t.notes:'')}</textarea></div>
-  </div>
- `,{
-  onSave:()=>{
-   const title=document.getElementById('f_title').value.trim();
-   if(!title)return;
-   const statusVal=document.getElementById('f_status').value;
-   const rec={
-    id:t?t.id:nextId('AUF'),
-    title,
-    subject:document.getElementById('f_subject').value,
-    due:document.getElementById('f_due').value,
-    prio:document.getElementById('f_prio').value,
-    status:statusVal,
-    done:statusVal==='Erledigt',
-    archived:t?!!t.archived:false,
-    notes:document.getElementById('f_notes').value.trim()
-   };
-   if(t)d.tasks=d.tasks.map(x=>x.id===t.id?rec:x);
-   else d.tasks.unshift(rec);
-   save(db);render();
-  }
- });
-}
-
-function openTaskDossier(id){
- const d=getActiveData();
- const t=d.tasks.find(x=>x.id===id);
- if(!t)return;
- openModal('AUFGABE · '+esc(t.title),`
-  <div class="kv"><span>Fach</span><strong>${esc(subjName(t.subject))}</strong></div>
-  <div class="kv"><span>Fällig</span><span class="mono">${esc(t.due||'—')}</span></div>
-  <div class="kv"><span>Priorität</span><span>${prioBadge(t.prio)}</span></div>
-  <div class="kv"><span>Status</span><span>${statusBadge(t.status)}</span></div>
-  <div class="detailbox">${esc(t.notes||'Keine Notizen.')}</div>
- `,{
-  subColor:subjColor(t.subject),
-  hideSave:true,
-  cancelText:'Schließen',
-  extraButtons:[{label:'Bearbeiten',cls:'btn primary',onClick:()=>{closeModal();openTaskModal(t.id);}}]
- });
-}
-
-/* =====================================================================
-   LERNLABOR & PRÜFUNGSÜBERSICHT
-   ===================================================================== */
-function renderLearning(c){
- const d=getActiveData();
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">LERNFORTSCHRITT</div><h1>Lernlabor</h1><div class="sub">Lernmethoden und Beherrschungsgrad deiner Themen.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="learning" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" data-action="newLearning">+ Lerneinheit</button>
-   </div>
-  </div>
-  <div class="grid two">
-   ${d.learning.length?d.learning.map(l=>`
-    <div class="kbd-item card section thin-sub-frame" style="--sub-color:${esc(subjColor(l.subject))}">
-     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <span class="badge" style="border-color:${esc(subjColor(l.subject))};color:${esc(subjColor(l.subject))}">${esc(subjName(l.subject))}</span>
-      <strong class="mono">${esc(l.mastery||0)}%</strong>
-     </div>
-     <div class="itemtitle" style="margin-top:8px">${esc(l.topic)}</div>
-     <div class="itemmeta">${esc(l.method||'—')} · Zuletzt ${esc(l.lastReview||'—')}</div>
-     <div class="detailbox">${esc(l.notes||'')}</div>
-     <div class="actions" style="margin-top:10px"><button type="button" class="btn sm" data-editlrn="${esc(l.id)}">Bearbeiten</button></div>
+   `;
+  }else if(state.page==='tasks'){
+   box.innerHTML=`
+    <div class="pagehead"><h1>Aufgaben</h1><button type="button" class="btn primary" id="btnNewTask">+ Neue Aufgabe</button></div>
+    <div class="card section">
+     ${state.tasks.map(t=>`<div class="rowitem" data-toggle="${esc(t.id)}"><div><div class="itemtitle" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</div><div class="itemmeta">${esc(t.subject)} · ${esc(t.due)}</div></div><span class="badge">${t.done?'Erledigt':'Offen'}</span></div>`).join('')}
     </div>
-   `).join(''):'<div class="card section empty">Noch keine Lerneinheiten.</div>'}
-  </div>
- `;
-}
-
-function openLearningModal(id=null){
- const d=getActiveData();
- const l=id?d.learning.find(x=>x.id===id):null;
- const subjOpts=d.subjects.map(s=>`<option value="${esc(s.id)}" ${(l&&l.subject===s.id)?'selected':''}>${esc(s.name)}</option>`).join('');
- openModal(l?'LERNEINHEIT BEARBEITEN':'NEUE LERNEINHEIT',`
-  <div class="formgrid">
-   <div class="field"><label>Fach</label><select id="f_subject">${subjOpts}</select></div>
-   <div class="field"><label>Beherrschung (%)</label><input type="number" min="0" max="100" id="f_mastery" value="${esc(l?l.mastery:50)}"></div>
-   <div class="field full"><label>Thema</label><input id="f_topic" value="${esc(l?l.topic:'')}"></div>
-   <div class="field"><label>Methode</label><input id="f_method" value="${esc(l?l.method:'Karteikarten')}"></div>
-   <div class="field"><label>Zuletzt geübt</label><input type="date" id="f_lastReview" value="${esc(l?l.lastReview:new Date().toISOString().slice(0,10))}"></div>
-   <div class="field full"><label>Notizen</label><textarea id="f_notes">${esc(l?l.notes:'')}</textarea></div>
-  </div>
- `,{
-  onSave:()=>{
-   const topic=document.getElementById('f_topic').value.trim();
-   if(!topic)return;
-   const rec={
-    id:l?l.id:nextId('LRN'),
-    subject:document.getElementById('f_subject').value,
-    mastery:Math.max(0,Math.min(100,parseInt(document.getElementById('f_mastery').value,10)||0)),
-    topic,
-    method:document.getElementById('f_method').value.trim(),
-    lastReview:document.getElementById('f_lastReview').value,
-    notes:document.getElementById('f_notes').value.trim()
-   };
-   if(l)d.learning=d.learning.map(x=>x.id===l.id?rec:x);
-   else d.learning.unshift(rec);
-   save(db);render();
-  }
- });
-}
-
-function renderExams(c){
- const d=getActiveData();
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">LEISTUNGSNACHWEISE</div><h1>Prüfungsübersicht</h1><div class="sub">Klausuren, Tests, Termine und Noten.</div></div>
-   <div class="actions">
-    <button type="button" class="kbd-item btn" data-info="exams" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" data-action="newExam">+ Prüfung eintragen</button>
-   </div>
-  </div>
-  <div class="card section">
-   <div class="tablewrap">
-    <table>
-     <thead><tr><th>Datum</th><th>Fach</th><th>Prüfung</th><th>Status</th><th>Note</th></tr></thead>
-     <tbody>
-      ${d.exams.length?d.exams.map(ex=>`<tr class="kbd-item" style="cursor:pointer" data-openexam="${esc(ex.id)}"><td class="mono">${esc(ex.date||'—')}</td><td><span class="badge" style="border-color:${esc(subjColor(ex.subject))};color:${esc(subjColor(ex.subject))}">${esc(subjName(ex.subject))}</span></td><td><strong>${esc(ex.title)}</strong></td><td>${statusBadge(ex.status)}</td><td class="mono">${esc(ex.grade||'—')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Keine Prüfungen eingetragen.</td></tr>'}
-     </tbody>
-    </table>
-   </div>
-  </div>
- `;
-}
-
-function openExamModal(id=null){
- const d=getActiveData();
- const ex=id?d.exams.find(x=>x.id===id):null;
- const subjOpts=d.subjects.map(s=>`<option value="${esc(s.id)}" ${(ex&&ex.subject===s.id)?'selected':''}>${esc(s.name)}</option>`).join('');
- openModal(ex?'PRÜFUNG BEARBEITEN':'NEUE PRÜFUNG',`
-  <div class="formgrid">
-   <div class="field full"><label>Titel</label><input id="f_title" value="${esc(ex?ex.title:'')}"></div>
-   <div class="field"><label>Fach</label><select id="f_subject">${subjOpts}</select></div>
-   <div class="field"><label>Datum</label><input type="date" id="f_date" value="${esc(ex?ex.date:new Date().toISOString().slice(0,10))}"></div>
-   <div class="field"><label>Status</label><select id="f_status">${['Geplant','Bestanden','Nicht bestanden'].map(st=>`<option value="${st}" ${(ex&&ex.status===st)?'selected':''}>${st}</option>`).join('')}</select></div>
-   <div class="field"><label>Note / Punkte</label><input id="f_grade" value="${esc(ex?ex.grade:'')}"></div>
-   <div class="field full"><label>Notizen</label><textarea id="f_notes">${esc(ex?ex.notes:'')}</textarea></div>
-  </div>
- `,{
-  onSave:()=>{
-   const title=document.getElementById('f_title').value.trim();
-   if(!title)return;
-   const rec={
-    id:ex?ex.id:nextId('PRU'),
-    title,
-    subject:document.getElementById('f_subject').value,
-    date:document.getElementById('f_date').value,
-    weight:ex?ex.weight:'100%',
-    status:document.getElementById('f_status').value,
-    grade:document.getElementById('f_grade').value.trim(),
-    notes:document.getElementById('f_notes').value.trim()
-   };
-   if(ex)d.exams=d.exams.map(x=>x.id===ex.id?rec:x);
-   else d.exams.unshift(rec);
-   save(db);render();
-  }
- });
-}
-
-function openExamDossier(id){
- const d=getActiveData();
- const ex=d.exams.find(x=>x.id===id);
- if(!ex)return;
- openModal('PRÜFUNG · '+esc(ex.title),`
-  <div class="kv"><span>Fach</span><strong>${esc(subjName(ex.subject))}</strong></div>
-  <div class="kv"><span>Datum</span><span class="mono">${esc(ex.date||'—')}</span></div>
-  <div class="kv"><span>Status</span><span>${statusBadge(ex.status)}</span></div>
-  <div class="kv"><span>Note</span><strong class="mono">${esc(ex.grade||'—')}</strong></div>
-  <div class="detailbox">${esc(ex.notes||'Keine Notizen.')}</div>
- `,{
-  subColor:subjColor(ex.subject),
-  hideSave:true,
-  cancelText:'Schließen',
-  extraButtons:[{label:'Bearbeiten',cls:'btn primary',onClick:()=>{closeModal();openExamModal(ex.id);}}]
- });
-}
-
-/* =====================================================================
-   BERICHTE, ARCHIV & PDF-EXPORT
-   ===================================================================== */
-function renderReports(c){
- const d=getActiveData();
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">AUSWERTUNG & EXPORT</div><h1>Berichte &amp; Auswertung</h1><div class="sub">Gesamtübersicht und PDF-Export für dein aktuelles Profil.</div></div>
-   <div class="actions"><button type="button" class="kbd-item btn primary" data-action="openPdfReport">⇩ PDF-Bericht öffnen</button></div>
-  </div>
-  <div class="grid stats">
-   <div class="card stat"><div class="label">Fächer</div><div class="num">${d.subjects.length}</div></div>
-   <div class="card stat"><div class="label">Stundenplan-Einträge</div><div class="num">${d.timetable.length}</div></div>
-   <div class="card stat"><div class="label">Aufgaben gesamt</div><div class="num">${d.tasks.length}</div></div>
-   <div class="card stat"><div class="label">Prüfungen</div><div class="num">${d.exams.length}</div></div>
-  </div>
- `;
-}
-
-function buildReportHtml(){
- const d=getActiveData();
- const p=getPrefs();
- return `
-  <div class="pdf-head"><div><h1>NORTHSTAR COMMAND · BERICHT</h1><small>${esc(getProfile().name)} · ${esc(p.schoolClass||'5 WFOSWI 11.1')}</small></div><small>${new Date().toLocaleDateString('de-DE')}</small></div>
-  <div class="pdf-block"><h2>Fächer (${d.subjects.length})</h2>${d.subjects.map(s=>`<div class="pdf-row"><b>${esc(s.name)}</b> · Raum ${esc(s.room||'—')} · ${esc(s.teacher||'—')} · ${esc(s.schedule||'—')}</div>`).join('')||'<div class="pdf-row">Keine Fächer.</div>'}</div>
-  <div class="pdf-block"><h2>Aufgaben (${d.tasks.filter(t=>!t.archived).length})</h2>${d.tasks.filter(t=>!t.archived).map(t=>`<div class="pdf-row">${t.done?'[x]':'[ ]'} <b>${esc(t.title)}</b> (${esc(subjName(t.subject))}, Fällig: ${esc(t.due||'—')})</div>`).join('')||'<div class="pdf-row">Keine Aufgaben.</div>'}</div>
-  <div class="pdf-block"><h2>Prüfungen (${d.exams.length})</h2>${d.exams.map(ex=>`<div class="pdf-row"><b>${esc(ex.title)}</b> (${esc(subjName(ex.subject))}) · ${esc(ex.date||'—')} · Note: ${esc(ex.grade||'—')}</div>`).join('')||'<div class="pdf-row">Keine Prüfungen.</div>'}</div>
- `;
-}
-
-function renderArchive(c){
- const d=getActiveData();
- const archTasks=d.tasks.filter(t=>t.archived);
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">ARCHIVIERTE EINTRÄGE</div><h1>Archiv</h1><div class="sub">Archivierte Aufgaben wiederherstellen oder dauerhaft entfernen.</div></div>
-  </div>
-  <div class="card section">
-   ${archTasks.length?archTasks.map(t=>`
-    <div class="rowitem">
-     <div><div class="itemtitle">${esc(t.title)}</div><div class="itemmeta">${esc(subjName(t.subject))} · ${esc(t.due||'—')}</div></div>
-     <div style="display:flex;gap:6px">
-      <button type="button" class="btn sm" data-restoretask="${esc(t.id)}">Wiederherstellen</button>
-      <button type="button" class="btn sm danger" data-deltask="${esc(t.id)}">Löschen</button>
+   `;
+  }else if(state.page==='subjects'){
+   box.innerHTML=`
+    <div class="pagehead"><h1>Fächer</h1></div>
+    <div class="grid two">
+     ${state.subjects.map(s=>`<div class="card section"><strong>${esc(s.name)}</strong><div class="itemmeta">Raum ${esc(s.room)} · ${esc(s.teacher)}</div></div>`).join('')}
+    </div>
+   `;
+  }else if(state.page==='exams'){
+   box.innerHTML=`
+    <div class="pagehead"><h1>Prüfungen</h1></div>
+    <div class="card section">${state.exams.map(e=>`<div class="rowitem"><div><div class="itemtitle">${esc(e.title)}</div><div class="itemmeta">${esc(e.subject)} · ${esc(e.date)}</div></div><span class="badge">${esc(e.status)}</span></div>`).join('')}</div>
+   `;
+  }else{
+   box.innerHTML=`
+    <div class="pagehead"><h1>Einstellungen</h1></div>
+    <div class="card section">
+     <div class="actions">
+      <button type="button" class="btn" id="btnOpenPhone">iPhone öffnen</button>
+      <button type="button" class="btn" id="btnOpenJane">Mind Palace (Jane) öffnen</button>
+      <button type="button" class="btn ghost" id="btnReset">Daten zurücksetzen</button>
      </div>
     </div>
-   `).join(''):'<div class="empty">Keine archivierten Aufgaben.</div>'}
-  </div>
- `;
-}
-
-function openPdfView(title,innerHtml){
- const ov=document.getElementById('pdfOverlay');
- const sh=document.getElementById('pdfSheet');
- if(!ov||!sh)return;
- sh.innerHTML=innerHtml;
- ov.dataset.pdfTitle=title||'NORTHSTAR-Bericht';
- ov.classList.add('show');
-}
-function closePdfView(){
- const ov=document.getElementById('pdfOverlay');
- if(ov)ov.classList.remove('show');
-}
-function downloadPdfFile(title,htmlBody){
- const safeTitle=(title||'NORTHSTAR-Bericht').replace(/[^a-zA-Z0-9_-]+/g,'_');
- const textLines=htmlBody.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
- const escPdf=s=>String(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').slice(0,95);
- const stream='BT /F1 11 Tf 40 780 Td ('+escPdf(title)+') Tj 0 -22 Td ('+escPdf(textLines)+') Tj ET';
- const pdf='%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n4 0 obj << /Length '+stream.length+' >> stream\n'+stream+'\nendstream endobj\n5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000340 00000 n \ntrailer << /Size 6 /Root 1 0 R >>\nstartxref\n410\n%%EOF';
- const blob=new Blob([pdf],{type:'application/pdf'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;a.download=safeTitle+'.pdf';
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1500);
-}
-
-/* =====================================================================
-   EINSTELLUNGEN
-   ===================================================================== */
-function renderSettings(c){
- const p=getPrefs();
- c.innerHTML=`
-  <div class="pagehead">
-   <div><div class="eyebrow">KONFIGURATION</div><h1>Einstellungen</h1><div class="sub">Profile, Design, Kreuz-Maus (iPad) und Geheim-Codes.</div></div>
-  </div>
-  <div class="ios-settings">
-   <div class="ios-sidebar">
-    <button type="button" class="ios-tab ${settingsTab==='appearance'?'active':''}" data-stab="appearance"><span style="display:flex;align-items:center;gap:8px"><span class="ios-ico">🎨</span>Design &amp; Schrift</span></button>
-    <button type="button" class="ios-tab ${settingsTab==='mouse'?'active':''}" data-stab="mouse"><span style="display:flex;align-items:center;gap:8px"><span class="ios-ico">✚</span>Kreuz-Maus (iPad)</span></button>
-    <button type="button" class="ios-tab ${settingsTab==='profiles'?'active':''}" data-stab="profiles"><span style="display:flex;align-items:center;gap:8px"><span class="ios-ico">👤</span>Profile &amp; Daten</span></button>
-   </div>
-   <div class="ios-pane" id="settingsPane"></div>
-  </div>
- `;
- renderSettingsPane(c.querySelector('#settingsPane'));
-}
-
-function renderSettingsPane(pane){
- const p=getPrefs();
- if(settingsTab==='appearance'){
-  pane.innerHTML=`
-   <div class="card section">
-    <div class="sectionhead"><h2>Farb-Themes</h2></div>
-    <div class="presetgrid">
-     ${Object.keys(THEMES).map(k=>`<button type="button" class="presetbtn ${p.theme===k?'active':''}" data-settheme="${k}"><strong>${esc(THEMES[k].label)}</strong><div class="swatchrow"><span class="swatch" style="background:${THEMES[k].bg}"></span><span class="swatch" style="background:${THEMES[k].panel}"></span><span class="swatch" style="background:${THEMES[k].accent}"></span></div></button>`).join('')}
-    </div>
-    <div class="formgrid">
-     <div class="field"><label>Schriftart</label><select id="s_font">${Object.keys(FONTS).map(k=>`<option value="${k}" ${p.fontFamily===k?'selected':''}>${esc(FONTS[k].label)}</option>`).join('')}</select></div>
-     <div class="field"><label>Schriftgröße (${p.fontSize||14}px)</label><input type="range" min="12" max="20" id="s_fsize" value="${p.fontSize||14}"></div>
-     <div class="field"><label>Navigation</label><select id="s_nav"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Dock unten</option></select></div>
-     <div class="field"><label>Klasse / Gruppe</label><input id="s_class" value="${esc(p.schoolClass||'5 WFOSWI 11.1')}"></div>
-    </div>
-    <label class="checkrow"><input type="checkbox" id="s_glow" ${p.glow?'checked':''}> Sanfter Akzent-Schein</label>
-    <label class="checkrow"><input type="checkbox" id="s_confetti" ${p.confetti?'checked':''}> Konfetti beim Erledigen</label>
-    <button type="button" class="btn primary" data-action="saveAppearance">Einstellungen speichern</button>
-   </div>
-  `;
- }else if(settingsTab==='mouse'){
-  pane.innerHTML=`
-   <div class="card section">
-    <div class="sectionhead"><h2>Kreuz-Maus (´-Modus auf dem iPad)</h2></div>
-    <div class="notice">Mit <b>´</b> ein-/ausschalten · <b>↑↓←→</b> flüssig gleiten · <b>Enter</b> klicken · <b>^</b> schließen.</div>
-    <div class="formgrid">
-     <div class="field"><label>Geschwindigkeit (${p.mouseSpeed||780} px/s)</label><input type="range" min="350" max="1500" step="50" id="m_spd" value="${p.mouseSpeed||780}"></div>
-     <div class="field"><label>Fadenkreuz-Stil</label><select id="m_sty"><option value="crosshair" ${p.cursorStyle==='crosshair'?'selected':''}>Fadenkreuz</option><option value="fine" ${p.cursorStyle==='fine'?'selected':''}>Fein</option><option value="dot" ${p.cursorStyle==='dot'?'selected':''}>Punkt-Ring</option></select></div>
-    </div>
-    <button type="button" class="btn primary" data-action="saveMouse">Maus-Einstellungen speichern</button>
-   </div>
-  `;
- }else{
-  pane.innerHTML=`
-   <div class="card section">
-    <div class="sectionhead"><h2>Profile &amp; Daten</h2></div>
-    <div class="profilebar">
-     ${['p1','p2'].map(pid=>{
-      const pr=db.profiles[pid];
-      return `<button type="button" class="profilecard ${db.activeProfile===pid?'active':''}" data-swprof="${pid}"><strong>${esc(pr.name)}</strong><span style="font-size:12px;color:var(--muted)">${esc(pr.role)}</span></button>`;
-     }).join('')}
-    </div>
-    <div class="actions">
-     <button type="button" class="btn" data-action="loadSchool">Schul-Daten (5 WFOSWI 11.1) laden</button>
-     <button type="button" class="btn danger" data-action="resetAll">Alles zurücksetzen</button>
-    </div>
-   </div>
-  `;
+   `;
+  }
+ }catch(err){
+  box.innerHTML=`<div class="card section"><strong>Render-Fehler:</strong> ${esc(err.message)}</div>`;
  }
 }
-
-/* =====================================================================
-   ZENTRALE EVENT-DELEGATION FÜR #content
-   ===================================================================== */
-const PAGE_INFOS={
- dashboard:['LEITSTELLE','Die Leitstelle zeigt dir deinen aktuellen Unterricht, offene Aufgaben, Prüfungen und den durchschnittlichen Lernstand.'],
- timetable:['STUNDENPLAN (UNTIS)','Jedes Fach hat seine feste Farbe. Klicke auf eine belegte Stunde zum Ändern oder auf „+“ für einen neuen Eintrag.'],
- worldmap:['3D-LÄNDERKUGEL','Jedes Fach ist fest einem Land auf der Weltkugel zugeordnet. Die Kugel ist blickdicht mit klaren Kontinenten und Ländermarkern gezeichnet.'],
- calendar:['KALENDER','Hier siehst du Fälligkeiten von Aufgaben, Prüfungstermine und Protokolldaten in einer Monatsübersicht.'],
- subjects:['FACHAKTEN','Jede Fachakte bündelt Raum, Lehrkraft, Aufgaben, Protokolle, Lerneinheiten und Prüfungen zu deinem Fach.'],
- lessons:['UNTERRICHTSPROTOKOLL','Halte hier Unterrichtsinhalte und Hausaufgaben fest. Ein Klick öffnet das vollständige Protokoll.'],
- tasks:['AUFGABENVERWALTUNG','Hake erledigte Aufgaben direkt ab oder klicke auf den Titel für Details und Bearbeitung.'],
- learning:['LERNLABOR','Erfasse Themen, Lernmethode und deinen geschätzten Beherrschungsgrad in Prozent.'],
- exams:['PRÜFUNGSÜBERSICHT','Behalte anstehende Klassenarbeiten, Tests und Ergebnisse übersichtlich im Blick.']
-};
 
 document.getElementById('content').addEventListener('click',e=>{
- const d=getActiveData();
- const p=getPrefs();
-
- const infoBtn=e.target.closest('[data-info]');
- if(infoBtn){
-  const key=infoBtn.getAttribute('data-info');
-  const pair=PAGE_INFOS[key];
-  if(pair)showPageInfo(pair[0],pair[1]);
-  return;
- }
-
  const goEl=e.target.closest('[data-go]');
- if(goEl){go(goEl.getAttribute('data-go'));return;}
-
- const actEl=e.target.closest('[data-action]');
- if(actEl){
-  const act=actEl.getAttribute('data-action');
-  if(act==='newTask')openTaskModal();
-  else if(act==='newSlot')openSlotModal();
-  else if(act==='newSubject')openSubjectModal();
-  else if(act==='newLesson')openLessonModal();
-  else if(act==='newLearning')openLearningModal();
-  else if(act==='newExam')openExamModal();
-  else if(act==='openPdfReport')openPdfView('NORTHSTAR · Gesamtbericht',buildReportHtml());
-  else if(act==='clearSubFilter'){selectedSubjectFilter='';render();}
-  else if(act==='saveAppearance'){
-   p.fontFamily=document.getElementById('s_font').value;
-   p.fontSize=parseInt(document.getElementById('s_fsize').value,10)||14;
-   p.navMode=document.getElementById('s_nav').value;
-   p.schoolClass=document.getElementById('s_class').value.trim()||'5 WFOSWI 11.1';
-   p.glow=document.getElementById('s_glow').checked;
-   p.confetti=document.getElementById('s_confetti').checked;
-   save(db);render();
-  }else if(act==='saveMouse'){
-   p.mouseSpeed=parseInt(document.getElementById('m_spd').value,10)||780;
-   p.cursorStyle=document.getElementById('m_sty').value;
-   save(db);syncCrosshairStyle();render();
-  }else if(act==='loadSchool'){
-   db.profiles[db.activeProfile].data=buildSchoolPreset();
-   save(db);render();
-  }else if(act==='resetAll'){
-   db=makeDefaultData();save(db);render();
-  }
+ if(goEl){go(goEl.dataset.go);return;}
+ const tEl=e.target.closest('[data-toggle]');
+ if(tEl){
+  const t=state.tasks.find(x=>x.id===tEl.dataset.toggle);
+  if(t){t.done=!t.done;saveState();render();}
   return;
  }
-
- const openSub=e.target.closest('[data-opensub]');
- if(openSub){openSubjectDossier(openSub.getAttribute('data-opensub'));return;}
-
- const openTask=e.target.closest('[data-opentask]');
- if(openTask){openTaskDossier(openTask.getAttribute('data-opentask'));return;}
-
- const openExam=e.target.closest('[data-openexam]');
- if(openExam){openExamDossier(openExam.getAttribute('data-openexam'));return;}
-
- const openLesson=e.target.closest('[data-openlesson]');
- if(openLesson){openLessonDossier(openLesson.getAttribute('data-openlesson'));return;}
-
- const editSlot=e.target.closest('[data-editslot]');
- if(editSlot){openSlotModal(editSlot.getAttribute('data-editslot'));return;}
-
- const newSlot=e.target.closest('[data-newslot]');
- if(newSlot){
-  const [day,period]=newSlot.getAttribute('data-newslot').split('|');
-  openSlotModal(null,{day,period});
-  return;
- }
-
- const spinBtn=e.target.closest('[data-globe-spin]');
- if(spinBtn){
-  globeYaw+=parseFloat(spinBtn.getAttribute('data-globe-spin'))||0;
-  render();
-  return;
- }
-
- const pickGlobe=e.target.closest('[data-pickglobe]');
- if(pickGlobe){
-  selectedGlobeSubjectId=pickGlobe.getAttribute('data-pickglobe');
-  render();
-  return;
- }
-
- const calNav=e.target.closest('[data-calnav]');
- if(calNav){
-  calMonth+=parseInt(calNav.getAttribute('data-calnav'),10)||0;
-  if(calMonth<0){calMonth=11;calYear--;}
-  else if(calMonth>11){calMonth=0;calYear++;}
-  render();
-  return;
- }
-
- const evEl=e.target.closest('[data-evkind]');
- if(evEl){
-  const kind=evEl.getAttribute('data-evkind');
-  const id=evEl.getAttribute('data-evid');
-  if(kind==='task')openTaskDossier(id);
-  else if(kind==='exam')openExamDossier(id);
-  else if(kind==='lesson')openLessonDossier(id);
-  return;
- }
-
- const calDay=e.target.closest('[data-caldate]');
- if(calDay){
-  const ds=calDay.getAttribute('data-caldate');
-  if(ds)openTaskModal(null,{due:ds});
-  return;
- }
-
- const tfBtn=e.target.closest('[data-tf]');
- if(tfBtn){taskFilter=tfBtn.getAttribute('data-tf');render();return;}
-
- const archBtn=e.target.closest('[data-archtask]');
- if(archBtn){
-  const item=d.tasks.find(x=>x.id===archBtn.getAttribute('data-archtask'));
-  if(item){item.archived=true;save(db);render();}
-  return;
- }
-
- const restoreBtn=e.target.closest('[data-restoretask]');
- if(restoreBtn){
-  const item=d.tasks.find(x=>x.id===restoreBtn.getAttribute('data-restoretask'));
-  if(item){item.archived=false;save(db);render();}
-  return;
- }
-
- const delBtn=e.target.closest('[data-deltask]');
- if(delBtn){
-  d.tasks=d.tasks.filter(x=>x.id!==delBtn.getAttribute('data-deltask'));
-  save(db);render();
-  return;
- }
-
- const editLrn=e.target.closest('[data-editlrn]');
- if(editLrn){openLearningModal(editLrn.getAttribute('data-editlrn'));return;}
-
- const sTab=e.target.closest('[data-stab]');
- if(sTab){settingsTab=sTab.getAttribute('data-stab');render();return;}
-
- const setTheme=e.target.closest('[data-settheme]');
- if(setTheme){
-  p.theme=setTheme.getAttribute('data-settheme');
-  save(db);
-  render();
-  return;
- }
-
- const swProf=e.target.closest('[data-swprof]');
- if(swProf){
-  db.activeProfile=swProf.getAttribute('data-swprof');
-  save(db);
-  render();
-  return;
- }
-});
-
-document.getElementById('content').addEventListener('change',e=>{
- const cb=e.target.closest('[data-toggledone]');
- if(cb){
-  const d=getActiveData();
-  const item=d.tasks.find(x=>x.id===cb.getAttribute('data-toggledone'));
-  if(!item)return;
-  item.done=cb.checked;
-  item.status=cb.checked?'Erledigt':'Offen';
-  save(db);
-  if(cb.checked)confetti();
-  render();
- }
-});
-
-/* =====================================================================
-   MODAL & SUCHLEISTE ("phone" & "Jane")
-   ===================================================================== */
-function openModal(title,html,opts={}){
- modalAction=opts.onSave||null;
- const mb=document.getElementById('modalback');
- const box=document.getElementById('modalBox');
- document.getElementById('modalTitle').innerHTML=title;
- document.getElementById('modalBody').innerHTML=html;
- const foot=document.getElementById('modalFoot');
- const cancelBtn=document.getElementById('cancelModal');
- const saveBtn=document.getElementById('saveModal');
- cancelBtn.textContent=opts.cancelText||'Abbrechen';
- saveBtn.textContent=opts.saveText||'Eintrag speichern';
- saveBtn.classList.toggle('hidden',!!opts.hideSave);
- box.classList.toggle('thin-sub-frame',!!opts.subColor);
- if(opts.subColor)box.style.setProperty('--sub-color',opts.subColor);
- else box.style.removeProperty('--sub-color');
-
- Array.from(foot.querySelectorAll('[data-extra]')).forEach(x=>x.remove());
- if(Array.isArray(opts.extraButtons)){
-  opts.extraButtons.forEach(eb=>{
-   const b=document.createElement('button');
-   b.type='button';
-   b.className=eb.cls||'btn';
-   b.setAttribute('data-extra','1');
-   b.textContent=eb.label;
-   b.addEventListener('click',eb.onClick);
-   foot.insertBefore(b,saveBtn);
+ if(e.target.closest('#btnNewTask')){
+  openModal('Neue Aufgabe',`
+   <div class="field"><label>Titel</label><input id="mTitle" placeholder="z. B. Hausaufgabe INF"></div>
+   <div class="field"><label>Fach</label><input id="mSubj" value="INF"></div>
+   <div class="field"><label>Fällig</label><input type="date" id="mDue" value="2026-12-23"></div>
+  `,()=>{
+   const title=document.getElementById('mTitle').value.trim();
+   if(!title)return;
+   state.tasks.unshift({id:'T'+Date.now(),title,subject:document.getElementById('mSubj').value.trim()||'MAT',due:document.getElementById('mDue').value,prio:'Mittel',done:false});
+   saveState();render();
   });
  }
- mb.classList.add('show');
+ if(e.target.closest('#openPhoneBanner')||e.target.closest('#btnOpenPhone'))openPhone();
+ if(e.target.closest('#btnOpenJane'))openJane();
+ if(e.target.closest('#btnReset')){localStorage.removeItem(KEY);state=loadState();render();}
+});
+
+document.querySelectorAll('#mainNav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+
+function openModal(title,html,onSave){
+ modalSave=onSave||null;
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalBody').innerHTML=html;
+ document.getElementById('modalback').classList.add('show');
 }
-function closeModal(){
- modalAction=null;
- document.getElementById('modalback').classList.remove('show');
+function closeModal(){document.getElementById('modalback').classList.remove('show');modalSave=null;}
+document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('cancelModal').onclick=closeModal;
+document.getElementById('saveModal').onclick=()=>{if(modalSave)modalSave();closeModal();};
+
+/* IPHONE */
+function openPhone(){phoneApp='home';document.getElementById('phoneOverlay').classList.add('show');renderPhone();}
+function closePhone(){document.getElementById('phoneOverlay').classList.remove('show');}
+document.getElementById('iphoneCloseBtn').onclick=closePhone;
+document.getElementById('iphoneHomeBtn').onclick=()=>{phoneApp='home';renderPhone();};
+document.querySelectorAll('#phoneOverlay [data-papp]').forEach(b=>b.addEventListener('click',()=>{phoneApp=b.dataset.papp;renderPhone();}));
+
+function renderPhone(){
+ const scr=document.getElementById('iphoneScreen');
+ const body=document.getElementById('iphoneBody');
+ const p=state.phone;
+ if(p.customPhoto){
+  scr.style.backgroundImage=`url("${p.customPhoto}")`;
+  scr.classList.add('has-photo');
+ }else{
+  scr.style.backgroundImage='';
+  scr.classList.remove('has-photo');
+ }
+ const openTasks=state.tasks.filter(t=>!t.done).length;
+ if(phoneApp==='home'){
+  body.innerHTML=`
+   <div style="text-align:center;padding:6px 0">
+    <div style="font-size:42px;font-weight:800;line-height:1">${esc(new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}</div>
+    <div style="font-size:12px;opacity:.9">Freitag, 18. Dezember</div>
+   </div>
+   <div class="iphone-widgets">
+    <div class="iphone-widget"><strong>Aufgaben</strong><div style="font-size:22px;font-weight:800">${openTasks}</div><div style="opacity:.8">offen</div></div>
+    <div class="iphone-widget"><strong>Fokus</strong><div style="font-size:22px;font-weight:800">${Math.floor(state.timer.sec/60)}m</div><div style="opacity:.8">Timer</div></div>
+   </div>
+   <div class="iphone-appgrid">
+    <button type="button" class="iphone-appbtn" data-papp="google"><span class="iphone-appicon" style="background:#4285f4">🔍</span><span>Google</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="wall"><span class="iphone-appicon" style="background:#8b5cf6">🖼</span><span>Bild</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="notes"><span class="iphone-appicon" style="background:#f59e0b">📝</span><span>Notizen</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="jane"><span class="iphone-appicon" style="background:#991b1b">🗝</span><span>Jane</span></button>
+   </div>
+  `;
+ }else if(phoneApp==='google'){
+  body.innerHTML=`
+   <div class="iphone-panel">
+    <strong>Echtes Google</strong>
+    <input id="gQuery" placeholder="Auf Google suchen…" style="color:#0f172a;background:#fff">
+    <button type="button" class="jane-btn" id="gGo">In Google öffnen</button>
+   </div>
+  `;
+  setTimeout(()=>{
+   const btn=document.getElementById('gGo');
+   if(btn)btn.onclick=()=>{
+    const q=encodeURIComponent(document.getElementById('gQuery').value.trim()||'Homburg');
+    window.open('https://www.google.com/search?q='+q,'_blank','noopener');
+   };
+  },0);
+ }else if(phoneApp==='wall'){
+  body.innerHTML=`
+   <div class="iphone-panel">
+    <strong>Hintergrundbild (iPhone)</strong>
+    <input type="file" id="wallFile" accept="image/*">
+    <button type="button" class="jane-btn" id="wallClear">Standard-Hintergrund</button>
+   </div>
+  `;
+  setTimeout(()=>{
+   const inp=document.getElementById('wallFile');
+   if(inp)inp.onchange=()=>{
+    const f=inp.files&&inp.files[0];
+    if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{p.customPhoto=r.result;saveState();renderPhone();};
+    r.readAsDataURL(f);
+   };
+   const clr=document.getElementById('wallClear');
+   if(clr)clr.onclick=()=>{p.customPhoto='';saveState();renderPhone();};
+  },0);
+ }else if(phoneApp==='notes'){
+  body.innerHTML=`
+   <div class="iphone-panel">
+    <strong>Notizen</strong>
+    <input id="pnInp" placeholder="Neue Notiz…" style="color:#0f172a;background:#fff">
+    <button type="button" class="jane-btn" id="pnAdd">+</button>
+    ${p.notes.map(n=>`<div style="padding:6px;border-radius:8px;background:rgba(255,255,255,.08)">${esc(n.body)}</div>`).join('')}
+   </div>
+  `;
+  setTimeout(()=>{
+   const b=document.getElementById('pnAdd');
+   if(b)b.onclick=()=>{
+    const v=document.getElementById('pnInp').value.trim();
+    if(!v)return;
+    p.notes.unshift({id:'PN'+Date.now(),title:'Notiz',body:v});
+    saveState();renderPhone();
+   };
+  },0);
+ }else if(phoneApp==='jane'){
+  closePhone();openJane();
+ }
+ body.querySelectorAll('[data-papp]').forEach(b=>b.addEventListener('click',()=>{phoneApp=b.dataset.papp;renderPhone();}));
 }
 
-document.getElementById('closeModal').addEventListener('click',closeModal);
-document.getElementById('cancelModal').addEventListener('click',closeModal);
-document.getElementById('saveModal').addEventListener('click',()=>{if(modalAction)modalAction();closeModal();});
-document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal();});
-
-document.querySelectorAll('.nav button[data-page],.nav button[data-action]').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  const act=btn.getAttribute('data-action');
-  if(act==='openOrigNotes'){openOrigNotes();return;}
-  go(btn.getAttribute('data-page'));
+/* MIND PALACE */
+function openJane(){document.getElementById('janeOverlay').classList.add('show');renderJane();}
+function closeJane(){document.getElementById('janeOverlay').classList.remove('show');}
+document.getElementById('janeExitBtn').onclick=closeJane;
+function renderJane(){
+ document.getElementById('janeBody').innerHTML=`
+  <div class="jane-grid">
+   <div class="jane-card">
+    <strong>Red Threads</strong>
+    <div style="display:flex;gap:6px"><input class="jane-input" id="jInp" placeholder="Neuer Eintrag…"><button class="jane-btn" id="jAdd">+</button></div>
+    ${state.secret.notes.map(n=>`<div class="jane-item"><span>${esc(n.text)}</span><button class="jane-btn" data-jdel="${esc(n.id)}">✕</button></div>`).join('')}
+   </div>
+  </div>
+ `;
+ document.getElementById('jAdd').onclick=()=>{
+  const v=document.getElementById('jInp').value.trim();
+  if(!v)return;
+  state.secret.notes.unshift({id:'N'+Date.now(),text:v});saveState();renderJane();
+ };
+ document.querySelectorAll('[data-jdel]').forEach(b=>b.onclick=()=>{
+  state.secret.notes=state.secret.notes.filter(x=>x.id!==b.dataset.jdel);saveState();renderJane();
  });
-});
-document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-document.getElementById('quickStyleBtn').addEventListener('click',()=>{settingsTab='appearance';go('settings');});
-document.getElementById('timerBtn').addEventListener('click',()=>{db.timer.running=!db.timer.running;save(db);updateTimerUI();});
+}
 
-document.getElementById('janeExitBtn').addEventListener('click',closeJaneMode);
-document.getElementById('janePdfBtn').addEventListener('click',()=>{
- const sec=getSecret();
- const html=`<div class="pdf-head"><h1>MIND PALACE · AKTE</h1><small>${new Date().toLocaleDateString('de-DE')}</small></div><div class="pdf-block"><h2>Red Threads</h2>${sec.notes.map(n=>`<div class="pdf-row">${esc(n.text)}</div>`).join('')||'<div class="pdf-row">Leer</div>'}</div><div class="pdf-block"><h2>Links</h2>${sec.links.map(l=>`<div class="pdf-row"><b>${esc(l.title)}</b>: ${esc(l.url)}</div>`).join('')||'<div class="pdf-row">Leer</div>'}</div><div class="pdf-block"><h2>Hinweise</h2>${sec.clues.map(c=>`<div class="pdf-row">${esc(c.text)}</div>`).join('')||'<div class="pdf-row">Leer</div>'}</div>`;
- openPdfView('Mind-Palace-Akte',html);
-});
-
-document.getElementById('iphoneHomeBtn').addEventListener('click',()=>{phoneApp='home';renderPhoneOverlay();});
-document.getElementById('iphoneCloseBtn').addEventListener('click',closePhoneOverlay);
-document.getElementById('phoneOverlay').addEventListener('click',e=>{if(e.target.id==='phoneOverlay')closePhoneOverlay();});
-
-document.getElementById('pdfCloseBtn').addEventListener('click',closePdfView);
-document.getElementById('pdfPrintBtn').addEventListener('click',()=>window.print());
-document.getElementById('pdfDirectDownloadBtn').addEventListener('click',()=>{
- const ov=document.getElementById('pdfOverlay');
- const sh=document.getElementById('pdfSheet');
- downloadPdfFile(ov.dataset.pdfTitle||'NORTHSTAR-Bericht',sh.innerHTML);
-});
-
+/* SUCHE */
 const gs=document.getElementById('globalSearch');
 const gsp=document.getElementById('globalSearchPop');
 gs.addEventListener('input',()=>{
- const raw=(gs.value||'').trim();
- const low=raw.toLowerCase();
- const secretPass=(getPrefs().janePass||'Jane').trim().toLowerCase();
-
- if(low==='phone'){
-  gsp.classList.remove('show');
-  openPhoneOverlay();
-  return;
- }
- if(low===secretPass){
-  gsp.classList.remove('show');
-  openJaneMode();
-  return;
- }
- if(!low){
-  gsp.classList.remove('show');
-  return;
- }
-
- const d=getActiveData();
- const hits=[];
- d.subjects.forEach(s=>{if(s.name.toLowerCase().includes(low)||(s.teacher||'').toLowerCase().includes(low))hits.push({label:'Fach: '+s.name,fn:()=>openSubjectDossier(s.id)});});
- d.tasks.filter(t=>!t.archived).forEach(t=>{if(t.title.toLowerCase().includes(low))hits.push({label:'Aufgabe: '+t.title,fn:()=>openTaskDossier(t.id)});});
- d.exams.forEach(ex=>{if(ex.title.toLowerCase().includes(low))hits.push({label:'Prüfung: '+ex.title,fn:()=>openExamDossier(ex.id)});});
-
- if(!hits.length){gsp.classList.remove('show');return;}
- gsp.innerHTML=hits.slice(0,8).map((h,i)=>`<div class="searchhit" data-shidx="${i}">${esc(h.label)}</div>`).join('');
- gsp.classList.add('show');
- gsp.querySelectorAll('[data-shidx]').forEach(el=>{
-  el.addEventListener('click',()=>{
-   const idx=parseInt(el.getAttribute('data-shidx'),10);
-   gsp.classList.remove('show');
-   gs.value='';
-   if(hits[idx])hits[idx].fn();
-  });
- });
-});
-document.addEventListener('click',e=>{
- if(!e.target.closest('.topsearchwrap'))gsp.classList.remove('show');
+ const q=gs.value.trim().toLowerCase();
+ if(q==='phone'){gs.value='';gsp.classList.remove('show');openPhone();return;}
+ if(q==='jane'){gs.value='';gsp.classList.remove('show');openJane();return;}
+ gsp.classList.remove('show');
 });
 
-setInterval(tick,1000);
-tick();
-go(page);
+/* KREUZ-MAUS */
+let vMouse=false,vx=window.innerWidth/2,vy=window.innerHeight/2;
+const held={ArrowUp:0,ArrowDown:0,ArrowLeft:0,ArrowRight:0};
+function drawCursor(){
+ const ch=document.getElementById('vCrosshair');
+ ch.style.transform=`translate3d(${Math.round(vx)}px,${Math.round(vy)}px,0)`;
+ ch.classList.toggle('show',vMouse);
+ document.getElementById('vMousePill').classList.toggle('active',vMouse);
+}
+document.addEventListener('keydown',e=>{
+ const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
+ if(e.key==='´'&&!typing){e.preventDefault();vMouse=!vMouse;drawCursor();return;}
+ if(vMouse&&e.key in held){e.preventDefault();held[e.key]=1;return;}
+ if(vMouse&&e.key==='Enter'){
+  e.preventDefault();
+  const el=document.elementFromPoint(vx,vy);
+  if(el)el.click();
+ }
+});
+document.addEventListener('keyup',e=>{if(e.key in held)held[e.key]=0;});
+setInterval(()=>{
+ if(!vMouse)return;
+ vx=Math.max(4,Math.min(window.innerWidth-4,vx+(held.ArrowRight-held.ArrowLeft)*9));
+ vy=Math.max(4,Math.min(window.innerHeight-4,vy+(held.ArrowDown-held.ArrowUp)*9));
+ drawCursor();
+},16);
+
+/* UHR & TIMER */
+document.getElementById('timerBtn').onclick=()=>{state.timer.running=!state.timer.running;saveState();};
+setInterval(()=>{
+ const now=new Date();
+ document.getElementById('clock').textContent=now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('iphoneClock').textContent=document.getElementById('clock').textContent;
+ document.getElementById('janeClock').textContent=document.getElementById('clock').textContent;
+ if(state.timer.running&&state.timer.sec>0)state.timer.sec--;
+ const m=String(Math.floor(state.timer.sec/60)).padStart(2,'0');
+ const s=String(state.timer.sec%60).padStart(2,'0');
+ document.getElementById('timerDisplay').textContent=m+':'+s;
+},1000);
+
+go(state.page||'dashboard');
 </script>
 </body>
 </html>
