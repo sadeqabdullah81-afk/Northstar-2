@@ -5,169 +5,307 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101923" id="metaThemeColor">
 <title>NORTHSTAR COMMAND · 5 WFOSWI 11.1</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="NORTHSTAR">
 <style>
 :root{
  --bg:#0b121a;--panel:#111d28;--panel2:#172532;--surface:#0e1822;--input:#0d1821;--hover:#162632;
  --line:#2a3c4b;--text:#e7edf2;--muted:#91a2b1;--accent:#4da3d9;--accent-text:#ffffff;
  --accent-soft:rgba(77,163,217,.16);--green:#57c69a;--amber:#e3b45e;--red:#e47777;
- --shadow:0 10px 26px rgba(0,0,0,.32);--radius:9px;--glow:none;
+ --shadow:0 10px 26px rgba(0,0,0,.32);
+ --font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ --font-size:14px;--font-weight:400;--radius:9px;--glow:none;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(77,163,217,.22);min-width:0}
-html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45;touch-action:manipulation}
+html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-wrap:break-word;touch-action:manipulation}
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%;touch-action:manipulation}
-button{cursor:pointer}
-.app{min-height:100dvh;display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start}
-.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:10px;z-index:15}
+button,[role="button"],.click,.untis-slot,.untis-empty,.cal-day,.globe-chip,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:auto;-webkit-user-select:auto}
+
+.v-mouse-pill{display:none;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:0.75em;font-weight:800}
+.v-mouse-pill.active{display:inline-flex}
+.v-crosshair{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;pointer-events:none;z-index:120;display:none;will-change:transform;filter:drop-shadow(0 0 4px rgba(0,0,0,.95)) drop-shadow(0 0 8px var(--accent))}
+.v-crosshair.show{display:block}
+.v-crosshair .ch-ring{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--accent);background:rgba(77,163,217,.16)}
+.v-crosshair .ch-h{position:absolute;left:2px;right:2px;top:50%;height:2.5px;margin-top:-1.25px;background:var(--accent);border-radius:2px}
+.v-crosshair .ch-v{position:absolute;top:2px;bottom:2px;left:50%;width:2.5px;margin-left:-1.25px;background:var(--accent);border-radius:2px}
+.v-crosshair .ch-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
+
+.app{min-height:100dvh;display:grid;grid-template-columns:minmax(240px,275px) minmax(0,1fr);align-items:start}
+.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 10px 14px;display:flex;flex-direction:column;gap:10px;z-index:15}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--line)}
 .brandmark{width:38px;height:38px;border:1px solid var(--accent);background:var(--panel2);border-radius:var(--radius);display:grid;place-items:center;color:var(--accent);font-weight:800}
-.brand strong{display:block;font-size:.95em;letter-spacing:1.2px;font-weight:800}
-.brand small{display:block;color:var(--muted);font-size:.72em}
-.navlabel{font-size:.72em;color:var(--muted);letter-spacing:1.3px;padding:0 8px;margin:4px 0;font-weight:700}
+.brand strong{display:block;font-size:0.95em;letter-spacing:1.2px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:0.72em}
+.navlabel{font-size:0.72em;color:var(--muted);letter-spacing:1.3px;padding:0 8px;margin:4px 0;font-weight:700}
 .nav{display:grid;gap:3px}
 .nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:8px 10px;border-radius:calc(var(--radius) - 2px);display:flex;gap:9px;align-items:center}
 .nav button:hover{background:var(--hover);color:var(--text)}
-.nav button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:700}
-.cmdbar{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 9px;font-size:.72em;color:var(--muted)}
+.nav button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:700;box-shadow:var(--glow)}
+.nav .ico{width:20px;text-align:center;color:var(--accent);font-size:1.05em}
+.cmdbar{border:1px solid var(--line);background:var(--panel);border-radius:calc(var(--radius) - 2px);padding:8px 9px;font-size:0.72em;color:var(--muted)}
 .cmdbar strong{color:var(--accent);display:block;margin-bottom:2px}
-.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px;color:var(--muted);font-size:.75em}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px;color:var(--muted);font-size:0.75em}
+
 .main{min-height:100dvh;display:flex;flex-direction:column;min-width:0}
-.topbar{min-height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;background:var(--surface);position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.crumb{color:var(--muted);font-size:.8em;font-weight:700}
+.topbar{min-height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:var(--surface);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.crumb{color:var(--muted);font-size:0.8em;letter-spacing:.6px;font-weight:700}
 .topsearchwrap{position:relative;flex:1 1 180px;max-width:300px}
-.topsearch{width:100%;padding:7px 11px;font-size:.85em;background:var(--input);border:1px solid var(--line);border-radius:var(--radius)}
-.searchpop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:25;max-height:300px;overflow:auto;display:none}
+.topsearch{padding:7px 11px;font-size:0.85em;background:var(--input);border-radius:var(--radius)}
+.searchpop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:25;max-height:320px;overflow:auto;display:none}
 .searchpop.show{display:block}
-.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:.85em;cursor:pointer}
+.searchhit{padding:9px 12px;border-bottom:1px solid var(--line);font-size:0.85em;cursor:pointer}
 .searchhit:hover{background:var(--hover)}
-.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8em;flex-wrap:wrap}
-.timerpill{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text);font-family:ui-monospace,monospace}
-.content{padding:18px 20px;max-width:1260px;width:100%;margin:0 auto}
+.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:0.8em;flex-wrap:wrap}
+.live{display:flex;gap:5px;align-items:center;color:var(--green);font-weight:700}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
+.timerpill{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px 10px;color:var(--text);font-family:ui-monospace,monospace}
+.timerpill.running{border-color:var(--accent);color:var(--accent)}
+
+.content{padding:18px 20px;max-width:1280px;width:100%;margin:0 auto}
 .pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.eyebrow{color:var(--accent);font-size:.72em;letter-spacing:1.6px;font-weight:700}
+.eyebrow{color:var(--accent);font-size:0.72em;letter-spacing:1.6px;font-weight:700}
 h1{font-size:1.55em;margin:3px 0;font-weight:800}
-.sub{color:var(--muted);font-size:.88em}
+.sub{color:var(--muted);font-size:0.88em}
 .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.86em;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--accent);background:var(--hover)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700}
 .btn.ghost{background:transparent}
-.btn.sm{padding:5px 9px;font-size:.78em}
+.btn.danger{background:rgba(228,119,119,.16);border-color:var(--red);color:var(--red)}
+.btn.sm{padding:5px 9px;font-size:0.78em}
+
 .grid{display:grid;gap:12px}
 .stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.stat{padding:14px;cursor:pointer}
-.stat:hover{border-color:var(--accent);background:var(--hover)}
-.stat .label{font-size:.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.stat{padding:14px}
+.stat.click:hover{border-color:var(--accent);background:var(--hover)}
+.stat .label{font-size:0.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
 .stat .num{font-size:1.75em;font-weight:800;margin:4px 0 2px}
-.stat .hint{font-size:.78em;color:var(--muted)}
+.stat .hint{font-size:0.78em;color:var(--muted)}
 .two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .section{padding:15px}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:8px;flex-wrap:wrap}
-.sectionhead h2{font-size:.92em;margin:0;font-weight:700}
-.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:8px;background:var(--input);cursor:pointer}
-.rowitem:hover{background:var(--hover)}
-.itemtitle{font-weight:700;font-size:.92em}
-.itemmeta{font-size:.78em;color:var(--muted)}
-.badge{font-size:.7em;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:6px;font-weight:700}
+.sectionhead h2{font-size:0.92em;margin:0;font-weight:700}
+.rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:8px;background:var(--input);flex-wrap:wrap}
+.rowitem.click:hover{background:var(--hover)}
+.itemtitle{font-weight:700;font-size:0.92em}
+.itemmeta{font-size:0.78em;color:var(--muted)}
+.badge{font-size:0.7em;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:6px;font-weight:700}
+.badge.green{color:var(--green);border-color:var(--green);background:rgba(87,198,154,.14)}
 .badge.amber{color:var(--amber);border-color:var(--amber);background:rgba(227,180,94,.16)}
 .badge.red{color:var(--red);border-color:var(--red);background:rgba(228,119,119,.16)}
+.live-period-banner{border:1.5px solid var(--accent);background:var(--panel);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
+.thin-sub-frame{border:1.5px solid var(--sub-color,var(--accent))!important}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{text-align:left;color:var(--muted);font-size:0.72em;padding:9px;border-bottom:1px solid var(--line)}
+td{padding:10px 9px;border-bottom:1px solid var(--line);font-size:0.86em}
+.mono{font-family:ui-monospace,monospace;color:var(--accent);font-size:0.82em}
 .empty{padding:18px;text-align:center;color:var(--muted)}
-.live-banner{border:1.5px solid var(--accent);background:var(--panel);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
+input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;outline:none;min-height:38px}
+input[type="checkbox"]{width:auto;min-height:auto;transform:scale(1.15)}
+textarea{min-height:78px;resize:vertical}
+.field{display:grid;gap:4px;margin-bottom:10px}
+.field label{font-size:0.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 12px}
+.full{grid-column:1/-1}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.detailbox{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:11px;margin-top:6px;white-space:pre-wrap}
+.dossiersec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.minirow{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.checkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--input);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.notice{border:1px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:8px;margin-bottom:12px}
 
-/* KREUZ-MAUS */
-.v-crosshair{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;pointer-events:none;z-index:120;display:none;will-change:transform;filter:drop-shadow(0 0 6px var(--accent))}
-.v-crosshair.show{display:block}
-.v-crosshair .ch-ring{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--accent);background:rgba(77,163,217,.16)}
-.v-crosshair .ch-h{position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:var(--accent)}
-.v-crosshair .ch-v{position:absolute;top:2px;bottom:2px;left:50%;width:2px;margin-left:-1px;background:var(--accent)}
-.v-crosshair .ch-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
-.v-mouse-pill{display:none;padding:4px 9px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:.75em;font-weight:800}
-.v-mouse-pill.active{display:inline-flex}
+/* Untis */
+.untis-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.untis-table{width:100%;border-collapse:collapse;min-width:780px;table-layout:fixed}
+.untis-table th{background:var(--panel2);padding:10px 8px;border:1px solid var(--line);text-align:center}
+.untis-table th.today-col{background:var(--accent-soft);color:var(--accent)}
+.untis-table td.std-col{background:var(--surface);border:1px solid var(--line);padding:8px 6px;width:96px;text-align:center}
+.std-nr{font-weight:800;color:var(--accent);display:block}
+.std-tm{font-size:0.7em;color:var(--muted)}
+.untis-cell{border:1px solid var(--line);padding:4px;height:86px;background:var(--input)}
+.untis-slot{height:100%;width:100%;border-radius:6px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--accent);background:var(--panel2);text-align:left}
+.untis-empty{height:100%;width:100%;border:1px dashed transparent;background:transparent;color:var(--muted);opacity:.55}
+.untis-empty:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
 
-/* ECHTES IPHONE-OVERLAY */
-.phone-overlay{position:fixed;inset:0;z-index:92;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,14,.84);backdrop-filter:blur(14px)}
-.phone-overlay.show{display:flex}
-.iphone-frame{width:min(415px,100%);height:min(820px,92dvh);border-radius:48px;padding:12px;background:#1c1f26;border:3px solid #525968;box-shadow:0 28px 80px rgba(0,0,0,.78);display:flex;flex-direction:column;overflow:hidden}
-.iphone-screen{flex:1;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:linear-gradient(155deg,#1d3557 0%,#2b2d42 48%,#121620 100%) center/cover no-repeat;color:#fff}
-.iphone-screen.has-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,.45));pointer-events:none}
-.iphone-screen > *{position:relative;z-index:1}
-.iphone-island{margin:10px auto 6px;width:124px;height:30px;border-radius:999px;background:#05070a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;color:#94a3b8;flex-shrink:0}
-.iphone-statusbar{display:flex;justify-content:space-between;align-items:center;padding:0 22px 6px;font-size:12px;font-weight:700;flex-shrink:0}
-.iphone-body{flex:1;overflow-y:auto;padding:8px 16px 14px;display:flex;flex-direction:column;gap:11px}
-.iphone-widgets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.iphone-widget{background:rgba(20,28,42,.58);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:11px;font-size:12px}
-.iphone-appgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
-.iphone-appbtn{background:transparent;border:0;padding:2px;display:flex;flex-direction:column;align-items:center;gap:5px;color:inherit;font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.iphone-appicon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 18px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
-.iphone-dock{margin:0 14px 6px;padding:9px 10px;border-radius:26px;background:rgba(255,255,255,.18);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0}
-.iphone-panel{background:rgba(15,23,42,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px;color:#f8fafc;display:grid;gap:9px}
-.iphone-homebar-wrap{padding:6px 0 10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0}
-.iphone-homebar{width:130px;height:5px;border-radius:999px;background:#fff;opacity:.75;border:0}
+/* 3D Globus */
+.globe-layout{display:grid;grid-template-columns:minmax(290px,1.25fr) minmax(250px,1fr);gap:14px;align-items:start}
+.globe-stage{background:var(--panel2);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.globe-canvas{width:100%;max-width:460px;aspect-ratio:1/1;border-radius:50%;cursor:grab;touch-action:none;display:block;background:#091726}
+.globe-chip-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+.globe-chip{border:1.5px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 10px;text-align:left;display:grid;gap:2px}
+.globe-chip.selected{border-color:var(--accent);background:var(--hover)}
 
-/* MIND PALACE */
-.jane-overlay{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:linear-gradient(160deg,#0f0d0c 0%,#151210 55%,#0c0b0a 100%);color:#ece6dc;overflow-y:auto}
-.jane-overlay.show{display:flex}
-.jane-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(15,13,12,.92);border-bottom:1px solid rgba(212,175,110,.22)}
-.jane-exit,.jane-btn{border:1px solid rgba(212,175,110,.45);background:rgba(212,175,110,.14);color:#f3dfb8;padding:7px 12px;border-radius:7px;font-weight:700;font-size:.82em}
-.jane-body{max-width:1160px;width:100%;margin:0 auto;padding:20px}
-.jane-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.jane-card{background:rgba(25,21,18,.88);border:1px solid rgba(212,175,110,.2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.jane-input{background:#0f0d0b;border:1px solid rgba(212,175,110,.26);color:#ece6dc;border-radius:7px;padding:8px 10px;width:100%}
-.jane-item{background:rgba(12,10,9,.65);border:1px solid rgba(212,175,110,.16);border-radius:7px;padding:9px 11px;display:flex;justify-content:space-between;gap:8px}
+/* Kalender */
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-dow{text-align:center;font-size:0.72em;font-weight:800;color:var(--muted);padding:6px 4px}
+.cal-day{min-height:94px;background:var(--input);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.cal-day.other{opacity:.4}
+.cal-day.today{border:2px solid var(--accent)}
+.cal-ev{font-size:0.7em;padding:2px 5px;border-radius:4px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* MODAL */
+/* iOS Settings (Haupt-App) */
+.ios-settings{display:grid;grid-template-columns:245px minmax(0,1fr);gap:14px}
+.ios-sidebar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px;display:flex;flex-direction:column;gap:4px}
+.ios-tab{width:100%;border:0;background:transparent;color:var(--text);padding:10px 12px;border-radius:8px;text-align:left;font-weight:600}
+.ios-tab.active{background:var(--accent);color:var(--accent-text)}
+.presetgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px}
+.presetbtn{border:1px solid var(--line);background:var(--input);border-radius:8px;padding:9px;text-align:left;display:grid;gap:4px}
+.presetbtn.active{border-color:var(--accent);background:var(--accent-soft)}
+.swatchrow{display:flex;gap:5px}
+.swatch{width:15px;height:15px;border-radius:4px}
+.profilebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.profilecard{border:1px solid var(--line);background:var(--input);border-radius:8px;padding:11px;text-align:left}
+.profilecard.active{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Modals, PDF, Mind Palace */
 .modalback{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:75;display:none;align-items:center;justify-content:center;padding:14px}
 .modalback.show{display:flex}
-.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(680px,100%);max-height:86vh;overflow:auto}
-.modalhead,.modalfoot{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(720px,100%);max-height:88vh;overflow:auto}
+.modalhead,.modalfoot{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .modalfoot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end}
 .modalbody{padding:16px 18px}
-.field{display:grid;gap:4px;margin-bottom:10px}
-.field label{font-size:.72em;color:var(--muted);font-weight:700;text-transform:uppercase}
-input,select,textarea{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
-@media(max-width:720px){
- .app{grid-template-columns:1fr}
- .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
-}
+.x{background:transparent;border:0;color:var(--muted);font-size:22px}
+.hidden{display:none!important}
+.pdf-overlay{position:fixed;inset:0;background:#091118;z-index:70;display:none;flex-direction:column}
+.pdf-overlay.show{display:flex}
+.pdf-bar{background:var(--panel);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pdf-scroll{flex:1;overflow:auto;padding:18px;background:#394854}
+.pdf-sheet{max-width:820px;margin:0 auto;padding:24px;color:#111;background:#fff;border-radius:6px}
+.jane-overlay{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:linear-gradient(160deg,#0f0d0c 0%,#151210 55%,#0c0b0a 100%);color:#ece6dc;overflow-y:auto}
+.jane-overlay.show{display:flex}
+.jane-topbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(15,13,12,.92);border-bottom:1px solid rgba(212,175,110,.22)}
+.jane-exit,.jane-btn{border:1px solid rgba(212,175,110,.45);background:rgba(212,175,110,.14);color:#f3dfb8;padding:7px 12px;border-radius:7px;font-weight:700;font-size:.82em}
+.jane-body{max-width:1180px;width:100%;margin:0 auto;padding:20px}
+.jane-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.jane-card{background:rgba(25,21,18,.88);border:1px solid rgba(212,175,110,.2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.jane-item{background:rgba(12,10,9,.65);border:1px solid rgba(212,175,110,.16);border-radius:7px;padding:9px 11px;display:flex;justify-content:space-between;gap:8px}
+.jane-input{background:#0f0d0b;border:1px solid rgba(212,175,110,.26);color:#ece6dc;border-radius:7px;padding:8px 10px}
+
+/* ================================================================
+   NEUES IPHONE-OVERLAY (Apple-Notizen, Apple-Einstellungen, Widgets, Snapchat)
+   ================================================================ */
+.phone-overlay{position:fixed;inset:0;z-index:92;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,8,14,.86);backdrop-filter:blur(14px)}
+.phone-overlay.show{display:flex}
+.iphone-frame{width:min(415px,100%);height:min(835px,94dvh);border-radius:48px;padding:11px;background:#1c1f26;border:3px solid #59606e;box-shadow:0 30px 90px rgba(0,0,0,.8);display:flex;flex-direction:column;overflow:hidden}
+.iphone-screen{flex:1;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:linear-gradient(160deg,#1d3557 0%,#3a0ca3 45%,#0f172a 100%) center/cover no-repeat;color:#fff}
+.iphone-screen.wall-sunset{background:linear-gradient(160deg,#ff6b6b 0%,#feca57 45%,#341f97 100%)}
+.iphone-screen.wall-mint{background:linear-gradient(160deg,#0f766e 0%,#0891b2 50%,#0f172a 100%)}
+.iphone-screen.wall-dark{background:linear-gradient(160deg,#111827 0%,#1f2937 50%,#030712 100%)}
+.iphone-screen.wall-light{background:linear-gradient(160deg,#f1f5f9 0%,#e2e8f0 55%,#cbd5e1 100%);color:#0f172a}
+.iphone-screen.has-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,.42));pointer-events:none}
+.iphone-screen > *{position:relative;z-index:1}
+.iphone-island{margin:10px auto 5px;width:124px;height:29px;border-radius:999px;background:#05070a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;color:#94a3b8;flex-shrink:0}
+.iphone-statusbar{display:flex;justify-content:space-between;align-items:center;padding:0 22px 6px;font-size:12px;font-weight:700;flex-shrink:0}
+.iphone-body{flex:1;overflow-y:auto;padding:8px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.iphone-widgets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.iphone-widget{background:rgba(20,28,42,.56);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:11px;font-size:12px;color:#fff}
+.iphone-widget.wide{grid-column:1/-1}
+.iphone-widget.light-w{background:rgba(255,255,255,.78);color:#0f172a;border-color:rgba(15,23,42,.12)}
+.iphone-appgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.iphone-appbtn{background:transparent;border:0;padding:2px;display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit;font-size:10.5px;font-weight:600;text-align:center}
+.iphone-appicon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 18px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.22)}
+.iphone-screen.icon-small .iphone-appicon{width:46px;height:46px;font-size:20px;border-radius:12px}
+.iphone-screen.icon-small .iphone-appbtn span:last-child{display:none}
+.iphone-dock{margin:0 12px 5px;padding:8px 10px;border-radius:24px;background:rgba(255,255,255,.18);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}
+.iphone-homebar-wrap{padding:5px 0 9px;display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0}
+.iphone-homebar{width:130px;height:5px;border-radius:999px;background:currentColor;opacity:.65;border:0}
+
+/* Apple-Notizen-Style */
+.apple-app{background:#000000;color:#fff;margin:-8px -14px -12px;padding:12px 14px 16px;min-height:100%;display:flex;flex-direction:column;gap:10px}
+.apple-app.light{background:#f2f2f7;color:#000}
+.apple-group{background:#1c1c1e;border-radius:12px;overflow:hidden}
+.apple-app.light .apple-group{background:#fff}
+.apple-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-bottom:1px solid rgba(128,128,128,.22);font-size:13px}
+.apple-row:last-child{border-bottom:0}
+.apple-search{background:#1c1c1e;border:0;border-radius:10px;padding:8px 12px;color:#fff;min-height:34px}
+.apple-app.light .apple-search{background:#e5e5ea;color:#000}
+.note-yellow{color:#ffd60a}
+.apple-app.light .note-yellow{color:#d49e00}
+
+/* Snapchat-Style */
+.snap-app{background:#000;color:#fff;margin:-8px -14px -12px;min-height:100%;display:flex;flex-direction:column}
+.snap-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(0,0,0,.6)}
+.snap-circle{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.snap-body{flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+.snap-cam{flex:1;min-height:340px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#334155 0%,#0f172a 70%,#000 100%);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px}
+.snap-shutter{width:70px;height:70px;border-radius:50%;border:5px solid #fff;background:transparent}
+.snap-shutter:active{background:rgba(255,255,255,.3)}
+.snap-nav{display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 10px;background:#0a0a0a;border-top:1px solid #222;gap:4px}
+.snap-nav button{background:transparent;border:0;color:#9ca3af;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.snap-nav button.active{color:#fffc00}
+.snap-nav span{font-size:9px;font-weight:700}
+
+.mobilemenu{display:none}
+@media(max-width:760px){.globe-layout,.ios-settings{grid-template-columns:1fr}.ios-sidebar{flex-direction:row;overflow-x:auto}}
+@media(max-width:680px){.app{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:255px;transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}.mobilemenu{display:inline-flex}}
 </style>
 </head>
 <body>
-<div class="v-crosshair" id="vCrosshair">
+<div class="v-crosshair" id="vCrosshair" aria-hidden="true">
  <span class="ch-h"></span><span class="ch-v"></span><span class="ch-ring"></span><span class="ch-dot"></span>
 </div>
 
 <div class="app" id="appRoot">
- <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small>5 WFOSWI 11.1</small></div></div>
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small id="sideProfileSub">5 WFOSWI 11.1</small></div></div>
+ <div>
   <div class="navlabel">COMMAND CENTER</div>
-  <nav class="nav" id="mainNav">
-   <button type="button" class="active" data-page="dashboard">▦ Leitstelle</button>
-   <button type="button" data-page="tasks">☷ Aufgaben</button>
-   <button type="button" data-page="subjects">▤ Fächer</button>
-   <button type="button" data-page="exams">▣ Prüfungen</button>
-   <button type="button" data-page="settings">⚙ Einstellungen</button>
+  <nav class="nav">
+   <button type="button" class="active" data-page="dashboard"><span class="ico">▦</span>Leitstelle</button>
+   <button type="button" data-page="timetable"><span class="ico">⊞</span>Stundenplan (Untis)</button>
+   <button type="button" data-page="calendar"><span class="ico">◫</span>Kalender</button>
+   <button type="button" data-page="worldmap"><span class="ico">◎</span>3D-Länderkugel</button>
+   <button type="button" data-page="subjects"><span class="ico">▤</span>Fachakten</button>
+   <button type="button" data-page="lessons"><span class="ico">◷</span>Unterrichtsprotokoll</button>
+   <button type="button" data-page="tasks"><span class="ico">☷</span>Aufgabenverwaltung</button>
+   <button type="button" data-page="learning"><span class="ico">⌕</span>Lernlabor</button>
+   <button type="button" data-page="exams"><span class="ico">▣</span>Prüfungsübersicht</button>
   </nav>
-  <div class="cmdbar">
-   <strong>BEFEHL</strong>
-   ´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick
-  </div>
-  <div class="sidefoot">VERSION 2.6.3 · PROFIL 1</div>
- </aside>
- <main class="main">
-  <header class="topbar">
+ </div>
+ <div>
+  <div class="navlabel">DOKUMENTATION</div>
+  <nav class="nav">
+   <button type="button" data-page="reports"><span class="ico">▥</span>Berichte & Auswertung</button>
+   <button type="button" data-page="archive"><span class="ico">▧</span>Archiv</button>
+  </nav>
+ </div>
+ <div>
+  <div class="navlabel">SYSTEM</div>
+  <nav class="nav">
+   <button type="button" data-page="settings"><span class="ico">⚙</span>Einstellungen</button>
+   <button type="button" data-action="openOrigNotes"><span class="ico">✎</span>OrigNotes</button>
+  </nav>
+ </div>
+ <div class="cmdbar"><strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong><span>´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick</span></div>
+ <div class="sidefoot">VERSION 2.6.4 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1</span></div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+   <button type="button" class="btn ghost mobilemenu" id="menuBtn">☰</button>
    <div class="crumb" id="crumb">COMMAND CENTER / LEITSTELLE</div>
-   <div class="topsearchwrap">
-    <input type="search" class="topsearch" id="globalSearch" placeholder="Suche (phone, Jane, Fach…)">
-    <div class="searchpop" id="globalSearchPop"></div>
-   </div>
-   <div class="topright">
-    <span class="v-mouse-pill" id="vMousePill">✚ KREUZ-MAUS (´)</span>
-    <button type="button" class="timerpill" id="timerBtn">⏱ <span id="timerDisplay">25:00</span></button>
-    <strong id="clock"></strong>
-   </div>
-  </header>
-  <div class="content" id="content"></div>
- </main>
+  </div>
+  <div class="topsearchwrap">
+   <input type="search" class="topsearch" id="globalSearch" placeholder="Schnellsuche (Fächer, Aufgaben, phone …)">
+   <div class="searchpop" id="globalSearchPop"></div>
+  </div>
+  <div class="topright">
+   <span class="v-mouse-pill" id="vMousePill">✚ KREUZ-MAUS (´)</span>
+   <button type="button" class="timerpill" id="timerBtn">⏱ <span id="timerDisplay">25:00</span></button>
+   <button type="button" class="btn sm ghost" id="quickStyleBtn">✦ Stil</button>
+   <span class="badge" id="topProfileBadge">PROFIL 1</span>
+   <span class="live"><i class="dot"></i> AKTIV</span>
+   <span id="dateNow"></span>
+   <strong id="clock" style="color:var(--text)"></strong>
+  </div>
+ </header>
+ <div class="content" id="content"></div>
+</main>
 </div>
 
 <!-- IPHONE OVERLAY -->
@@ -175,17 +313,17 @@ input,select,textarea{background:var(--input);border:1px solid var(--line);borde
  <div class="iphone-frame">
   <div class="iphone-screen" id="iphoneScreen">
    <div class="iphone-island"><span>5G</span><span>●</span></div>
-   <div class="iphone-statusbar"><span id="iphoneClock">09:15</span><span>📶 · 🔋 94%</span></div>
+   <div class="iphone-statusbar"><span id="iphoneStatusClock">09:42</span><span id="iphoneStatusConn">📶 · 🔋 94%</span></div>
    <div class="iphone-body" id="iphoneBody"></div>
-   <div class="iphone-dock">
+   <div class="iphone-dock" id="iphoneDock">
     <button type="button" class="iphone-appbtn" data-papp="google"><span class="iphone-appicon" style="background:#4285f4">🔍</span><span>Google</span></button>
     <button type="button" class="iphone-appbtn" data-papp="notes"><span class="iphone-appicon" style="background:#f59e0b">📝</span><span>Notizen</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="wall"><span class="iphone-appicon" style="background:#8b5cf6">🖼</span><span>Bild</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="home"><span class="iphone-appicon" style="background:#334155">🏠</span><span>Home</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="snapchat"><span class="iphone-appicon" style="background:#fffc00;color:#000">👻</span><span>Snap</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="settings"><span class="iphone-appicon" style="background:#64748b">⚙️</span><span>Einstell.</span></button>
    </div>
    <div class="iphone-homebar-wrap">
     <button type="button" class="iphone-homebar" id="iphoneHomeBtn" title="Home"></button>
-    <button type="button" class="jane-btn" id="iphoneCloseBtn">Schließen</button>
+    <button type="button" class="jane-btn" style="padding:3px 9px;font-size:10px" id="iphoneCloseBtn">Schließen</button>
    </div>
   </div>
  </div>
@@ -201,340 +339,574 @@ input,select,textarea{background:var(--input);border:1px solid var(--line);borde
  <div class="jane-body" id="janeBody"></div>
 </div>
 
-<!-- MODAL -->
-<div class="modalback" id="modalback">
- <div class="modal">
-  <div class="modalhead"><strong id="modalTitle">NEU</strong><button type="button" class="btn sm ghost" id="closeModal">×</button></div>
-  <div class="modalbody" id="modalBody"></div>
-  <div class="modalfoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Speichern</button></div>
- </div>
+<!-- PDF OVERLAY -->
+<div class="pdf-overlay" id="pdfOverlay">
+ <div class="pdf-bar"><strong>PDF-VORSCHAU</strong><div class="actions"><button type="button" class="btn primary" id="pdfPrintBtn">⎙ Drucken / PDF</button><button type="button" class="btn ghost" id="pdfCloseBtn">Schließen</button></div></div>
+ <div class="pdf-scroll"><div class="pdf-sheet" id="pdfSheet"></div></div>
 </div>
 
+<!-- MODAL -->
+<div class="modalback" id="modalback"><div class="modal" id="modalBox"><div class="modalhead"><h3 id="modalTitle">NEU</h3><button type="button" class="x" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Speichern</button></div></div></div>
+
 <script>
-const KEY='northstar_v263';
-const defaultState={
- page:'dashboard',
- timer:{sec:1500,running:false},
- subjects:[
-  {id:'MAT',name:'MAT',room:'D 1.09',teacher:'Geb'},
-  {id:'REWE',name:'REWE',room:'D 1.09',teacher:'Hül'},
-  {id:'INF',name:'INF',room:'D 3.06',teacher:'Stf'}
- ],
- tasks:[
-  {id:'T1',title:'MAT Übungsblatt Kurvendiskussion',subject:'MAT',due:'2026-12-20',prio:'Hoch',done:false},
-  {id:'T2',title:'REWE Buchungssätze wiederholen',subject:'REWE',due:'2026-12-22',prio:'Mittel',done:false}
- ],
- exams:[
-  {id:'E1',title:'Klassenarbeit Mathematik',subject:'MAT',date:'2026-12-21',status:'Geplant'}
- ],
- secret:{notes:[{id:'N1',text:'Roter Faden: Prüfungen priorisieren.'}]},
- phone:{
+const KEY='northstar_command_v1';
+const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const PERIOD_TIMES={'1':'07:30 - 08:15','2':'08:15 - 09:00','3':'09:15 - 10:00','4':'10:00 - 10:45','5':'11:05 - 11:50','6':'11:50 - 12:35','7':'12:35 - 13:20','8':'13:20 - 14:05'};
+const SUBJECT_COLORS={'MAT':'#00b4ff','DEU':'#ff4da6','BWL':'#ffb703','SOA':'#9b5de5','INF':'#00e676','FSP_ENG':'#ff595e','REWE':'#00bbf9','REL':'#6366f1','LIF':'#ff7b00','FSP_FRZ':'#8ac926'};
+const COUNTRY_SLOTS=[
+ {country:'Deutschland',code:'DE',region:'Mitteleuropa',flag:'🇩🇪'},
+ {country:'Frankreich',code:'FR',region:'Westeuropa',flag:'🇫🇷'},
+ {country:'Großbritannien',code:'GB',region:'Nordwesteuropa',flag:'🇬🇧'},
+ {country:'Schweiz',code:'CH',region:'Alpenraum',flag:'🇨🇭'},
+ {country:'Kanada',code:'CA',region:'Nordamerika',flag:'🇨🇦'},
+ {country:'Japan',code:'JP',region:'Ostasien',flag:'🇯🇵'},
+ {country:'Schweden',code:'SE',region:'Skandinavien',flag:'🇸🇪'},
+ {country:'Italien',code:'IT',region:'Südeuropa',flag:'🇮🇹'},
+ {country:'Niederlande',code:'NL',region:'Benelux',flag:'🇳🇱'},
+ {country:'Spanien',code:'ES',region:'Iberische Halbinsel',flag:'🇪🇸'}
+];
+const THEMES={
+ dark:{label:'Nordstern Dunkel',bg:'#0b121a',panel:'#111d28',panel2:'#172532',surface:'#0e1822',input:'#0d1821',hover:'#162632',line:'#2a3c4b',text:'#e7edf2',muted:'#91a2b1',accent:'#4da3d9',accentText:'#fff'},
+ whiteBeige:{label:'Weiß / Beige',bg:'#f5f1ea',panel:'#fcfaf6',panel2:'#efe9de',surface:'#faf7f2',input:'#f3eee4',hover:'#e9e1d2',line:'#d8cebe',text:'#23201c',muted:'#6d6459',accent:'#8c6239',accentText:'#fff'},
+ ocean:{label:'Tiefsee Blau',bg:'#081421',panel:'#0f2236',panel2:'#162f49',surface:'#0b1929',input:'#091726',hover:'#142c45',line:'#23415e',text:'#e6f0f8',muted:'#8eaac2',accent:'#38bdf8',accentText:'#06131d'},
+ forest:{label:'Wald & Salbei',bg:'#0d1714',panel:'#15241f',panel2:'#1d312a',surface:'#101c18',input:'#0e1915',hover:'#1a2d27',line:'#2b423a',text:'#e6efe9',muted:'#91a89f',accent:'#4ec994',accentText:'#081711'}
+};
+const WIDGET_DEFS=[
+ {id:'tasks',label:'Offene Aufgaben'},
+ {id:'focus',label:'Fokus-Timer'},
+ {id:'nextclass',label:'Nächste Stunde'},
+ {id:'exam',label:'Nächste Prüfung'},
+ {id:'quicknote',label:'Schnell-Notiz (breit)'},
+ {id:'battery',label:'Batterie & Status'}
+];
+const defaultPrefs={navMode:'sidebar',schoolClass:'5 WFOSWI 11.1',origNotesUrl:'',janePass:'Jane',theme:'dark',fontSize:14,glow:true};
+
+function defaultPhoneData(){
+ return{
   wallpaper:'ocean',
   customPhoto:'',
-  notes:[{id:'PN1',title:'Schule',body:'Logitech Rugged Combo 3 am iPad testen.'}]
- }
-};
+  appearance:'dark',
+  iconSize:'normal',
+  showDock:true,
+  showBatteryPct:true,
+  widgetStyle:'glass',
+  widgets:['tasks','focus','quicknote'],
+  wifi:true,airplane:false,sound:true,brightness:85,
+  notes:[
+   {id:'PN-1',title:'5 WFOSWI 11.1 Checkliste',body:'MAT & REWE Unterlagen parat halten, iPad geladen.',folder:'Schule',updated:'Heute'},
+   {id:'PN-2',title:'Idee für App',body:'Snapchat-UI mit Kamera, Chat, Stories und Map testen.',folder:'Privat',updated:'Heute'}
+  ]
+ };
+}
 
-function loadState(){
+function buildSchoolPreset(){
+ const subjects=[
+  {id:'NS-FACH-1',name:'MAT',color:SUBJECT_COLORS.MAT,teacher:'Geb',room:'D 1.09',schedule:'Mo 1.–2. Std',notes:'Mathematik'},
+  {id:'NS-FACH-2',name:'DEU',color:SUBJECT_COLORS.DEU,teacher:'Hem',room:'D 1.09',schedule:'Mo 3.–4. Std',notes:'Deutsch'},
+  {id:'NS-FACH-3',name:'BWL',color:SUBJECT_COLORS.BWL,teacher:'Stf',room:'D 1.09',schedule:'Mo 5.–6. Std',notes:'BWL'},
+  {id:'NS-FACH-4',name:'SOA',color:SUBJECT_COLORS.SOA,teacher:'Geb',room:'D 3.06',schedule:'Mo 7.–8. Std',notes:'Sozialkunde'},
+  {id:'NS-FACH-5',name:'INF',color:SUBJECT_COLORS.INF,teacher:'Stf',room:'D 3.06',schedule:'Di 1.–2. Std',notes:'Informatik'},
+  {id:'NS-FACH-6',name:'FSP_ENG',color:SUBJECT_COLORS.FSP_ENG,teacher:'Naj',room:'D 1.09',schedule:'Di 3.–4. Std',notes:'Englisch'},
+  {id:'NS-FACH-7',name:'REWE',color:SUBJECT_COLORS.REWE,teacher:'Hül',room:'D 1.09',schedule:'Di 5.–6. Std',notes:'Rechnungswesen'},
+  {id:'NS-FACH-8',name:'REL',color:SUBJECT_COLORS.REL,teacher:'Rnk, Sei',room:'A -1.05',schedule:'Di 7.–8. Std',notes:'Religion'},
+  {id:'NS-FACH-9',name:'LIF',color:SUBJECT_COLORS.LIF,teacher:'Bej / Wem',room:'E 1.01',schedule:'Mi 1.–2., 5.–8. Std',notes:'Lernfeld'},
+  {id:'NS-FACH-10',name:'FSP_FRZ',color:SUBJECT_COLORS.FSP_FRZ,teacher:'Scg',room:'E 1.04',schedule:'Mi 3.–4. Std',notes:'Französisch'}
+ ];
+ const timetable=[
+  {id:'ST-1',day:'Montag',subject:'NS-FACH-1',period:'1',time:'07:30 - 08:15',room:'D 1.09',note:'Geb'},
+  {id:'ST-2',day:'Montag',subject:'NS-FACH-1',period:'2',time:'08:15 - 09:00',room:'D 1.09',note:'Geb'},
+  {id:'ST-3',day:'Montag',subject:'NS-FACH-2',period:'3',time:'09:15 - 10:00',room:'D 1.09',note:'Hem'},
+  {id:'ST-4',day:'Montag',subject:'NS-FACH-3',period:'5',time:'11:05 - 11:50',room:'D 1.09',note:'Stf'},
+  {id:'ST-5',day:'Dienstag',subject:'NS-FACH-5',period:'1',time:'07:30 - 08:15',room:'D 3.06',note:'Stf'},
+  {id:'ST-6',day:'Dienstag',subject:'NS-FACH-7',period:'5',time:'11:05 - 11:50',room:'D 1.09',note:'Hül'},
+  {id:'ST-7',day:'Mittwoch',subject:'NS-FACH-9',period:'1',time:'07:30 - 08:15',room:'E 1.01',note:'Bej / Wem'}
+ ];
+ return{
+  subjects,timetable,
+  lessons:[{id:'LS-1',date:'2026-12-16',subject:'NS-FACH-1',topic:'Kurvendiskussion',homework:'S. 42 Nr. 1–4',status:'Erledigt',notes:'5 WFOSWI 11.1'}],
+  tasks:[
+   {id:'TK-1',title:'MAT Übungsblatt Kurvendiskussion',subject:'NS-FACH-1',due:'2026-12-20',prio:'Hoch',status:'In Arbeit',done:false,archived:false,notes:'Alle Teilaufgaben kontrollieren.'},
+   {id:'TK-2',title:'REWE Buchungssätze wiederholen',subject:'NS-FACH-7',due:'2026-12-22',prio:'Mittel',status:'Offen',done:false,archived:false,notes:'Soll/Haben festigen.'}
+  ],
+  learning:[{id:'LR-1',subject:'NS-FACH-1',topic:'Ableitungsregeln',method:'Karteikarten',mastery:65,lastReview:'2026-12-15',notes:'Produktregel'}],
+  exams:[{id:'EX-1',title:'1. Klassenarbeit Mathematik',subject:'NS-FACH-1',date:'2026-12-21',grade:'',status:'Geplant',notes:'Funktionen & Ableitungen'}],
+  prefs:Object.assign({},defaultPrefs),
+  secret:{notes:[{id:'MP-1',text:'Roter Faden: Prüfungen priorisieren.'}]},
+  phoneData:defaultPhoneData()
+ };
+}
+
+function makeDefaultData(){
+ return{
+  activeProfile:'p1',
+  profiles:{
+   p1:{id:'p1',name:'Profil 1',role:'5 WFOSWI 11.1',data:buildSchoolPreset()},
+   p2:{id:'p2',name:'Profil 2',role:'Leer',data:{subjects:[],timetable:[],lessons:[],tasks:[],learning:[],exams:[],prefs:Object.assign({},defaultPrefs),secret:{notes:[]},phoneData:defaultPhoneData()}}
+  },
+  seq:100,
+  timer:{sec:1500,running:false}
+ };
+}
+
+function load(){
  try{
   const raw=localStorage.getItem(KEY);
-  if(!raw)return structuredClone(defaultState);
-  const parsed=JSON.parse(raw);
-  return Object.assign(structuredClone(defaultState),parsed);
- }catch(_){return structuredClone(defaultState);}
+  if(!raw){const d=makeDefaultData();save(d);return d;}
+  const d=JSON.parse(raw);
+  if(!d.profiles||!d.profiles.p1)return makeDefaultData();
+  ['p1','p2'].forEach(pid=>{
+   const pr=d.profiles[pid];
+   if(!pr)return;
+   pr.data=pr.data||{};
+   pr.data.subjects=pr.data.subjects||[];
+   pr.data.timetable=pr.data.timetable||[];
+   pr.data.lessons=pr.data.lessons||[];
+   pr.data.tasks=pr.data.tasks||[];
+   pr.data.learning=pr.data.learning||[];
+   pr.data.exams=pr.data.exams||[];
+   pr.data.prefs=Object.assign({},defaultPrefs,pr.data.prefs||{});
+   if(!pr.data.secret)pr.data.secret={notes:[]};
+   pr.data.phoneData=Object.assign(defaultPhoneData(),pr.data.phoneData||{});
+   if(!Array.isArray(pr.data.phoneData.widgets))pr.data.phoneData.widgets=['tasks','focus','quicknote'];
+   if(!Array.isArray(pr.data.phoneData.notes))pr.data.phoneData.notes=[];
+  });
+  return d;
+ }catch(_){return makeDefaultData();}
 }
-function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(_){}}
 
-let state=loadState();
-let phoneApp='home';
-let modalSave=null;
+let db=load();
+const getProfile=()=>db.profiles[db.activeProfile]||db.profiles.p1;
+const getActiveData=()=>getProfile().data;
+const getPrefs=()=>getActiveData().prefs;
+const getPhoneData=()=>getActiveData().phoneData;
 
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+let page='dashboard',settingsTab='appearance',selectedGlobeSubjectId='',calYear=2026,calMonth=11,taskFilter='all',modalAction=null;
+let globeYaw=-0.45,globePitch=0.22;
+let phoneOpen=false,phoneApp='home',phoneNoteId=null,phoneNoteSearch='',snapTab='camera';
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const subjName=id=>(getActiveData().subjects.find(x=>x.id===id)||{}).name||(id||'—');
+const subjColor=id=>(getActiveData().subjects.find(x=>x.id===id)||{}).color||'#4da3d9';
+const prioBadge=p=>p==='Hoch'?'<span class="badge red">Hoch</span>':p==='Niedrig'?'<span class="badge green">Niedrig</span>':'<span class="badge amber">Mittel</span>';
+const statusBadge=st=>(st==='Erledigt'||st==='Bestanden')?'<span class="badge green">'+esc(st)+'</span>':'<span class="badge amber">'+esc(st||'Offen')+'</span>';
+const nextId=pr=>'NS-'+pr+'-'+(++db.seq);
+
+function applyAppearance(){
+ const p=getPrefs(),t=THEMES[p.theme]||THEMES.dark,r=document.documentElement.style;
+ r.setProperty('--bg',t.bg);r.setProperty('--panel',t.panel);r.setProperty('--panel2',t.panel2);
+ r.setProperty('--surface',t.surface);r.setProperty('--input',t.input);r.setProperty('--hover',t.hover);
+ r.setProperty('--line',t.line);r.setProperty('--text',t.text);r.setProperty('--muted',t.muted);
+ r.setProperty('--accent',t.accent);r.setProperty('--accent-text',t.accentText);r.setProperty('--accent-soft',t.accent+'29');
+ r.setProperty('--font-size',(p.fontSize||14)+'px');
+ document.getElementById('topProfileBadge').textContent=getProfile().name.toUpperCase();
+ document.getElementById('sideProfileFoot').textContent=getProfile().name.toUpperCase()+' · '+(p.schoolClass||'5 WFOSWI 11.1');
+}
 
 function go(p){
- state.page=p;
- saveState();
- document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
- const map={dashboard:'LEITSTELLE',tasks:'AUFGABEN',subjects:'FÄCHER',exams:'PRÜFUNGEN',settings:'EINSTELLUNGEN'};
- document.getElementById('crumb').textContent='COMMAND CENTER / '+(map[p]||'LEITSTELLE');
+ page=p;
+ document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+ const names={dashboard:'LEITSTELLE',timetable:'STUNDENPLAN (UNTIS)',calendar:'KALENDER',worldmap:'3D-LÄNDERKUGEL',subjects:'FACHAKTEN',lessons:'UNTERRICHTSPROTOKOLL',tasks:'AUFGABENVERWALTUNG',learning:'LERNLABOR',exams:'PRÜFUNGSÜBERSICHT',reports:'BERICHTE',archive:'ARCHIV',settings:'EINSTELLUNGEN'};
+ document.getElementById('crumb').textContent='COMMAND CENTER / '+(names[p]||'LEITSTELLE');
+ document.getElementById('cmdContextLabel').textContent='BEFEHL: '+(names[p]||'LEITSTELLE');
+ document.getElementById('sidebar').classList.remove('open');
  render();
 }
 
 function render(){
- const box=document.getElementById('content');
+ applyAppearance();
+ const c=document.getElementById('content');
  try{
-  if(state.page==='dashboard'){
-   const open=state.tasks.filter(t=>!t.done);
-   box.innerHTML=`
-    <div class="pagehead">
-     <div><div class="eyebrow">5 WFOSWI 11.1</div><h1>Leitstelle</h1><div class="sub">Schnelle Übersicht über Aufgaben, Fächer und Prüfungen.</div></div>
-     <div class="actions"><button type="button" class="btn primary" id="btnNewTask">+ Neue Aufgabe</button></div>
+  if(page==='dashboard')renderDashboard(c);
+  else if(page==='timetable')renderTimetable(c);
+  else if(page==='calendar')renderCalendar(c);
+  else if(page==='worldmap')renderWorldMap(c);
+  else if(page==='subjects')renderSubjects(c);
+  else if(page==='lessons')renderLessons(c);
+  else if(page==='tasks')renderTasks(c);
+  else if(page==='learning')renderLearning(c);
+  else if(page==='exams')renderExams(c);
+  else if(page==='reports')renderReports(c);
+  else if(page==='archive')renderArchive(c);
+  else if(page==='settings')renderSettings(c);
+ }catch(err){
+  c.innerHTML='<div class="card section"><strong>Fehler:</strong> '+esc(err.message)+'</div>';
+ }
+}
+
+function renderDashboard(c){
+ const d=getActiveData(),openTasks=d.tasks.filter(t=>!t.done&&!t.archived);
+ const avg=d.learning.length?Math.round(d.learning.reduce((a,b)=>a+(+b.mastery||0),0)/d.learning.length):0;
+ const slot=d.timetable[0];
+ c.innerHTML=`
+  <div class="pagehead">
+   <div><div class="eyebrow">COMMAND CENTER · ${esc(getPrefs().schoolClass)}</div><h1>Leitstelle</h1><div class="sub">Übersicht für Aufgaben, Unterricht, Prüfungen und Lernstand.</div></div>
+   <div class="actions"><button type="button" class="btn" data-go="timetable">⊞ Stundenplan</button><button type="button" class="btn" data-go="worldmap">◎ 3D-Länderkugel</button><button type="button" class="btn primary" data-action="newTask">+ Neue Aufgabe</button></div>
+  </div>
+  ${slot?`<div class="live-period-banner" data-opensub="${esc(slot.subject)}"><div><div style="font-size:11px;font-weight:800;color:var(--accent)">NÄCHSTE STUNDE</div><div style="font-size:16px;font-weight:800">${esc(subjName(slot.subject))} · ${esc(slot.period)}. Std (${esc(slot.time)})</div><div class="sub">Raum ${esc(slot.room)} · ${esc(slot.note)}</div></div><span class="btn primary sm">Fachakte →</span></div>`:''}
+  <div class="grid stats">
+   <div class="card stat click" data-go="tasks"><div class="label">Offene Aufgaben</div><div class="num">${openTasks.length}</div><div class="hint">${d.tasks.filter(t=>t.done&&!t.archived).length} erledigt</div></div>
+   <div class="card stat click" data-go="exams"><div class="label">Prüfungen</div><div class="num">${d.exams.length}</div><div class="hint">Termine im Blick</div></div>
+   <div class="card stat click" data-go="learning"><div class="label">Lernstand Ø</div><div class="num">${avg}%</div><div class="hint">${d.learning.length} Einheiten</div></div>
+   <div class="card stat click" data-go="subjects"><div class="label">Aktive Fächer</div><div class="num">${d.subjects.length}</div><div class="hint">${d.lessons.length} Protokolle</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card section"><div class="sectionhead"><h2>Nächste Aufgaben</h2><button type="button" class="btn sm ghost" data-go="tasks">Alle →</button></div>${openTasks.length?openTasks.map(t=>`<div class="rowitem click" data-opentask="${esc(t.id)}"><div><div class="itemtitle">${esc(t.title)}</div><div class="itemmeta">${esc(subjName(t.subject))} · ${esc(t.due)}</div></div>${prioBadge(t.prio)}</div>`).join(''):'<div class="empty">Keine offenen Aufgaben.</div>'}</div>
+   <div class="card section"><div class="sectionhead"><h2>Prüfungen</h2><button type="button" class="btn sm ghost" data-go="exams">Alle →</button></div>${d.exams.length?d.exams.map(ex=>`<div class="rowitem click" data-openexam="${esc(ex.id)}"><div><div class="itemtitle">${esc(ex.title)}</div><div class="itemmeta">${esc(subjName(ex.subject))} · ${esc(ex.date)}</div></div>${statusBadge(ex.status)}</div>`).join(''):'<div class="empty">Keine Prüfungen.</div>'}</div>
+  </div>`;
+}
+
+function renderTimetable(c){
+ const d=getActiveData(),periods=['1','2','3','4','5','6','7','8'];
+ c.innerHTML=`
+  <div class="pagehead"><div><div class="eyebrow">UNTIS-STUNDENPLAN</div><h1>Stundenplan</h1></div><button type="button" class="btn primary" data-action="newSlot">+ Stunde</button></div>
+  <div class="untis-wrap"><table class="untis-table"><thead><tr><th>Std</th>${DAYS.map(day=>`<th>${day.slice(0,2).toUpperCase()} · ${day}</th>`).join('')}</tr></thead><tbody>
+   ${periods.map(p=>`<tr><td class="std-col"><span class="std-nr">${p}. Std</span><span class="std-tm">${PERIOD_TIMES[p]}</span></td>${DAYS.map(day=>{
+    const s=d.timetable.find(x=>x.day===day&&String(x.period)===p);
+    if(s){const col=subjColor(s.subject);return `<td class="untis-cell"><button type="button" class="untis-slot" style="border-color:${col};background:${col}24" data-editslot="${esc(s.id)}"><strong style="color:${col}">${esc(subjName(s.subject))}</strong><span class="itemmeta">${esc(s.room)} · ${esc(s.note)}</span></button></td>`;}
+    return `<td class="untis-cell"><button type="button" class="untis-empty" data-newslot="${day}|${p}">+</button></td>`;
+   }).join('')}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function renderWorldMap(c){
+ const d=getActiveData(),assignments=d.subjects.map((s,i)=>({subject:s,slot:COUNTRY_SLOTS[i%COUNTRY_SLOTS.length],color:s.color||'#4da3d9',lat:((i*43)%100)-45,lon:((i*67)%280)-140}));
+ if(!selectedGlobeSubjectId&&assignments.length)selectedGlobeSubjectId=assignments[0].subject.id;
+ const act=assignments.find(a=>a.subject.id===selectedGlobeSubjectId)||assignments[0];
+ c.innerHTML=`
+  <div class="pagehead"><div><div class="eyebrow">LÄNDER-ATLAS</div><h1>3D-Länderkugel</h1></div><div class="actions"><button type="button" class="btn" data-globe-spin="-0.35">↺</button><button type="button" class="btn" data-globe-spin="0.35">↻</button></div></div>
+  <div class="globe-layout">
+   <div class="globe-stage"><canvas class="globe-canvas" id="globeCanvas" width="460" height="460"></canvas></div>
+   <div class="card section">${act?`<h2>${act.slot.flag} ${esc(act.slot.country)} · ${esc(act.subject.name)}</h2><div class="kv"><span>Raum</span><span>${esc(act.subject.room)}</span></div><div class="kv"><span>Lehrkraft</span><span>${esc(act.subject.teacher)}</span></div><div class="kv"><span>Zeiten</span><span>${esc(act.subject.schedule)}</span></div>`:'<div class="empty">Keine Fächer.</div>'}</div>
+  </div>
+  <div class="card section" style="margin-top:12px"><div class="globe-chip-list">${assignments.map(a=>`<button type="button" class="globe-chip ${a.subject.id===selectedGlobeSubjectId?'selected':''}" style="border-color:${a.color}" data-pickglobe="${esc(a.subject.id)}"><strong>${a.slot.flag} ${esc(a.slot.country)}</strong><span style="color:${a.color}">${esc(a.subject.name)}</span></button>`).join('')}</div></div>`;
+ const canvas=c.querySelector('#globeCanvas');if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ const proj=(lat,lon,cx,cy,r)=>{const phi=(90-lat)*Math.PI/180,th=lon*Math.PI/180+globeYaw,x=Math.sin(phi)*Math.cos(th),y=Math.cos(phi),z=Math.sin(phi)*Math.sin(th),y2=y*Math.cos(globePitch)-z*Math.sin(globePitch),z2=y*Math.sin(globePitch)+z*Math.cos(globePitch);return{sx:cx+x*r,sy:cy-y2*r,vis:z2>-0.08};};
+ function draw(){
+  const cx=230,cy=230,r=220;ctx.clearRect(0,0,460,460);
+  const g=ctx.createRadialGradient(160,160,20,cx,cy,r);g.addColorStop(0,'#2b7bba');g.addColorStop(1,'#09233b');
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  assignments.forEach(a=>{const p=proj(a.lat,a.lon,cx,cy,r);if(!p.vis)return;ctx.beginPath();ctx.arc(p.sx,p.sy,a.subject.id===selectedGlobeSubjectId?11:8,0,Math.PI*2);ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='700 11px sans-serif';ctx.fillText(a.slot.code+' '+a.subject.name,p.sx+12,p.sy+4);});
+ }
+ draw();
+ let drag=false,lx=0,ly=0;
+ canvas.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;};
+ window.onpointermove=e=>{if(!drag)return;globeYaw+=(e.clientX-lx)*0.012;globePitch=Math.max(-1,Math.min(1,globePitch+(e.clientY-ly)*0.012));lx=e.clientX;ly=e.clientY;draw();};
+ window.onpointerup=()=>{drag=false;};
+}
+
+function renderCalendar(c){
+ const d=getActiveData(),first=new Date(calYear,calMonth,1),last=new Date(calYear,calMonth+1,0),sd=(first.getDay()+6)%7;
+ const cells=[];for(let i=0;i<sd;i++)cells.push({n:'',o:true});for(let day=1;day<=last.getDate();day++){const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;cells.push({n:day,ds,evs:d.tasks.filter(t=>t.due===ds&&!t.archived)});}
+ c.innerHTML=`<div class="pagehead"><h1>Kalender</h1><div class="actions"><button type="button" class="btn" data-calnav="-1">←</button><span class="badge">${first.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}</span><button type="button" class="btn" data-calnav="1">→</button></div></div><div class="card section"><div class="cal-grid">${['MO','DI','MI','DO','FR','SA','SO'].map(w=>`<div class="cal-dow">${w}</div>`).join('')}${cells.map(cl=>`<div class="cal-day ${cl.o?'other':''}">${cl.n}${(cl.evs||[]).map(ev=>`<div class="cal-ev" style="background:${subjColor(ev.subject)}">${esc(ev.title)}</div>`).join('')}</div>`).join('')}</div></div>`;
+}
+
+function renderSubjects(c){
+ const d=getActiveData();
+ c.innerHTML=`<div class="pagehead"><h1>Fachakten</h1><button type="button" class="btn primary" data-action="newSubject">+ Fach</button></div><div class="grid two">${d.subjects.map(s=>`<div class="card section rowitem click thin-sub-frame" style="--sub-color:${s.color}" data-opensub="${esc(s.id)}"><div><strong>${esc(s.name)}</strong><div class="itemmeta">${esc(s.room)} · ${esc(s.teacher)}</div></div><span class="btn sm">Akte →</span></div>`).join('')}</div>`;
+}
+
+function renderLessons(c){
+ const d=getActiveData();
+ c.innerHTML=`<div class="pagehead"><h1>Unterrichtsprotokoll</h1><button type="button" class="btn primary" data-action="newLesson">+ Protokoll</button></div><div class="card section"><div class="tablewrap"><table><thead><tr><th>Datum</th><th>Fach</th><th>Thema</th><th>Hausaufgabe</th></tr></thead><tbody>${d.lessons.map(l=>`<tr><td class="mono">${esc(l.date)}</td><td>${esc(subjName(l.subject))}</td><td>${esc(l.topic)}</td><td>${esc(l.homework)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function renderTasks(c){
+ const d=getActiveData();let list=d.tasks.filter(t=>!t.archived);
+ if(taskFilter==='open')list=list.filter(t=>!t.done);if(taskFilter==='done')list=list.filter(t=>t.done);
+ c.innerHTML=`<div class="pagehead"><h1>Aufgabenverwaltung</h1><button type="button" class="btn primary" data-action="newTask">+ Aufgabe</button></div><div class="card section"><div class="toolbar"><button type="button" class="btn sm ${taskFilter==='all'?'primary':''}" data-tf="all">Alle</button><button type="button" class="btn sm ${taskFilter==='open'?'primary':''}" data-tf="open">Offen</button><button type="button" class="btn sm ${taskFilter==='done'?'primary':''}" data-tf="done">Erledigt</button></div>${list.map(t=>`<div class="rowitem"><label style="display:flex;align-items:center;gap:8px;flex:1"><input type="checkbox" data-toggledone="${esc(t.id)}" ${t.done?'checked':''}><span style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</span></label>${prioBadge(t.prio)}</div>`).join('')||'<div class="empty">Keine Aufgaben.</div>'}</div>`;
+}
+
+function renderLearning(c){
+ const d=getActiveData();
+ c.innerHTML=`<div class="pagehead"><h1>Lernlabor</h1><button type="button" class="btn primary" data-action="newLearning">+ Einheit</button></div><div class="grid two">${d.learning.map(l=>`<div class="card section"><strong>${esc(l.topic)}</strong><div class="itemmeta">${esc(subjName(l.subject))} · ${l.mastery}%</div></div>`).join('')}</div>`;
+}
+
+function renderExams(c){
+ const d=getActiveData();
+ c.innerHTML=`<div class="pagehead"><h1>Prüfungsübersicht</h1><button type="button" class="btn primary" data-action="newExam">+ Prüfung</button></div><div class="card section"><div class="tablewrap"><table><thead><tr><th>Datum</th><th>Fach</th><th>Prüfung</th><th>Status</th></tr></thead><tbody>${d.exams.map(e=>`<tr><td class="mono">${esc(e.date)}</td><td>${esc(subjName(e.subject))}</td><td>${esc(e.title)}</td><td>${statusBadge(e.status)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function renderReports(c){
+ const d=getActiveData();
+ c.innerHTML=`<div class="pagehead"><h1>Berichte & Auswertung</h1><button type="button" class="btn primary" data-action="openPdfReport">⇩ PDF öffnen</button></div><div class="grid stats"><div class="card stat"><div class="label">Fächer</div><div class="num">${d.subjects.length}</div></div><div class="card stat"><div class="label">Aufgaben</div><div class="num">${d.tasks.length}</div></div></div>`;
+}
+
+function renderArchive(c){
+ const list=getActiveData().tasks.filter(t=>t.archived);
+ c.innerHTML=`<div class="pagehead"><h1>Archiv</h1></div><div class="card section">${list.length?list.map(t=>`<div class="rowitem"><span>${esc(t.title)}</span></div>`).join(''):'<div class="empty">Keine archivierten Einträge.</div>'}</div>`;
+}
+
+function renderSettings(c){
+ const p=getPrefs();
+ c.innerHTML=`<div class="pagehead"><h1>Einstellungen</h1></div><div class="ios-settings"><div class="ios-sidebar"><button type="button" class="ios-tab ${settingsTab==='appearance'?'active':''}" data-stab="appearance">🎨 Design</button><button type="button" class="ios-tab ${settingsTab==='profiles'?'active':''}" data-stab="profiles">👤 Profile</button></div><div class="card section">${settingsTab==='appearance'?`<div class="presetgrid">${Object.keys(THEMES).map(k=>`<button type="button" class="presetbtn ${p.theme===k?'active':''}" data-settheme="${k}"><strong>${THEMES[k].label}</strong><div class="swatchrow"><span class="swatch" style="background:${THEMES[k].bg}"></span><span class="swatch" style="background:${THEMES[k].accent}"></span></div></button>`).join('')}</div>`:`<div class="profilebar">${['p1','p2'].map(id=>`<button type="button" class="profilecard ${db.activeProfile===id?'active':''}" data-swprof="${id}"><strong>${db.profiles[id].name}</strong></button>`).join('')}</div>`}</div></div>`;
+}
+
+/* =====================================================================
+   NEUES IPHONE-OVERLAY (Widgets bearbeitbar, Apple-Notizen, Apple-Einstellungen, Snapchat)
+   ===================================================================== */
+function openPhoneOverlay(){phoneOpen=true;phoneApp='home';document.getElementById('phoneOverlay').classList.add('show');renderPhoneOverlay();}
+function closePhoneOverlay(){phoneOpen=false;document.getElementById('phoneOverlay').classList.remove('show');}
+
+function renderPhoneOverlay(){
+ if(!phoneOpen)return;
+ const pd=getPhoneData(),d=getActiveData();
+ const scr=document.getElementById('iphoneScreen');
+ const body=document.getElementById('iphoneBody');
+ const dock=document.getElementById('iphoneDock');
+ const conn=document.getElementById('iphoneStatusConn');
+
+ scr.classList.remove('wall-sunset','wall-mint','wall-dark','wall-light','has-photo','icon-small');
+ if(pd.customPhoto){scr.style.backgroundImage=`url("${pd.customPhoto}")`;scr.classList.add('has-photo');}
+ else{scr.style.backgroundImage='';scr.classList.add('wall-'+(pd.wallpaper||'ocean'));}
+ if(pd.iconSize==='small')scr.classList.add('icon-small');
+ dock.style.display=(phoneApp==='home'||phoneApp==='widgets')&&pd.showDock?'grid':'none';
+ conn.textContent=(pd.airplane?'✈️':pd.wifi?'📶':'4G')+' · '+(pd.showBatteryPct?'94% 🔋':'🔋');
+
+ if(phoneApp==='home'){
+  const openTasks=d.tasks.filter(t=>!t.done&&!t.archived);
+  const nextSlot=d.timetable[0];
+  const nextExam=d.exams[0];
+  const wClass='iphone-widget'+(pd.widgetStyle==='light'?' light-w':'');
+  const widgetHtml=(pd.widgets||[]).map(wid=>{
+   if(wid==='tasks')return `<div class="${wClass}"><strong>Aufgaben</strong><div style="font-size:22px;font-weight:800">${openTasks.length}</div><div style="opacity:.8">offen</div></div>`;
+   if(wid==='focus')return `<div class="${wClass}"><strong>Fokus</strong><div style="font-size:22px;font-weight:800">${Math.floor((db.timer.sec||0)/60)}m</div><div style="opacity:.8">${db.timer.running?'läuft':'bereit'}</div></div>`;
+   if(wid==='nextclass')return `<div class="${wClass}"><strong>Stunde</strong><div style="font-weight:800;margin-top:4px">${nextSlot?esc(subjName(nextSlot.subject)):'Frei'}</div><div style="opacity:.8">${nextSlot?esc(nextSlot.room):'—'}</div></div>`;
+   if(wid==='exam')return `<div class="${wClass}"><strong>Prüfung</strong><div style="font-weight:800;margin-top:4px">${nextExam?esc(subjName(nextExam.subject)):'Keine'}</div><div style="opacity:.8">${nextExam?esc(nextExam.date):'—'}</div></div>`;
+   if(wid==='battery')return `<div class="${wClass}"><strong>Batterie</strong><div style="font-size:22px;font-weight:800">94%</div><div style="opacity:.8">iPhone 16 Pro</div></div>`;
+   if(wid==='quicknote')return `<div class="${wClass} wide"><strong>Schnell-Notiz</strong><div style="opacity:.9;margin-top:2px">${pd.notes.length?esc(pd.notes[0].title+' — '+pd.notes[0].body):'Keine Notiz'}</div></div>`;
+   return '';
+  }).join('');
+
+  body.innerHTML=`
+   <div style="text-align:center;padding:4px 0 2px">
+    <div style="font-size:40px;font-weight:800;line-height:1">${esc(new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}</div>
+    <div style="font-size:12px;opacity:.9">${esc(new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}))}</div>
+   </div>
+   <div class="iphone-widgets">${widgetHtml}</div>
+   <div class="iphone-appgrid">
+    <button type="button" class="iphone-appbtn" data-papp="google"><span class="iphone-appicon" style="background:linear-gradient(135deg,#4285f4,#34a853)">🔍</span><span>Google</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="notes"><span class="iphone-appicon" style="background:linear-gradient(135deg,#ffd60a,#f59e0b);color:#000">📝</span><span>Notizen</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="snapchat"><span class="iphone-appicon" style="background:#fffc00;color:#000">👻</span><span>Snapchat</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="settings"><span class="iphone-appicon" style="background:linear-gradient(135deg,#64748b,#334155)">⚙️</span><span>Einstellungen</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="widgets"><span class="iphone-appicon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">⊞</span><span>Widgets</span></button>
+    <button type="button" class="iphone-appbtn" data-papp="jane"><span class="iphone-appicon" style="background:linear-gradient(135deg,#991b1b,#450a0a)">🗝</span><span>Akte</span></button>
+   </div>
+  `;
+ }else if(phoneApp==='widgets'){
+  body.innerHTML=`
+   <div class="apple-app ${pd.appearance==='light'?'light':''}">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+     <strong style="font-size:19px">Widgets bearbeiten</strong>
+     <button type="button" class="btn sm" data-papp="home">Fertig</button>
     </div>
-    <div class="live-banner" id="openPhoneBanner">
-     <div><strong>iPhone-Overlay bereit</strong><div class="sub">Tippe in die Suche <code>phone</code> oder hier, um das iPhone zu öffnen.</div></div>
-     <span class="btn sm primary">phone öffnen</span>
+    <div class="apple-group">
+     ${WIDGET_DEFS.map(w=>{
+      const on=(pd.widgets||[]).includes(w.id);
+      return `<label class="apple-row"><span>${esc(w.label)}</span><input type="checkbox" data-pwidget="${w.id}" ${on?'checked':''}></label>`;
+     }).join('')}
     </div>
-    <div class="grid stats">
-     <div class="card stat" data-go="tasks"><div class="label">Offene Aufgaben</div><div class="num">${open.length}</div><div class="hint">von ${state.tasks.length} gesamt</div></div>
-     <div class="card stat" data-go="subjects"><div class="label">Fächer</div><div class="num">${state.subjects.length}</div><div class="hint">Aktiv</div></div>
-     <div class="card stat" data-go="exams"><div class="label">Prüfungen</div><div class="num">${state.exams.length}</div><div class="hint">Geplant</div></div>
+    <div class="apple-group">
+     <div class="apple-row"><span>Widget-Stil</span><select id="pWidgetStyle" style="width:auto;min-height:30px;padding:4px 8px"><option value="glass" ${pd.widgetStyle==='glass'?'selected':''}>Glas (Dunkel)</option><option value="light" ${pd.widgetStyle==='light'?'selected':''}>Hell</option></select></div>
     </div>
-    <div class="grid two">
-     <div class="card section">
-      <div class="sectionhead"><h2>Nächste Aufgaben</h2></div>
-      ${open.length?open.map(t=>`<div class="rowitem" data-toggle="${esc(t.id)}"><div><div class="itemtitle">${esc(t.title)}</div><div class="itemmeta">${esc(t.subject)} · Fällig ${esc(t.due)}</div></div><span class="badge amber">${esc(t.prio)}</span></div>`).join(''):'<div class="empty">Alles erledigt!</div>'}
+   </div>
+  `;
+ }else if(phoneApp==='notes'){
+  const light=pd.appearance==='light';
+  const activeNote=phoneNoteId?pd.notes.find(n=>n.id===phoneNoteId):null;
+  if(activeNote){
+   body.innerHTML=`
+    <div class="apple-app ${light?'light':''}">
+     <div style="display:flex;justify-content:space-between;align-items:center">
+      <button type="button" class="btn sm ghost note-yellow" id="pnBack">‹ Notizen</button>
+      <div style="display:flex;gap:6px"><button type="button" class="btn sm danger" id="pnDel">Löschen</button><button type="button" class="btn sm primary" id="pnSave">Fertig</button></div>
      </div>
-     <div class="card section">
-      <div class="sectionhead"><h2>Prüfungen</h2></div>
-      ${state.exams.map(e=>`<div class="rowitem"><div><div class="itemtitle">${esc(e.title)}</div><div class="itemmeta">${esc(e.subject)} · ${esc(e.date)}</div></div><span class="badge">${esc(e.status)}</span></div>`).join('')}
-     </div>
+     <input id="pnEditTitle" value="${esc(activeNote.title)}" placeholder="Titel" style="font-weight:800;font-size:17px;border:0;background:transparent">
+     <textarea id="pnEditBody" placeholder="Schreibe los…" style="flex:1;min-height:360px;border:0;background:transparent;resize:none">${esc(activeNote.body)}</textarea>
     </div>
-   `;
-  }else if(state.page==='tasks'){
-   box.innerHTML=`
-    <div class="pagehead"><h1>Aufgaben</h1><button type="button" class="btn primary" id="btnNewTask">+ Neue Aufgabe</button></div>
-    <div class="card section">
-     ${state.tasks.map(t=>`<div class="rowitem" data-toggle="${esc(t.id)}"><div><div class="itemtitle" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</div><div class="itemmeta">${esc(t.subject)} · ${esc(t.due)}</div></div><span class="badge">${t.done?'Erledigt':'Offen'}</span></div>`).join('')}
-    </div>
-   `;
-  }else if(state.page==='subjects'){
-   box.innerHTML=`
-    <div class="pagehead"><h1>Fächer</h1></div>
-    <div class="grid two">
-     ${state.subjects.map(s=>`<div class="card section"><strong>${esc(s.name)}</strong><div class="itemmeta">Raum ${esc(s.room)} · ${esc(s.teacher)}</div></div>`).join('')}
-    </div>
-   `;
-  }else if(state.page==='exams'){
-   box.innerHTML=`
-    <div class="pagehead"><h1>Prüfungen</h1></div>
-    <div class="card section">${state.exams.map(e=>`<div class="rowitem"><div><div class="itemtitle">${esc(e.title)}</div><div class="itemmeta">${esc(e.subject)} · ${esc(e.date)}</div></div><span class="badge">${esc(e.status)}</span></div>`).join('')}</div>
    `;
   }else{
-   box.innerHTML=`
-    <div class="pagehead"><h1>Einstellungen</h1></div>
-    <div class="card section">
-     <div class="actions">
-      <button type="button" class="btn" id="btnOpenPhone">iPhone öffnen</button>
-      <button type="button" class="btn" id="btnOpenJane">Mind Palace (Jane) öffnen</button>
-      <button type="button" class="btn ghost" id="btnReset">Daten zurücksetzen</button>
+   const q=phoneNoteSearch.trim().toLowerCase();
+   const list=pd.notes.filter(n=>!q||n.title.toLowerCase().includes(q)||n.body.toLowerCase().includes(q));
+   body.innerHTML=`
+    <div class="apple-app ${light?'light':''}">
+     <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:22px">Notizen</strong>
+      <button type="button" class="btn sm" data-papp="home">Home</button>
+     </div>
+     <input class="apple-search" id="pnSearch" placeholder="Suchen" value="${esc(phoneNoteSearch)}">
+     <div class="apple-group">
+      ${list.length?list.map(n=>`<div class="apple-row" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:2px" data-opennote="${esc(n.id)}"><strong>${esc(n.title||'Ohne Titel')}</strong><span style="font-size:11.5px;opacity:.65">${esc(n.updated||'Heute')} · ${esc((n.body||'').slice(0,48))}</span></div>`).join(''):'<div class="apple-row">Keine Notizen gefunden.</div>'}
+     </div>
+     <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px">
+      <span style="font-size:11px;opacity:.65">${pd.notes.length} Notizen</span>
+      <button type="button" class="btn sm primary" id="pnNew">+ Neue Notiz</button>
      </div>
     </div>
    `;
   }
- }catch(err){
-  box.innerHTML=`<div class="card section"><strong>Render-Fehler:</strong> ${esc(err.message)}</div>`;
- }
-}
-
-document.getElementById('content').addEventListener('click',e=>{
- const goEl=e.target.closest('[data-go]');
- if(goEl){go(goEl.dataset.go);return;}
- const tEl=e.target.closest('[data-toggle]');
- if(tEl){
-  const t=state.tasks.find(x=>x.id===tEl.dataset.toggle);
-  if(t){t.done=!t.done;saveState();render();}
-  return;
- }
- if(e.target.closest('#btnNewTask')){
-  openModal('Neue Aufgabe',`
-   <div class="field"><label>Titel</label><input id="mTitle" placeholder="z. B. Hausaufgabe INF"></div>
-   <div class="field"><label>Fach</label><input id="mSubj" value="INF"></div>
-   <div class="field"><label>Fällig</label><input type="date" id="mDue" value="2026-12-23"></div>
-  `,()=>{
-   const title=document.getElementById('mTitle').value.trim();
-   if(!title)return;
-   state.tasks.unshift({id:'T'+Date.now(),title,subject:document.getElementById('mSubj').value.trim()||'MAT',due:document.getElementById('mDue').value,prio:'Mittel',done:false});
-   saveState();render();
-  });
- }
- if(e.target.closest('#openPhoneBanner')||e.target.closest('#btnOpenPhone'))openPhone();
- if(e.target.closest('#btnOpenJane'))openJane();
- if(e.target.closest('#btnReset')){localStorage.removeItem(KEY);state=loadState();render();}
-});
-
-document.querySelectorAll('#mainNav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-
-function openModal(title,html,onSave){
- modalSave=onSave||null;
- document.getElementById('modalTitle').textContent=title;
- document.getElementById('modalBody').innerHTML=html;
- document.getElementById('modalback').classList.add('show');
-}
-function closeModal(){document.getElementById('modalback').classList.remove('show');modalSave=null;}
-document.getElementById('closeModal').onclick=closeModal;
-document.getElementById('cancelModal').onclick=closeModal;
-document.getElementById('saveModal').onclick=()=>{if(modalSave)modalSave();closeModal();};
-
-/* IPHONE */
-function openPhone(){phoneApp='home';document.getElementById('phoneOverlay').classList.add('show');renderPhone();}
-function closePhone(){document.getElementById('phoneOverlay').classList.remove('show');}
-document.getElementById('iphoneCloseBtn').onclick=closePhone;
-document.getElementById('iphoneHomeBtn').onclick=()=>{phoneApp='home';renderPhone();};
-document.querySelectorAll('#phoneOverlay [data-papp]').forEach(b=>b.addEventListener('click',()=>{phoneApp=b.dataset.papp;renderPhone();}));
-
-function renderPhone(){
- const scr=document.getElementById('iphoneScreen');
- const body=document.getElementById('iphoneBody');
- const p=state.phone;
- if(p.customPhoto){
-  scr.style.backgroundImage=`url("${p.customPhoto}")`;
-  scr.classList.add('has-photo');
- }else{
-  scr.style.backgroundImage='';
-  scr.classList.remove('has-photo');
- }
- const openTasks=state.tasks.filter(t=>!t.done).length;
- if(phoneApp==='home'){
+ }else if(phoneApp==='settings'){
+  const light=pd.appearance==='light';
   body.innerHTML=`
-   <div style="text-align:center;padding:6px 0">
-    <div style="font-size:42px;font-weight:800;line-height:1">${esc(new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}</div>
-    <div style="font-size:12px;opacity:.9">Freitag, 18. Dezember</div>
+   <div class="apple-app ${light?'light':''}">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+     <strong style="font-size:22px">Einstellungen</strong>
+     <button type="button" class="btn sm" data-papp="home">Home</button>
+    </div>
+    <div class="apple-group">
+     <label class="apple-row"><span>✈️ Flugmodus</span><input type="checkbox" id="psAir" ${pd.airplane?'checked':''}></label>
+     <label class="apple-row"><span>📶 WLAN</span><input type="checkbox" id="psWifi" ${pd.wifi?'checked':''}></label>
+     <label class="apple-row"><span>🔔 Töne & Haptik</span><input type="checkbox" id="psSound" ${pd.sound?'checked':''}></label>
+     <label class="apple-row"><span>🔋 Batterieladung in %</span><input type="checkbox" id="psBat" ${pd.showBatteryPct?'checked':''}></label>
+    </div>
+    <div class="apple-group">
+     <div class="apple-row"><span>App-Darstellung</span><select id="psAppear" style="width:auto;min-height:30px;padding:4px 8px"><option value="dark" ${pd.appearance==='dark'?'selected':''}>Dunkel</option><option value="light" ${pd.appearance==='light'?'selected':''}>Hell</option></select></div>
+     <div class="apple-row"><span>App-Icons</span><select id="psIconSz" style="width:auto;min-height:30px;padding:4px 8px"><option value="normal" ${pd.iconSize==='normal'?'selected':''}>Normal (mit Name)</option><option value="small" ${pd.iconSize==='small'?'selected':''}>Kompakt (ohne Name)</option></select></div>
+     <label class="apple-row"><span>Dock anzeigen</span><input type="checkbox" id="psDock" ${pd.showDock?'checked':''}></label>
+    </div>
+    <div class="apple-group">
+     <div class="apple-row" style="flex-direction:column;align-items:stretch;gap:6px">
+      <strong>Hintergrundbild</strong>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+       <button type="button" class="btn sm" data-pwall="ocean">Ozean</button>
+       <button type="button" class="btn sm" data-pwall="sunset">Sunset</button>
+       <button type="button" class="btn sm" data-pwall="mint">Mint</button>
+       <button type="button" class="btn sm" data-pwall="light">Hell</button>
+      </div>
+      <input type="file" id="psPhoto" accept="image/*" style="padding:5px">
+      ${pd.customPhoto?'<button type="button" class="btn sm danger" id="psClearPhoto">Eigenes Foto entfernen</button>':''}
+     </div>
+    </div>
    </div>
-   <div class="iphone-widgets">
-    <div class="iphone-widget"><strong>Aufgaben</strong><div style="font-size:22px;font-weight:800">${openTasks}</div><div style="opacity:.8">offen</div></div>
-    <div class="iphone-widget"><strong>Fokus</strong><div style="font-size:22px;font-weight:800">${Math.floor(state.timer.sec/60)}m</div><div style="opacity:.8">Timer</div></div>
-   </div>
-   <div class="iphone-appgrid">
-    <button type="button" class="iphone-appbtn" data-papp="google"><span class="iphone-appicon" style="background:#4285f4">🔍</span><span>Google</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="wall"><span class="iphone-appicon" style="background:#8b5cf6">🖼</span><span>Bild</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="notes"><span class="iphone-appicon" style="background:#f59e0b">📝</span><span>Notizen</span></button>
-    <button type="button" class="iphone-appbtn" data-papp="jane"><span class="iphone-appicon" style="background:#991b1b">🗝</span><span>Jane</span></button>
+  `;
+ }else if(phoneApp==='snapchat'){
+  const snapContent=
+   snapTab==='camera'?`<div class="snap-cam"><div style="display:flex;gap:8px;width:100%;justify-content:flex-end"><button type="button" class="snap-circle">⚡</button><button type="button" class="snap-circle">🔄</button></div><div style="font-size:12px;opacity:.75">Kamera bereit (UI-Vorschau)</div><button type="button" class="snap-shutter" title="Auslöser"></button></div>`:
+   snapTab==='chat'?`<div class="apple-group" style="background:#141414"><div class="apple-row"><span><b>Team</b> · Chat folgt später</span><span class="badge">Bald</span></div><div class="apple-row"><span><b>Schule</b> · Noch keine Nachrichten</span><span class="badge">Offen</span></div></div>`:
+   snapTab==='map'?`<div class="snap-cam" style="background:linear-gradient(150deg,#0f4c5c,#1b4332)"><strong>Snap Map</strong><div style="font-size:12px;opacity:.85">Standort: Homburg (lokal)</div></div>`:
+   snapTab==='stories'?`<div class="apple-group" style="background:#141414"><div class="apple-row"><span><b>Stories</b> · Keine aktiven Stories</span></div></div>`:
+   `<div class="snap-cam" style="background:linear-gradient(150deg,#1f2937,#000)"><strong>Spotlight</strong><div style="font-size:12px;opacity:.75">Platzhalter für Clips</div></div>`;
+  body.innerHTML=`
+   <div class="snap-app">
+    <div class="snap-top">
+     <div style="display:flex;gap:6px"><button type="button" class="snap-circle">👤</button><button type="button" class="snap-circle">🔍</button></div>
+     <strong>${snapTab==='camera'?'Snapchat':snapTab.toUpperCase()}</strong>
+     <button type="button" class="btn sm ghost" data-papp="home">Home</button>
+    </div>
+    <div class="snap-body">${snapContent}</div>
+    <div class="snap-nav">
+     <button type="button" class="${snapTab==='map'?'active':''}" data-st="map">📍<span>Map</span></button>
+     <button type="button" class="${snapTab==='chat'?'active':''}" data-st="chat">💬<span>Chat</span></button>
+     <button type="button" class="${snapTab==='camera'?'active':''}" data-st="camera">⭕<span>Cam</span></button>
+     <button type="button" class="${snapTab==='stories'?'active':''}" data-st="stories">👥<span>Stories</span></button>
+     <button type="button" class="${snapTab==='spotlight'?'active':''}" data-st="spotlight">▶<span>Clips</span></button>
+    </div>
    </div>
   `;
  }else if(phoneApp==='google'){
   body.innerHTML=`
-   <div class="iphone-panel">
-    <strong>Echtes Google</strong>
-    <input id="gQuery" placeholder="Auf Google suchen…" style="color:#0f172a;background:#fff">
-    <button type="button" class="jane-btn" id="gGo">In Google öffnen</button>
+   <div class="apple-app ${pd.appearance==='light'?'light':''}">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>🔍 Google</strong><button type="button" class="btn sm" data-papp="home">Home</button></div>
+    <input id="gQ" placeholder="Auf Google suchen…" class="apple-search">
+    <button type="button" class="btn primary" id="gGo">In Google öffnen</button>
    </div>
   `;
-  setTimeout(()=>{
-   const btn=document.getElementById('gGo');
-   if(btn)btn.onclick=()=>{
-    const q=encodeURIComponent(document.getElementById('gQuery').value.trim()||'Homburg');
-    window.open('https://www.google.com/search?q='+q,'_blank','noopener');
-   };
-  },0);
- }else if(phoneApp==='wall'){
-  body.innerHTML=`
-   <div class="iphone-panel">
-    <strong>Hintergrundbild (iPhone)</strong>
-    <input type="file" id="wallFile" accept="image/*">
-    <button type="button" class="jane-btn" id="wallClear">Standard-Hintergrund</button>
-   </div>
-  `;
-  setTimeout(()=>{
-   const inp=document.getElementById('wallFile');
-   if(inp)inp.onchange=()=>{
-    const f=inp.files&&inp.files[0];
-    if(!f)return;
-    const r=new FileReader();
-    r.onload=()=>{p.customPhoto=r.result;saveState();renderPhone();};
-    r.readAsDataURL(f);
-   };
-   const clr=document.getElementById('wallClear');
-   if(clr)clr.onclick=()=>{p.customPhoto='';saveState();renderPhone();};
-  },0);
- }else if(phoneApp==='notes'){
-  body.innerHTML=`
-   <div class="iphone-panel">
-    <strong>Notizen</strong>
-    <input id="pnInp" placeholder="Neue Notiz…" style="color:#0f172a;background:#fff">
-    <button type="button" class="jane-btn" id="pnAdd">+</button>
-    ${p.notes.map(n=>`<div style="padding:6px;border-radius:8px;background:rgba(255,255,255,.08)">${esc(n.body)}</div>`).join('')}
-   </div>
-  `;
-  setTimeout(()=>{
-   const b=document.getElementById('pnAdd');
-   if(b)b.onclick=()=>{
-    const v=document.getElementById('pnInp').value.trim();
-    if(!v)return;
-    p.notes.unshift({id:'PN'+Date.now(),title:'Notiz',body:v});
-    saveState();renderPhone();
-   };
-  },0);
- }else if(phoneApp==='jane'){
-  closePhone();openJane();
- }
- body.querySelectorAll('[data-papp]').forEach(b=>b.addEventListener('click',()=>{phoneApp=b.dataset.papp;renderPhone();}));
-}
+ }else if(phoneApp==='jane'){closePhoneOverlay();document.getElementById('janeOverlay').classList.add('show');renderJane();}
 
-/* MIND PALACE */
-function openJane(){document.getElementById('janeOverlay').classList.add('show');renderJane();}
-function closeJane(){document.getElementById('janeOverlay').classList.remove('show');}
-document.getElementById('janeExitBtn').onclick=closeJane;
-function renderJane(){
- document.getElementById('janeBody').innerHTML=`
-  <div class="jane-grid">
-   <div class="jane-card">
-    <strong>Red Threads</strong>
-    <div style="display:flex;gap:6px"><input class="jane-input" id="jInp" placeholder="Neuer Eintrag…"><button class="jane-btn" id="jAdd">+</button></div>
-    ${state.secret.notes.map(n=>`<div class="jane-item"><span>${esc(n.text)}</span><button class="jane-btn" data-jdel="${esc(n.id)}">✕</button></div>`).join('')}
-   </div>
-  </div>
- `;
- document.getElementById('jAdd').onclick=()=>{
-  const v=document.getElementById('jInp').value.trim();
-  if(!v)return;
-  state.secret.notes.unshift({id:'N'+Date.now(),text:v});saveState();renderJane();
- };
- document.querySelectorAll('[data-jdel]').forEach(b=>b.onclick=()=>{
-  state.secret.notes=state.secret.notes.filter(x=>x.id!==b.dataset.jdel);saveState();renderJane();
+ body.querySelectorAll('[data-papp]').forEach(b=>b.onclick=()=>{phoneApp=b.dataset.papp;phoneNoteId=null;renderPhoneOverlay();});
+ body.querySelectorAll('[data-pwidget]').forEach(cb=>cb.onchange=()=>{
+  const id=cb.dataset.pwidget;
+  if(cb.checked){if(!pd.widgets.includes(id))pd.widgets.push(id);}
+  else pd.widgets=pd.widgets.filter(x=>x!==id);
+  save(db);
  });
+ const ws=body.querySelector('#pWidgetStyle');if(ws)ws.onchange=()=>{pd.widgetStyle=ws.value;save(db);};
+ body.querySelectorAll('[data-opennote]').forEach(el=>el.onclick=()=>{phoneNoteId=el.dataset.opennote;renderPhoneOverlay();});
+ const pnNew=body.querySelector('#pnNew');if(pnNew)pnNew.onclick=()=>{const id='PN-'+Date.now();pd.notes.unshift({id,title:'',body:'',updated:'Jetzt'});phoneNoteId=id;save(db);renderPhoneOverlay();};
+ const pnBack=body.querySelector('#pnBack');if(pnBack)pnBack.onclick=()=>{phoneNoteId=null;renderPhoneOverlay();};
+ const pnSave=body.querySelector('#pnSave');if(pnSave)pnSave.onclick=()=>{const n=pd.notes.find(x=>x.id===phoneNoteId);if(n){n.title=body.querySelector('#pnEditTitle').value;n.body=body.querySelector('#pnEditBody').value;n.updated='Gerade eben';save(db);}phoneNoteId=null;renderPhoneOverlay();};
+ const pnDel=body.querySelector('#pnDel');if(pnDel)pnDel.onclick=()=>{pd.notes=pd.notes.filter(x=>x.id!==phoneNoteId);phoneNoteId=null;save(db);renderPhoneOverlay();};
+ const pnSrch=body.querySelector('#pnSearch');if(pnSrch)pnSrch.oninput=()=>{phoneNoteSearch=pnSrch.value;renderPhoneOverlay();};
+ const psAir=body.querySelector('#psAir');if(psAir)psAir.onchange=()=>{pd.airplane=psAir.checked;save(db);renderPhoneOverlay();};
+ const psWifi=body.querySelector('#psWifi');if(psWifi)psWifi.onchange=()=>{pd.wifi=psWifi.checked;save(db);renderPhoneOverlay();};
+ const psSound=body.querySelector('#psSound');if(psSound)psSound.onchange=()=>{pd.sound=psSound.checked;save(db);};
+ const psBat=body.querySelector('#psBat');if(psBat)psBat.onchange=()=>{pd.showBatteryPct=psBat.checked;save(db);renderPhoneOverlay();};
+ const psAppear=body.querySelector('#psAppear');if(psAppear)psAppear.onchange=()=>{pd.appearance=psAppear.value;save(db);renderPhoneOverlay();};
+ const psIconSz=body.querySelector('#psIconSz');if(psIconSz)psIconSz.onchange=()=>{pd.iconSize=psIconSz.value;save(db);renderPhoneOverlay();};
+ const psDock=body.querySelector('#psDock');if(psDock)psDock.onchange=()=>{pd.showDock=psDock.checked;save(db);renderPhoneOverlay();};
+ body.querySelectorAll('[data-pwall]').forEach(b=>b.onclick=()=>{pd.wallpaper=b.dataset.pwall;pd.customPhoto='';save(db);renderPhoneOverlay();});
+ const psPhoto=body.querySelector('#psPhoto');if(psPhoto)psPhoto.onchange=()=>{const f=psPhoto.files&&psPhoto.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{pd.customPhoto=r.result;save(db);renderPhoneOverlay();};r.readAsDataURL(f);};
+ const psClear=body.querySelector('#psClearPhoto');if(psClear)psClear.onclick=()=>{pd.customPhoto='';save(db);renderPhoneOverlay();};
+ body.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{snapTab=b.dataset.st;renderPhoneOverlay();});
+ const gGo=body.querySelector('#gGo');if(gGo)gGo.onclick=()=>{const q=encodeURIComponent(body.querySelector('#gQ').value.trim()||'Homburg');window.open('https://www.google.com/search?q='+q,'_blank','noopener');};
 }
 
-/* SUCHE */
-const gs=document.getElementById('globalSearch');
-const gsp=document.getElementById('globalSearchPop');
-gs.addEventListener('input',()=>{
- const q=gs.value.trim().toLowerCase();
- if(q==='phone'){gs.value='';gsp.classList.remove('show');openPhone();return;}
- if(q==='jane'){gs.value='';gsp.classList.remove('show');openJane();return;}
- gsp.classList.remove('show');
-});
-
-/* KREUZ-MAUS */
-let vMouse=false,vx=window.innerWidth/2,vy=window.innerHeight/2;
-const held={ArrowUp:0,ArrowDown:0,ArrowLeft:0,ArrowRight:0};
-function drawCursor(){
- const ch=document.getElementById('vCrosshair');
- ch.style.transform=`translate3d(${Math.round(vx)}px,${Math.round(vy)}px,0)`;
- ch.classList.toggle('show',vMouse);
- document.getElementById('vMousePill').classList.toggle('active',vMouse);
+function renderJane(){
+ const s=getActiveData().secret;
+ document.getElementById('janeBody').innerHTML=`<div class="jane-grid"><div class="jane-card"><strong>Red Threads</strong><div style="display:flex;gap:6px"><input class="jane-input" id="jInp" placeholder="Neuer Faden…"><button class="jane-btn" id="jAdd">+</button></div>${s.notes.map(n=>`<div class="jane-item"><span>${esc(n.text)}</span><button class="jane-btn" data-jdel="${esc(n.id)}">✕</button></div>`).join('')}</div></div>`;
+ document.getElementById('jAdd').onclick=()=>{const v=document.getElementById('jInp').value.trim();if(!v)return;s.notes.unshift({id:'MP-'+Date.now(),text:v});save(db);renderJane();};
+ document.querySelectorAll('[data-jdel]').forEach(b=>b.onclick=()=>{s.notes=s.notes.filter(x=>x.id!==b.dataset.jdel);save(db);renderJane();});
 }
-document.addEventListener('keydown',e=>{
- const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
- if(e.key==='´'&&!typing){e.preventDefault();vMouse=!vMouse;drawCursor();return;}
- if(vMouse&&e.key in held){e.preventDefault();held[e.key]=1;return;}
- if(vMouse&&e.key==='Enter'){
-  e.preventDefault();
-  const el=document.elementFromPoint(vx,vy);
-  if(el)el.click();
+
+function openModal(title,html,onSave){modalAction=onSave||null;document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalback').classList.add('show');}
+function closeModal(){modalAction=null;document.getElementById('modalback').classList.remove('show');}
+document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('cancelModal').onclick=closeModal;
+document.getElementById('saveModal').onclick=()=>{if(modalAction)modalAction();closeModal();};
+
+document.getElementById('content').addEventListener('click',e=>{
+ const d=getActiveData();
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
+ const act=e.target.closest('[data-action]');
+ if(act){
+  const a=act.dataset.action;
+  if(a==='newTask')openModal('Neue Aufgabe',`<div class="field"><label>Titel</label><input id="f_t"></div><div class="field"><label>Fällig</label><input type="date" id="f_d" value="2026-12-23"></div>`,()=>{const v=document.getElementById('f_t').value.trim();if(!v)return;d.tasks.unshift({id:nextId('TK'),title:v,subject:d.subjects[0]?.id||'',due:document.getElementById('f_d').value,prio:'Mittel',done:false,archived:false});save(db);render();});
+  else if(a==='openPdfReport'){document.getElementById('pdfSheet').innerHTML=`<h1>NORTHSTAR BERICHT</h1><p>Aufgaben: ${d.tasks.length} · Fächer: ${d.subjects.length}</p>`;document.getElementById('pdfOverlay').classList.add('show');}
+  return;
  }
+ const tf=e.target.closest('[data-tf]');if(tf){taskFilter=tf.dataset.tf;render();return;}
+ const gs=e.target.closest('[data-globe-spin]');if(gs){globeYaw+=parseFloat(gs.dataset.globeSpin);render();return;}
+ const pg=e.target.closest('[data-pickglobe]');if(pg){selectedGlobeSubjectId=pg.dataset.pickglobe;render();return;}
+ const cn=e.target.closest('[data-calnav]');if(cn){calMonth+=parseInt(cn.dataset.calnav,10);if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}render();return;}
+ const st=e.target.closest('[data-stab]');if(st){settingsTab=st.dataset.stab;render();return;}
+ const th=e.target.closest('[data-settheme]');if(th){getPrefs().theme=th.dataset.settheme;save(db);render();return;}
+ const sp=e.target.closest('[data-swprof]');if(sp){db.activeProfile=sp.dataset.swprof;save(db);render();return;}
 });
-document.addEventListener('keyup',e=>{if(e.key in held)held[e.key]=0;});
-setInterval(()=>{
- if(!vMouse)return;
- vx=Math.max(4,Math.min(window.innerWidth-4,vx+(held.ArrowRight-held.ArrowLeft)*9));
- vy=Math.max(4,Math.min(window.innerHeight-4,vy+(held.ArrowDown-held.ArrowUp)*9));
- drawCursor();
-},16);
+document.getElementById('content').addEventListener('change',e=>{
+ const cb=e.target.closest('[data-toggledone]');
+ if(cb){const t=getActiveData().tasks.find(x=>x.id===cb.dataset.toggledone);if(t){t.done=cb.checked;save(db);render();}}
+});
 
-/* UHR & TIMER */
-document.getElementById('timerBtn').onclick=()=>{state.timer.running=!state.timer.running;saveState();};
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('quickStyleBtn').onclick=()=>{settingsTab='appearance';go('settings');};
+document.getElementById('timerBtn').onclick=()=>{db.timer.running=!db.timer.running;save(db);};
+document.getElementById('iphoneHomeBtn').onclick=()=>{phoneApp='home';phoneNoteId=null;renderPhoneOverlay();};
+document.getElementById('iphoneCloseBtn').onclick=closePhoneOverlay;
+document.getElementById('iphoneDock').querySelectorAll('[data-papp]').forEach(b=>b.onclick=()=>{phoneApp=b.dataset.papp;phoneNoteId=null;renderPhoneOverlay();});
+document.getElementById('janeExitBtn').onclick=()=>document.getElementById('janeOverlay').classList.remove('show');
+document.getElementById('pdfCloseBtn').onclick=()=>document.getElementById('pdfOverlay').classList.remove('show');
+document.getElementById('pdfPrintBtn').onclick=()=>window.print();
+
+const gSearch=document.getElementById('globalSearch');
+gSearch.addEventListener('input',()=>{
+ const low=gSearch.value.trim().toLowerCase();
+ if(low==='phone'){gSearch.value='';openPhoneOverlay();return;}
+ if(low===(getPrefs().janePass||'jane').toLowerCase()){gSearch.value='';document.getElementById('janeOverlay').classList.add('show');renderJane();}
+});
+
 setInterval(()=>{
- const now=new Date();
- document.getElementById('clock').textContent=now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
- document.getElementById('iphoneClock').textContent=document.getElementById('clock').textContent;
- document.getElementById('janeClock').textContent=document.getElementById('clock').textContent;
- if(state.timer.running&&state.timer.sec>0)state.timer.sec--;
- const m=String(Math.floor(state.timer.sec/60)).padStart(2,'0');
- const s=String(state.timer.sec%60).padStart(2,'0');
- document.getElementById('timerDisplay').textContent=m+':'+s;
+ const n=new Date(),ts=n.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('clock').textContent=ts;
+ document.getElementById('iphoneStatusClock').textContent=ts;
+ document.getElementById('janeClock').textContent=ts;
+ document.getElementById('dateNow').textContent=n.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+ if(db.timer.running&&db.timer.sec>0){db.timer.sec--;save(db);}
+ document.getElementById('timerDisplay').textContent=String(Math.floor(db.timer.sec/60)).padStart(2,'0')+':'+String(db.timer.sec%60).padStart(2,'0');
 },1000);
 
-go(state.page||'dashboard');
+go('dashboard');
 </script>
 </body>
 </html>
