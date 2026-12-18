@@ -77,6 +77,8 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 .field{display:grid;gap:4px;margin-bottom:10px}
 .field label{font-size:.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
 .kv{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sub-card{border-left:4px solid var(--accent);cursor:pointer}
+.sub-card:hover{border-color:var(--accent);background:var(--hover)}
 
 /* Untis, Globus, Kalender */
 .untis-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
@@ -84,7 +86,7 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 .untis-table th{background:var(--panel2);padding:10px 8px;border:1px solid var(--line);text-align:center}
 .untis-table td.std-col{background:var(--surface);border:1px solid var(--line);padding:8px 6px;width:92px;text-align:center}
 .untis-cell{border:1px solid var(--line);padding:4px;height:80px;background:var(--input)}
-.untis-slot{height:100%;width:100%;border-radius:6px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--accent);background:var(--panel2);text-align:left}
+.untis-slot{height:100%;width:100%;border-radius:6px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--accent);background:var(--panel2);text-align:left;cursor:pointer}
 .globe-layout{display:grid;grid-template-columns:minmax(270px,1.2fr) minmax(240px,1fr);gap:14px;align-items:start}
 .globe-stage{background:var(--panel2);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .globe-canvas{width:100%;max-width:420px;aspect-ratio:1/1;border-radius:50%;display:block;background:#091726}
@@ -108,7 +110,7 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 /* Overlays */
 .modalback,.phone-overlay,.jane-overlay,.pdf-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.78)}
 .modalback.show,.phone-overlay.show,.jane-overlay.show,.pdf-overlay.show{display:flex}
-.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(660px,100%);max-height:88vh;overflow:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:min(680px,100%);max-height:88vh;overflow:auto}
 .modalhead,.modalfoot{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .modalfoot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end}
 .modalbody{padding:16px 18px}
@@ -165,14 +167,24 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 .g2048-board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1f2937;padding:8px;border-radius:12px}
 .g2048-cell{aspect-ratio:1/1;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:18px;background:#374151;color:#fff}
 
+/* Snapchat */
 .snap-app{background:#000;color:#fff;margin:-8px -14px -12px;min-height:100%;display:flex;flex-direction:column}
 .snap-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#0a0a0a}
 .snap-body{flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
-.snap-cam{flex:1;min-height:360px;border-radius:20px;background:#090d14;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px}
+.snap-cam{flex:1;min-height:360px;border-radius:20px;background:#090d14;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px}
 .snap-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .snap-video.mirror{transform:scaleX(-1)}
-.snap-hud{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.snap-shutter{width:70px;height:70px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.15);position:relative;z-index:2}
+.snap-fx-normal{filter:none}
+.snap-fx-bw{filter:grayscale(1) contrast(1.15)}
+.snap-fx-vintage{filter:sepia(.55) contrast(1.08) brightness(.95)}
+.snap-fx-neon{filter:hue-rotate(245deg) saturate(2.1) contrast(1.2)}
+.snap-fx-cyber{filter:hue-rotate(155deg) saturate(1.9) contrast(1.25)}
+.snap-hud{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.snap-filters{position:relative;z-index:2;display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:4px 2px}
+.snap-chip{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.snap-chip.active{background:#fffc00;color:#000;border-color:#fffc00}
+.snap-shutter{width:70px;height:70px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.16);position:relative;z-index:2}
+.snap-caption-bar{position:relative;z-index:2;width:100%;background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px;display:grid;gap:7px}
 .snap-nav{display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 10px;background:#0a0a0a;border-top:1px solid #222;gap:4px}
 .snap-nav button{background:transparent;border:0;color:#9ca3af;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .snap-nav button.active{color:#fffc00}
@@ -221,7 +233,7 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
   </nav>
  </div>
  <div class="cmdbar"><strong>BEFEHL</strong>´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick</div>
- <div class="sidefoot">VERSION 2.6.6 · <span id="sideProf">PROFIL 1</span></div>
+ <div class="sidefoot">VERSION 2.6.7 · <span id="sideProf">PROFIL 1</span></div>
 </aside>
 
 <main class="main">
@@ -281,13 +293,20 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 </div>
 
 <!-- MODAL -->
-<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><strong id="modalTitle">NEU</strong><button type="button" class="btn sm ghost" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Speichern</button></div></div></div>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><strong id="modalTitle">NEU</strong><button type="button" class="btn sm ghost" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button type="button" class="btn primary" id="saveModal">Speichern</button></div></div></div>
 
 <script>
 (function(){
-var KEY='northstar_v266_clean';
+var KEY='northstar_v267_clean';
 var DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 var PERIOD_TIMES={'1':'07:30 - 08:15','2':'08:15 - 09:00','3':'09:15 - 10:00','4':'10:00 - 10:45','5':'11:05 - 11:50','6':'11:50 - 12:35','7':'12:35 - 13:20','8':'13:20 - 14:05'};
+var SNAP_FILTERS=[
+ {id:'normal',label:'Normal',css:'none'},
+ {id:'bw',label:'S/W',css:'grayscale(1) contrast(1.15)'},
+ {id:'vintage',label:'Vintage',css:'sepia(.55) contrast(1.08) brightness(.95)'},
+ {id:'neon',label:'Neon',css:'hue-rotate(245deg) saturate(2.1) contrast(1.2)'},
+ {id:'cyber',label:'Cyber',css:'hue-rotate(155deg) saturate(1.9) contrast(1.25)'}
+];
 var COUNTRY_SLOTS=[
  {country:'Deutschland',code:'DE',flag:'🇩🇪'},{country:'Frankreich',code:'FR',flag:'🇫🇷'},
  {country:'Großbritannien',code:'GB',flag:'🇬🇧'},{country:'Schweiz',code:'CH',flag:'🇨🇭'},
@@ -309,7 +328,7 @@ function defaultPhone(){
   wallpaper:'ocean',customPhoto:'',appearance:'dark',iconSize:'normal',
   showDock:true,showBatteryPct:true,widgetStyle:'glass',
   widgets:['tasks','focus','quicknote'],wifi:true,airplane:false,bbBest:0,
-  snaps:[],
+  snaps:[],chats:[{id:'C1',from:'Team',text:'Snap-Chat bereit. Mach einen Snap & schick ihn ab!',time:'Heute'}],
   notes:[
    {id:'PN-1',title:'5 WFOSWI 11.1',body:'MAT & REWE Unterlagen parat halten.',updated:'Heute'},
    {id:'PN-2',title:'Spiele',body:'Block Blast & 2048 sind bereit.',updated:'Heute'}
@@ -328,22 +347,42 @@ function defaultSecret(){
 }
 
 function defaultState(){
+ var subjects=[
+  {id:'MAT',name:'MAT',color:'#00b4ff',teacher:'Geb',room:'D 1.09',schedule:'Mo 1.–2. Std',note:'Kurvendiskussion & Analysis'},
+  {id:'DEU',name:'DEU',color:'#ff4da6',teacher:'Hem',room:'D 1.09',schedule:'Mo 3.–4. Std',note:'Erörterung & Textanalyse'},
+  {id:'BWL',name:'BWL',color:'#ffb703',teacher:'Stf',room:'D 1.09',schedule:'Mo 5.–6. Std',note:'Betriebswirtschaftslehre'},
+  {id:'SOA',name:'SOA',color:'#9b5de5',teacher:'Geb',room:'D 3.06',schedule:'Mo 7.–8. Std',note:'Sozialkunde & Politik'},
+  {id:'INF',name:'INF',color:'#00e676',teacher:'Stf',room:'D 3.06',schedule:'Di 1.–2. Std',note:'Informatik & Datenbanken'},
+  {id:'FSP_ENG',name:'FSP_ENG',color:'#ff595e',teacher:'Naj',room:'D 1.09',schedule:'Di 3.–4. Std',note:'Business English'},
+  {id:'REWE',name:'REWE',color:'#00bbf9',teacher:'Hül',room:'D 1.09',schedule:'Di 5.–6. Std',note:'Buchführung & Kostenrechnung'},
+  {id:'REL',name:'REL',color:'#6366f1',teacher:'Rnk, Sei',room:'A -1.05',schedule:'Di 7.–8. Std',note:'Ethik / Religion'},
+  {id:'LIF',name:'LIF',color:'#ff7b00',teacher:'Bej / Wem',room:'E 1.01',schedule:'Mi 1.–2., 5.–8. Std',note:'Lernfeld & Projekt'},
+  {id:'FSP_FRZ',name:'FSP_FRZ',color:'#8ac926',teacher:'Scg',room:'E 1.04',schedule:'Mi 3.–4. Std',note:'Französisch'}
+ ];
+ var timetable=[
+  {id:'ST1',day:'Montag',subject:'MAT',period:'1',time:'07:30 - 08:15',room:'D 1.09',note:'Geb'},
+  {id:'ST2',day:'Montag',subject:'MAT',period:'2',time:'08:15 - 09:00',room:'D 1.09',note:'Geb'},
+  {id:'ST3',day:'Montag',subject:'DEU',period:'3',time:'09:15 - 10:00',room:'D 1.09',note:'Hem'},
+  {id:'ST4',day:'Montag',subject:'DEU',period:'4',time:'10:00 - 10:45',room:'D 1.09',note:'Hem'},
+  {id:'ST5',day:'Montag',subject:'BWL',period:'5',time:'11:05 - 11:50',room:'D 1.09',note:'Stf'},
+  {id:'ST6',day:'Montag',subject:'BWL',period:'6',time:'11:50 - 12:35',room:'D 1.09',note:'Stf'},
+  {id:'ST7',day:'Montag',subject:'SOA',period:'7',time:'12:35 - 13:20',room:'D 3.06',note:'Geb'},
+  {id:'ST8',day:'Montag',subject:'SOA',period:'8',time:'13:20 - 14:05',room:'D 3.06',note:'Geb'},
+  {id:'ST9',day:'Dienstag',subject:'INF',period:'1',time:'07:30 - 08:15',room:'D 3.06',note:'Stf'},
+  {id:'ST10',day:'Dienstag',subject:'INF',period:'2',time:'08:15 - 09:00',room:'D 3.06',note:'Stf'},
+  {id:'ST11',day:'Dienstag',subject:'FSP_ENG',period:'3',time:'09:15 - 10:00',room:'D 1.09',note:'Naj'},
+  {id:'ST12',day:'Dienstag',subject:'REWE',period:'5',time:'11:05 - 11:50',room:'D 1.09',note:'Hül'},
+  {id:'ST13',day:'Dienstag',subject:'REL',period:'7',time:'12:35 - 13:20',room:'A -1.05',note:'Rnk, Sei'},
+  {id:'ST14',day:'Mittwoch',subject:'LIF',period:'1',time:'07:30 - 08:15',room:'E 1.01',note:'Bej / Wem'},
+  {id:'ST15',day:'Mittwoch',subject:'FSP_FRZ',period:'3',time:'09:15 - 10:00',room:'E 1.04',note:'Scg'},
+  {id:'ST16',day:'Mittwoch',subject:'LIF',period:'5',time:'11:05 - 11:50',room:'E 1.01',note:'Bej / Wem'}
+ ];
  return{
   activeProfile:'p1',
   profiles:{
    p1:{
     name:'Profil 1',theme:'dark',
-    subjects:[
-     {id:'MAT',name:'MAT',color:'#00b4ff',teacher:'Geb',room:'D 1.09',schedule:'Mo 1.–2. Std'},
-     {id:'DEU',name:'DEU',color:'#ff4da6',teacher:'Hem',room:'D 1.09',schedule:'Mo 3.–4. Std'},
-     {id:'BWL',name:'BWL',color:'#ffb703',teacher:'Stf',room:'D 1.09',schedule:'Mo 5.–6. Std'},
-     {id:'INF',name:'INF',color:'#00e676',teacher:'Stf',room:'D 3.06',schedule:'Di 1.–2. Std'},
-     {id:'REWE',name:'REWE',color:'#00bbf9',teacher:'Hül',room:'D 1.09',schedule:'Di 5.–6. Std'}
-    ],
-    timetable:[
-     {id:'ST1',day:'Montag',subject:'MAT',period:'1',time:'07:30 - 08:15',room:'D 1.09',note:'Geb'},
-     {id:'ST2',day:'Dienstag',subject:'INF',period:'1',time:'07:30 - 08:15',room:'D 3.06',note:'Stf'}
-    ],
+    subjects:subjects,timetable:timetable,
     lessons:[{id:'LS1',date:'2026-12-16',subject:'MAT',topic:'Kurvendiskussion',homework:'S. 42 Nr. 1–4'}],
     tasks:[
      {id:'TK1',title:'MAT Übungsblatt Kurvendiskussion',subject:'MAT',due:'2026-12-20',prio:'Hoch',done:false,archived:false},
@@ -380,6 +419,7 @@ function loadState(){
    });
    pr.phone=Object.assign(defaultPhone(),pr.phone||{});
    if(!Array.isArray(pr.phone.snaps))pr.phone.snaps=[];
+   if(!Array.isArray(pr.phone.chats))pr.phone.chats=[];
   });
   return p;
  }catch(_){return memFallback||defaultState();}
@@ -391,21 +431,20 @@ function saveState(d){
 
 var state=loadState();
 function prof(){return state.profiles[state.activeProfile]||state.profiles.p1;}
-function subjName(id){var s=prof().subjects.find(function(x){return x.id===id;});return s?s.name:(id||'—');}
-function subjColor(id){var s=prof().subjects.find(function(x){return x.id===id;});return s?s.color:'#4da3d9';}
+function subjById(id){return prof().subjects.find(function(x){return x.id===id;});}
+function subjName(id){var s=subjById(id);return s?s.name:(id||'—');}
+function subjColor(id){var s=subjById(id);return s?s.color:'#4da3d9';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 
 function showErr(msg){
  var b=document.getElementById('errBar');
- if(!b)return;
- b.style.display='block';
- b.textContent='Hinweis: '+msg;
+ if(!b)return;b.style.display='block';b.textContent='Hinweis: '+msg;
 }
 window.onerror=function(msg){showErr(msg);};
 
 var page='dashboard',taskFilter='all',selectedGlobe='',globeYaw=-0.45;
 var phoneOpen=false,phoneApp='home',phoneNoteId=null,phoneNoteSearch='',snapTab='camera',gameTab='menu';
-var snapFacing='environment',snapStream=null,snapStatus='';
+var snapFacing='environment',snapStream=null,snapStatus='',snapFilter='normal',snapDraft=null,snapCaptionColor='#ffffff',snapCaptionPos='bottom';
 var modalSave=null;
 
 function stopSnapCamera(){
@@ -421,24 +460,54 @@ function startSnapCamera(){
  var md=navigator.mediaDevices;
  if(!md||!md.getUserMedia){
   snapStatus='Kamera-API nicht verfügbar – Foto-Upload nutzen.';
-  renderPhone();
-  return;
+  renderPhone();return;
  }
- var opts={video:{facingMode:snapFacing},audio:false};
- md.getUserMedia(opts).then(function(stream){
-  snapStream=stream;
-  snapStatus='';
+ md.getUserMedia({video:{facingMode:snapFacing},audio:false}).then(function(stream){
+  snapStream=stream;snapStatus='';
   var vid=document.getElementById('snapVideo');
   if(vid){
    vid.srcObject=stream;
    vid.classList.toggle('mirror',snapFacing==='user');
-   var p=vid.play();
-   if(p&&p.catch)p.catch(function(){});
+   var p=vid.play();if(p&&p.catch)p.catch(function(){});
   }
  }).catch(function(err){
-  snapStatus='Kamerazugriff blockiert/nicht erlaubt ('+(err&&err.name?err.name:'Fehler')+').';
+  snapStatus='Kamera nicht freigegeben ('+(err&&err.name?err.name:'Fehler')+'). Datei-Upload geht trotzdem.';
   renderPhone();
  });
+}
+
+function openSubjectDossier(subId){
+ var s=subjById(subId);
+ if(!s)return;
+ var d=prof();
+ var sTasks=d.tasks.filter(function(t){return t.subject===s.id;});
+ var sLessons=d.lessons.filter(function(l){return l.subject===s.id;});
+ var sExams=d.exams.filter(function(e){return e.subject===s.id;});
+ document.getElementById('modalTitle').textContent='FACHAKTE · '+s.name;
+ document.getElementById('modalBody').innerHTML=
+  '<div class="kv"><span>Raum</span><span>'+esc(s.room||'—')+'</span></div>'+
+  '<div class="kv"><span>Lehrkraft</span><span>'+esc(s.teacher||'—')+'</span></div>'+
+  '<div class="kv"><span>Zeiten</span><span>'+esc(s.schedule||'—')+'</span></div>'+
+  '<div class="field" style="margin-top:10px"><label>Notiz zur Akte</label><textarea id="dNote">'+esc(s.note||'')+'</textarea></div>'+
+  '<div class="rowitem" style="cursor:default"><div><strong>Aufgaben:</strong> '+sTasks.length+' · <strong>Protokolle:</strong> '+sLessons.length+' · <strong>Prüfungen:</strong> '+sExams.length+'</div></div>'+
+  '<div class="actions"><button type="button" class="btn sm" data-modal="task">＋ Aufgabe</button><button type="button" class="btn sm" data-modal="exam">＋ Prüfung</button><button type="button" class="btn sm danger" id="delSubBtn">Fach löschen</button></div>';
+ document.getElementById('saveModal').textContent='Notiz speichern';
+ modalSave=function(){
+  s.note=(document.getElementById('dNote')||{}).value||'';
+  saveState(state);render();
+ };
+ document.getElementById('modalback').classList.add('show');
+ var delBtn=document.getElementById('delSubBtn');
+ if(delBtn)delBtn.onclick=function(){
+  d.subjects=d.subjects.filter(function(x){return x.id!==s.id;});
+  saveState(state);closeModal();render();
+ };
+}
+
+function closeModal(){
+ modalSave=null;
+ document.getElementById('saveModal').textContent='Speichern';
+ document.getElementById('modalback').classList.remove('show');
 }
 
 function applyTheme(){
@@ -468,11 +537,11 @@ function render(){
   var open=d.tasks.filter(function(t){return !t.done&&!t.archived;});
   var slot=d.timetable[0];
   c.innerHTML=
-   '<div class="pagehead"><div><div class="eyebrow">5 WFOSWI 11.1</div><h1>Leitstelle</h1><div class="sub">Snap-Kamera + Mind Palace INFOs + stabiles iPad-Layout.</div></div><div class="actions"><button type="button" class="btn" data-openphone="1">📱 phone öffnen</button><button type="button" class="btn primary" data-modal="task">+ Aufgabe</button></div></div>'+
-   (slot?'<div class="live-banner" data-go="subjects"><div><div style="font-size:11px;font-weight:800;color:var(--accent)">NÄCHSTE STUNDE</div><div style="font-size:16px;font-weight:800">'+esc(subjName(slot.subject))+' · '+esc(slot.period)+'. Std ('+esc(slot.time)+')</div><div class="sub">Raum '+esc(slot.room)+' · '+esc(slot.note)+'</div></div><span class="btn primary sm">Fachakten →</span></div>':'')+
+   '<div class="pagehead"><div><div class="eyebrow">5 WFOSWI 11.1</div><h1>Leitstelle</h1><div class="sub">Fachakten anklickbar · Snap mit Filtern, Text & Löschen · Mind Palace INFO.</div></div><div class="actions"><button type="button" class="btn" data-openphone="1">📱 phone öffnen</button><button type="button" class="btn primary" data-modal="task">+ Aufgabe</button></div></div>'+
+   (slot?'<div class="live-banner" data-opensub="'+esc(slot.subject)+'"><div><div style="font-size:11px;font-weight:800;color:var(--accent)">NÄCHSTE STUNDE</div><div style="font-size:16px;font-weight:800">'+esc(subjName(slot.subject))+' · '+esc(slot.period)+'. Std ('+esc(slot.time)+')</div><div class="sub">Raum '+esc(slot.room)+' · '+esc(slot.note)+'</div></div><span class="btn primary sm">Akte öffnen →</span></div>':'')+
    '<div class="grid stats">'+
     '<div class="card stat" data-go="tasks"><div class="label">Offene Aufgaben</div><div class="num">'+open.length+'</div><div class="hint">'+d.tasks.length+' gesamt</div></div>'+
-    '<div class="card stat" data-go="subjects"><div class="label">Fächer</div><div class="num">'+d.subjects.length+'</div><div class="hint">Aktiv</div></div>'+
+    '<div class="card stat" data-go="subjects"><div class="label">Fächer</div><div class="num">'+d.subjects.length+'</div><div class="hint">Akten öffnen</div></div>'+
     '<div class="card stat" data-go="exams"><div class="label">Prüfungen</div><div class="num">'+d.exams.length+'</div><div class="hint">Geplant</div></div>'+
    '</div>'+
    '<div class="grid two">'+
@@ -484,14 +553,16 @@ function render(){
   c.innerHTML='<div class="pagehead"><h1>Stundenplan (Untis)</h1><button type="button" class="btn primary" data-modal="slot">+ Stunde</button></div><div class="untis-wrap"><table class="untis-table"><thead><tr><th>Std</th>'+DAYS.map(function(day){return '<th>'+day+'</th>';}).join('')+'</tr></thead><tbody>'+
    ps.map(function(p){return '<tr><td class="std-col"><strong>'+p+'. Std</strong><br><span class="itemmeta">'+PERIOD_TIMES[p]+'</span></td>'+DAYS.map(function(day){
     var s=d.timetable.find(function(x){return x.day===day&&String(x.period)===p;});
-    if(s){var col=subjColor(s.subject);return '<td class="untis-cell"><div class="untis-slot" style="border-color:'+col+'"><strong style="color:'+col+'">'+esc(subjName(s.subject))+'</strong><span class="itemmeta">'+esc(s.room)+'</span></div></td>';}
+    if(s){var col=subjColor(s.subject);return '<td class="untis-cell"><button type="button" class="untis-slot" style="border-color:'+col+'" data-opensub="'+esc(s.subject)+'"><strong style="color:'+col+'">'+esc(subjName(s.subject))+'</strong><span class="itemmeta">'+esc(s.room)+' · '+esc(s.note)+'</span></button></td>';}
     return '<td class="untis-cell"></td>';
    }).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+ }else if(page==='subjects'){
+  c.innerHTML='<div class="pagehead"><h1>Fachakten</h1><button type="button" class="btn primary" data-modal="subject">+ Fach</button></div><div class="grid two">'+d.subjects.map(function(s){return '<div class="card section sub-card" style="border-left-color:'+s.color+'" data-opensub="'+esc(s.id)+'"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:'+s.color+'">'+esc(s.name)+'</strong><span class="badge">Akte →</span></div><div class="itemmeta">Raum '+esc(s.room)+' · '+esc(s.teacher)+' · '+esc(s.schedule)+'</div>'+(s.note?'<div class="itemmeta" style="margin-top:4px">'+esc(s.note)+'</div>':'')+'</div>';}).join('')+'</div>';
  }else if(page==='worldmap'){
   var list=d.subjects.map(function(s,i){return {s:s,slot:COUNTRY_SLOTS[i%COUNTRY_SLOTS.length],lat:((i*37)%90)-40,lon:((i*71)%260)-130};});
   if(!selectedGlobe&&list.length)selectedGlobe=list[0].s.id;
   var act=list.find(function(x){return x.s.id===selectedGlobe;})||list[0];
-  c.innerHTML='<div class="pagehead"><h1>3D-Länderkugel</h1><div class="actions"><button type="button" class="btn" data-spin="-0.4">↺</button><button type="button" class="btn" data-spin="0.4">↻</button></div></div><div class="globe-layout"><div class="globe-stage"><canvas class="globe-canvas" id="globeCanvas" width="420" height="420"></canvas></div><div class="card section">'+(act?'<h2>'+act.slot.flag+' '+esc(act.slot.country)+' · '+esc(act.s.name)+'</h2><div class="kv"><span>Raum</span><span>'+esc(act.s.room)+'</span></div><div class="kv"><span>Lehrer</span><span>'+esc(act.s.teacher)+'</span></div>':'<div class="empty">Keine Fächer.</div>')+'</div></div><div class="card section" style="margin-top:12px"><div class="globe-chip-list">'+list.map(function(x){return '<button type="button" class="globe-chip '+(x.s.id===selectedGlobe?'selected':'')+'" data-pickglobe="'+esc(x.s.id)+'">'+x.slot.flag+' <strong>'+esc(x.s.name)+'</strong></button>';}).join('')+'</div></div>';
+  c.innerHTML='<div class="pagehead"><h1>3D-Länderkugel</h1><div class="actions"><button type="button" class="btn" data-spin="-0.4">↺</button><button type="button" class="btn" data-spin="0.4">↻</button></div></div><div class="globe-layout"><div class="globe-stage"><canvas class="globe-canvas" id="globeCanvas" width="420" height="420"></canvas></div><div class="card section">'+(act?'<h2>'+act.slot.flag+' '+esc(act.slot.country)+' · '+esc(act.s.name)+'</h2><div class="kv"><span>Raum</span><span>'+esc(act.s.room)+'</span></div><div class="kv"><span>Lehrer</span><span>'+esc(act.s.teacher)+'</span></div><button type="button" class="btn sm primary" style="margin-top:10px" data-opensub="'+esc(act.s.id)+'">Fachakte öffnen</button>':'<div class="empty">Keine Fächer.</div>')+'</div></div><div class="card section" style="margin-top:12px"><div class="globe-chip-list">'+list.map(function(x){return '<button type="button" class="globe-chip '+(x.s.id===selectedGlobe?'selected':'')+'" data-pickglobe="'+esc(x.s.id)+'">'+x.slot.flag+' <strong>'+esc(x.s.name)+'</strong></button>';}).join('')+'</div></div>';
   var cv=document.getElementById('globeCanvas');
   if(cv&&cv.getContext){
    var ctx=cv.getContext('2d');ctx.clearRect(0,0,420,420);
@@ -507,8 +578,6 @@ function render(){
   }
  }else if(page==='calendar'){
   c.innerHTML='<div class="pagehead"><h1>Kalender</h1></div><div class="card section"><div class="cal-grid">'+['MO','DI','MI','DO','FR','SA','SO'].map(function(w){return '<div class="cal-dow">'+w+'</div>';}).join('')+Array.from({length:31},function(_,i){var day=i+1;var ds='2026-12-'+(day<10?'0'+day:day);var evs=d.tasks.filter(function(t){return t.due===ds;});return '<div class="cal-day">'+day+evs.map(function(e){return '<div class="cal-ev" style="background:'+subjColor(e.subject)+'">'+esc(e.title)+'</div>';}).join('')+'</div>';}).join('')+'</div></div>';
- }else if(page==='subjects'){
-  c.innerHTML='<div class="pagehead"><h1>Fachakten</h1><button type="button" class="btn primary" data-modal="subject">+ Fach</button></div><div class="grid two">'+d.subjects.map(function(s){return '<div class="card section"><strong>'+esc(s.name)+'</strong><div class="itemmeta">Raum '+esc(s.room)+' · '+esc(s.teacher)+' · '+esc(s.schedule)+'</div></div>';}).join('')+'</div>';
  }else if(page==='lessons'){
   c.innerHTML='<div class="pagehead"><h1>Unterrichtsprotokoll</h1><button type="button" class="btn primary" data-modal="lesson">+ Protokoll</button></div><div class="card section"><table><thead><tr><th>Datum</th><th>Fach</th><th>Thema</th><th>Hausaufgabe</th></tr></thead><tbody>'+d.lessons.map(function(l){return '<tr><td class="mono">'+esc(l.date)+'</td><td>'+esc(subjName(l.subject))+'</td><td>'+esc(l.topic)+'</td><td>'+esc(l.homework)+'</td></tr>';}).join('')+'</tbody></table></div>';
  }else if(page==='tasks'){
@@ -517,7 +586,7 @@ function render(){
   if(taskFilter==='done')list=list.filter(function(t){return t.done;});
   c.innerHTML='<div class="pagehead"><h1>Aufgabenverwaltung</h1><button type="button" class="btn primary" data-modal="task">+ Aufgabe</button></div><div class="card section"><div class="toolbar"><button type="button" class="btn sm '+(taskFilter==='all'?'primary':'')+'" data-tf="all">Alle</button><button type="button" class="btn sm '+(taskFilter==='open'?'primary':'')+'" data-tf="open">Offen</button><button type="button" class="btn sm '+(taskFilter==='done'?'primary':'')+'" data-tf="done">Erledigt</button></div>'+(list.map(function(t){return '<div class="rowitem" data-toggle="'+esc(t.id)+'"><span style="'+(t.done?'text-decoration:line-through;opacity:.6':'')+'">'+esc(t.title)+'</span><span class="badge">'+(t.done?'Erledigt':'Offen')+'</span></div>';}).join('')||'<div class="empty">Keine Aufgaben.</div>')+'</div>';
  }else if(page==='learning'){
-  c.innerHTML='<div class="pagehead"><h1>Lernlabor</h1><button type="button" class="btn primary" data-modal="learning">+ Einheit</button></div><div class="grid two">'+d.learning.map(function(l){return '<div class="card section"><strong>'+esc(l.topic)+'</strong><div class="itemmeta">'+esc(subjName(l.subject))+' · '+l.mastery+'%</div></div>';}).join('')+'</div>';
+  c.innerHTML='<div class="pagehead"><h1>Lernlabor</h1></div><div class="grid two">'+d.learning.map(function(l){return '<div class="card section"><strong>'+esc(l.topic)+'</strong><div class="itemmeta">'+esc(subjName(l.subject))+' · '+l.mastery+'%</div></div>';}).join('')+'</div>';
  }else if(page==='exams'){
   c.innerHTML='<div class="pagehead"><h1>Prüfungsübersicht</h1><button type="button" class="btn primary" data-modal="exam">+ Prüfung</button></div><div class="card section"><table><thead><tr><th>Datum</th><th>Fach</th><th>Prüfung</th><th>Status</th></tr></thead><tbody>'+d.exams.map(function(e){return '<tr><td class="mono">'+esc(e.date)+'</td><td>'+esc(subjName(e.subject))+'</td><td>'+esc(e.title)+'</td><td>'+esc(e.status)+'</td></tr>';}).join('')+'</tbody></table></div>';
  }else if(page==='reports'){
@@ -566,13 +635,18 @@ function gMove(dir){
 }
 
 /* IPHONE */
-function openPhone(){phoneOpen=true;phoneApp='home';phoneNoteId=null;document.getElementById('phoneOverlay').classList.add('show');renderPhone();}
+function openPhone(){phoneOpen=true;phoneApp='home';phoneNoteId=null;snapDraft=null;document.getElementById('phoneOverlay').classList.add('show');renderPhone();}
 function closePhone(){stopSnapCamera();phoneOpen=false;document.getElementById('phoneOverlay').classList.remove('show');}
+
+function currentFilterCss(){
+ var f=SNAP_FILTERS.find(function(x){return x.id===snapFilter;});
+ return f?f.css:'none';
+}
 
 function renderPhone(){
  if(!phoneOpen)return;
  var pd=prof().phone,d=prof();
- if(phoneApp!=='snapchat'||snapTab!=='camera')stopSnapCamera();
+ if(phoneApp!=='snapchat'||snapTab!=='camera'||snapDraft)stopSnapCamera();
  var scr=document.getElementById('iphoneScreen');
  var body=document.getElementById('iphoneBody');
  var dock=document.getElementById('iphoneDock');
@@ -620,19 +694,50 @@ function renderPhone(){
  }else if(phoneApp==='snapchat'){
   var sc='';
   if(snapTab==='camera'){
-   sc='<div class="snap-cam">'+
-    '<video id="snapVideo" class="snap-video" autoplay playsinline muted></video>'+
-    '<div class="snap-hud"><button type="button" class="btn sm" id="snapStartCam">📷 Start</button><button type="button" class="btn sm" id="snapFlipCam">🔄 '+(snapFacing==='user'?'Front':'Rück')+'</button><label class="btn sm" style="margin:0">📁<input type="file" id="snapFile" accept="image/*" capture="environment" style="display:none"></label></div>'+
-    (snapStatus?'<div style="position:relative;z-index:2;background:rgba(0,0,0,.72);padding:6px 10px;border-radius:8px;font-size:11px;text-align:center">'+esc(snapStatus)+'</div>':'')+
-    '<button type="button" class="snap-shutter" id="snapShoot" title="Foto aufnehmen"></button>'+
-   '</div>';
+   var fxChips=SNAP_FILTERS.map(function(f){return '<button type="button" class="snap-chip '+(snapFilter===f.id?'active':'')+'" data-snapfx="'+f.id+'">'+f.label+'</button>';}).join('');
+   if(snapDraft){
+    sc='<div class="snap-cam">'+
+     '<img src="'+snapDraft+'" alt="Draft" class="snap-video" style="filter:'+currentFilterCss()+'">'+
+     '<div class="snap-hud"><button type="button" class="btn sm" id="snapDiscard">✕ Verwerfen</button><span class="badge" style="background:#fffc00;color:#000;border-color:#fffc00">Snap-Vorschau</span></div>'+
+     '<div class="snap-caption-bar">'+
+      '<input id="snapCaptionInp" placeholder="Text auf Snap schreiben…">'+
+      '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap">'+
+       '<select id="snapPosSel" style="width:auto;min-height:30px;padding:3px 7px"><option value="center">Mitte</option><option value="bottom" selected>Unten</option></select>'+
+       '<select id="snapColSel" style="width:auto;min-height:30px;padding:3px 7px"><option value="#ffffff">Weiß</option><option value="#fffc00">Gelb</option><option value="#38bdf8">Cyan</option></select>'+
+       '<button type="button" class="btn sm" id="snapSaveOnly">💾</button>'+
+       '<button type="button" class="btn sm primary" id="snapSendBtn">➤ Senden</button>'+
+      '</div>'+
+     '</div>'+
+    '</div>';
+   }else{
+    sc='<div class="snap-cam">'+
+     '<video id="snapVideo" class="snap-video snap-fx-'+snapFilter+'" autoplay playsinline muted></video>'+
+     '<div class="snap-hud"><button type="button" class="btn sm" id="snapStartCam">📷 Start</button><button type="button" class="btn sm" id="snapFlipCam">🔄 '+(snapFacing==='user'?'Front':'Rück')+'</button><label class="btn sm" style="margin:0">📁<input type="file" id="snapFile" accept="image/*" capture="environment" style="display:none"></label></div>'+
+     (snapStatus?'<div style="position:relative;z-index:2;background:rgba(0,0,0,.72);padding:6px 10px;border-radius:8px;font-size:11px;text-align:center">'+esc(snapStatus)+'</div>':'')+
+     '<div style="position:relative;z-index:2;width:100%;display:grid;gap:8px;justify-items:center"><div class="snap-filters">'+fxChips+'</div><button type="button" class="snap-shutter" id="snapShoot" title="Foto aufnehmen"></button></div>'+
+    '</div>';
+   }
   }else if(snapTab==='stories'){
-   sc='<div class="apple-group" style="background:#141414">'+(pd.snaps.length?pd.snaps.map(function(s){return '<div class="apple-row" style="flex-direction:column;align-items:stretch;gap:6px"><img src="'+s.img+'" alt="Snap" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px"><span class="itemmeta">'+esc(s.time)+'</span></div>';}).join(''):'<div class="apple-row"><span>Noch keine Snaps aufgenommen.</span></div>')+'</div>';
+   sc='<div style="display:flex;justify-content:space-between;align-items:center"><strong>Gespeicherte Snaps ('+pd.snaps.length+')</strong>'+(pd.snaps.length?'<button type="button" class="btn sm danger" id="snapClearAll">Alle löschen</button>':'')+'</div>'+
+    '<div class="apple-group" style="background:#141414">'+(pd.snaps.length?pd.snaps.map(function(s){
+     return '<div class="apple-row" style="flex-direction:column;align-items:stretch;gap:6px">'+
+      '<div style="position:relative"><img src="'+s.img+'" alt="Snap" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;filter:'+(s.filterCss||'none')+'">'+(s.caption?'<div style="position:absolute;'+(s.pos==='center'?'top:45%':'bottom:10px')+';left:8px;right:8px;text-align:center;font-weight:800;text-shadow:0 2px 6px #000;color:'+(s.color||'#fff')+'">'+esc(s.caption)+'</div>':'')+'</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span class="itemmeta">'+esc(s.time)+' · '+esc(s.filterLabel||'Normal')+'</span><button type="button" class="btn sm danger" data-delsnap="'+esc(s.id)+'">Löschen</button></div>'+
+     '</div>';
+    }).join(''):'<div class="apple-row"><span>Noch keine Snaps.</span></div>')+'</div>';
+  }else if(snapTab==='chat'){
+   sc='<div class="apple-group" style="background:#141414">'+(pd.chats.map(function(ch){
+    return '<div class="apple-row" style="flex-direction:column;align-items:stretch;gap:6px">'+
+     '<div style="display:flex;justify-content:space-between"><strong>'+esc(ch.from)+'</strong><span class="itemmeta">'+esc(ch.time)+'</span></div>'+
+     (ch.img?'<img src="'+ch.img+'" alt="Snap" style="width:100%;max-height:180px;object-fit:cover;border-radius:8px;filter:'+(ch.filterCss||'none')+'">':'')+
+     '<div>'+esc(ch.text||'')+'</div>'+
+    '</div>';
+   }).join(''))+'</div>';
   }else{
    sc='<div class="snap-cam"><strong>'+snapTab.toUpperCase()+'</strong></div>';
   }
-  body.innerHTML='<div class="snap-app"><div class="snap-top"><strong>Snapchat</strong><button type="button" class="btn sm ghost" data-papp="home">Home</button></div><div class="snap-body">'+sc+'</div><div class="snap-nav"><button type="button" class="'+(snapTab==='map'?'active':'')+'" data-st="map">📍<span>Map</span></button><button type="button" class="'+(snapTab==='chat'?'active':'')+'" data-st="chat">💬<span>Chat</span></button><button type="button" class="'+(snapTab==='camera'?'active':'')+'" data-st="camera">⭕<span>Cam</span></button><button type="button" class="'+(snapTab==='stories'?'active':'')+'" data-st="stories">👥<span>Snaps ('+pd.snaps.length+')</span></button><button type="button" class="'+(snapTab==='clips'?'active':'')+'" data-st="clips">▶<span>Clips</span></button></div></div>';
-  if(snapTab==='camera')startSnapCamera();
+  body.innerHTML='<div class="snap-app"><div class="snap-top"><strong>👻 Snapchat</strong><button type="button" class="btn sm ghost" data-papp="home">Home</button></div><div class="snap-body">'+sc+'</div><div class="snap-nav"><button type="button" class="'+(snapTab==='map'?'active':'')+'" data-st="map">📍<span>Map</span></button><button type="button" class="'+(snapTab==='chat'?'active':'')+'" data-st="chat">💬<span>Chat</span></button><button type="button" class="'+(snapTab==='camera'?'active':'')+'" data-st="camera">⭕<span>Cam</span></button><button type="button" class="'+(snapTab==='stories'?'active':'')+'" data-st="stories">👥<span>Snaps ('+pd.snaps.length+')</span></button><button type="button" class="'+(snapTab==='clips'?'active':'')+'" data-st="clips">▶<span>Clips</span></button></div></div>';
+  if(snapTab==='camera'&&!snapDraft)startSnapCamera();
  }else if(phoneApp==='games'){
   if(gameTab==='menu'){
    body.innerHTML='<div class="apple-app"><div style="display:flex;justify-content:space-between"><strong>🎮 Spiele</strong><button type="button" class="btn sm" data-papp="home">Home</button></div><div class="apple-group"><button type="button" class="apple-row" style="width:100%;border:0;background:transparent;color:inherit" data-gtab="bb"><strong>🧱 Block Blast (Best '+(pd.bbBest||0)+')</strong><span>▶</span></button><button type="button" class="apple-row" style="width:100%;border:0;background:transparent;color:inherit" data-gtab="2048"><strong>🔢 2048</strong><span>▶</span></button></div></div>';
@@ -656,7 +761,7 @@ function renderJane(){
  document.getElementById('janeBody').innerHTML=
   '<div class="jane-card" style="display:grid;gap:8px">'+
    '<input id="jInp" placeholder="Neuer Eintrag…">'+
-   '<input id="jInfo" placeholder="INFO zu diesem Eintrag (z. B. Quelle, Raum, Hinweis)…">'+
+   '<input id="jInfo" placeholder="INFO zu diesem Eintrag…">'+
    '<button type="button" class="jane-btn" id="jAdd">+ Eintrag mit INFO speichern</button>'+
   '</div>'+
   (s.notes.length?s.notes.map(function(n){
@@ -676,13 +781,14 @@ document.addEventListener('click',function(e){
  if(el.closest('#sideJaneBtn')){document.getElementById('janeOverlay').classList.add('show');renderJane();return;}
  if(el.closest('#menuBtn')){document.getElementById('sidebar').classList.toggle('open');return;}
  if(el.closest('#iphoneCloseBtn')){closePhone();return;}
- if(el.closest('#iphoneHomeBtn')){stopSnapCamera();phoneApp='home';phoneNoteId=null;renderPhone();return;}
+ if(el.closest('#iphoneHomeBtn')){stopSnapCamera();snapDraft=null;phoneApp='home';phoneNoteId=null;renderPhone();return;}
  if(el.closest('#janeExitBtn')){document.getElementById('janeOverlay').classList.remove('show');return;}
  if(el.closest('#openPdfBtn')){document.getElementById('pdfSheet').innerHTML='<h1>NORTHSTAR BERICHT</h1><p>Aufgaben: '+prof().tasks.length+' · Fächer: '+prof().subjects.length+'</p>';document.getElementById('pdfOverlay').classList.add('show');return;}
  if(el.closest('#pdfCloseBtn')){document.getElementById('pdfOverlay').classList.remove('show');return;}
  if(el.closest('#pdfPrintBtn')){window.print();return;}
  if(el.closest('#timerBtn')){state.timer.running=!state.timer.running;saveState(state);return;}
 
+ var openSub=el.closest('[data-opensub]');if(openSub){openSubjectDossier(openSub.dataset.opensub);return;}
  var goEl=el.closest('[data-go]');if(goEl){go(goEl.dataset.go);return;}
  var tfEl=el.closest('[data-tf]');if(tfEl){taskFilter=tfEl.dataset.tf;render();return;}
  var tgEl=el.closest('[data-toggle]');if(tgEl){var t=prof().tasks.find(function(x){return x.id===tgEl.dataset.toggle;});if(t){t.done=!t.done;saveState(state);render();}return;}
@@ -693,28 +799,32 @@ document.addEventListener('click',function(e){
 
  var modEl=el.closest('[data-modal]');
  if(modEl){
-  var kind=modEl.dataset.modal;
+  var kind=modEl.dataset.modal,d=prof();
   document.getElementById('modalback').classList.add('show');
   if(kind==='task'){
    document.getElementById('modalTitle').textContent='Neue Aufgabe';
    document.getElementById('modalBody').innerHTML='<div class="field"><label>Titel</label><input id="mTitle"></div><div class="field"><label>Fällig</label><input type="date" id="mDue" value="2026-12-23"></div>';
-   modalSave=function(){var v=document.getElementById('mTitle').value.trim();if(!v)return;prof().tasks.unshift({id:'TK'+Date.now(),title:v,subject:'MAT',due:document.getElementById('mDue').value,done:false,archived:false});saveState(state);render();};
+   modalSave=function(){var v=document.getElementById('mTitle').value.trim();if(!v)return;d.tasks.unshift({id:'TK'+Date.now(),title:v,subject:'MAT',due:document.getElementById('mDue').value,done:false,archived:false});saveState(state);render();};
   }else if(kind==='subject'){
    document.getElementById('modalTitle').textContent='Neues Fach';
-   document.getElementById('modalBody').innerHTML='<div class="field"><label>Name</label><input id="mName"></div><div class="field"><label>Raum</label><input id="mRoom" value="D 1.09"></div>';
-   modalSave=function(){var v=document.getElementById('mName').value.trim();if(!v)return;prof().subjects.push({id:v,name:v,color:'#4da3d9',teacher:'',room:document.getElementById('mRoom').value,schedule:''});saveState(state);render();};
+   document.getElementById('modalBody').innerHTML='<div class="field"><label>Name</label><input id="mName"></div><div class="field"><label>Raum</label><input id="mRoom" value="D 1.09"></div><div class="field"><label>Lehrkraft</label><input id="mTeach"></div>';
+   modalSave=function(){var v=document.getElementById('mName').value.trim();if(!v)return;d.subjects.push({id:v,name:v,color:'#4da3d9',teacher:document.getElementById('mTeach').value,room:document.getElementById('mRoom').value,schedule:'',note:''});saveState(state);render();};
+  }else if(kind==='slot'){
+   document.getElementById('modalTitle').textContent='Neue Stunde';
+   document.getElementById('modalBody').innerHTML='<div class="field"><label>Tag</label><select id="mDay">'+DAYS.map(function(day){return '<option>'+day+'</option>';}).join('')+'</select></div><div class="field"><label>Stunde</label><select id="mPer"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div><div class="field"><label>Fach</label><select id="mSub">'+d.subjects.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>';}).join('')+'</select></div>';
+   modalSave=function(){var p=document.getElementById('mPer').value;d.timetable.push({id:'ST'+Date.now(),day:document.getElementById('mDay').value,subject:document.getElementById('mSub').value,period:p,time:PERIOD_TIMES[p]||'',room:'D 1.09',note:''});saveState(state);render();};
   }else if(kind==='exam'){
    document.getElementById('modalTitle').textContent='Neue Prüfung';
    document.getElementById('modalBody').innerHTML='<div class="field"><label>Titel</label><input id="mTitle"></div><div class="field"><label>Datum</label><input type="date" id="mDue" value="2026-12-24"></div>';
-   modalSave=function(){var v=document.getElementById('mTitle').value.trim();if(!v)return;prof().exams.push({id:'EX'+Date.now(),title:v,subject:'MAT',date:document.getElementById('mDue').value,status:'Geplant'});saveState(state);render();};
+   modalSave=function(){var v=document.getElementById('mTitle').value.trim();if(!v)return;d.exams.push({id:'EX'+Date.now(),title:v,subject:'MAT',date:document.getElementById('mDue').value,status:'Geplant'});saveState(state);render();};
   }
   return;
  }
- if(el.closest('#closeModal')||el.closest('#cancelModal')){modalSave=null;document.getElementById('modalback').classList.remove('show');return;}
- if(el.closest('#saveModal')){if(modalSave)modalSave();modalSave=null;document.getElementById('modalback').classList.remove('show');return;}
+ if(el.closest('#closeModal')||el.closest('#cancelModal')){closeModal();return;}
+ if(el.closest('#saveModal')){if(modalSave)modalSave();closeModal();return;}
 
- /* iPhone & Snap Kamera */
- var papp=el.closest('[data-papp]');if(papp){phoneApp=papp.dataset.papp;phoneNoteId=null;renderPhone();return;}
+ /* iPhone & Snap */
+ var papp=el.closest('[data-papp]');if(papp){phoneApp=papp.dataset.papp;phoneNoteId=null;snapDraft=null;renderPhone();return;}
  var gtab=el.closest('[data-gtab]');if(gtab){gameTab=gtab.dataset.gtab;renderPhone();return;}
  var bbsel=el.closest('[data-bbsel]');if(bbsel){bbSel=parseInt(bbsel.dataset.bbsel,10);renderPhone();return;}
  var bb=el.closest('[data-bb]');if(bb){var rc=bb.dataset.bb.split(',');bbPlace(parseInt(rc[0],10),parseInt(rc[1],10));renderPhone();return;}
@@ -723,9 +833,10 @@ document.addEventListener('click',function(e){
  if(el.closest('#gReset')){gReset();renderPhone();return;}
  var wall=el.closest('[data-wall]');if(wall){prof().phone.wallpaper=wall.dataset.wall;prof().phone.customPhoto='';saveState(state);renderPhone();return;}
  if(el.closest('#psClear')){prof().phone.customPhoto='';saveState(state);renderPhone();return;}
- var st=el.closest('[data-st]');if(st){snapTab=st.dataset.st;renderPhone();return;}
+ var st=el.closest('[data-st]');if(st){snapTab=st.dataset.st;snapDraft=null;renderPhone();return;}
+ var sfx=el.closest('[data-snapfx]');if(sfx){snapFilter=sfx.dataset.snapfx;renderPhone();return;}
  if(el.closest('#snapStartCam')){startSnapCamera();return;}
- if(el.closest('#snapFlipCam')){snapFacing=(snapFacing==='environment'?'user':'environment');startSnapCamera();renderPhone();return;}
+ if(el.closest('#snapFlipCam')){snapFacing=(snapFacing==='environment'?'user':'environment');startSnapCamera();return;}
  if(el.closest('#snapShoot')){
   var vid=document.getElementById('snapVideo');
   if(vid&&vid.videoWidth){
@@ -733,10 +844,41 @@ document.addEventListener('click',function(e){
    var ctx=cv.getContext('2d');
    if(snapFacing==='user'){ctx.translate(cv.width,0);ctx.scale(-1,1);}
    ctx.drawImage(vid,0,0);
-   prof().phone.snaps.unshift({img:cv.toDataURL('image/jpeg',0.75),time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})});
-   saveState(state);snapStatus='Snap gespeichert!';renderPhone();
-  }else{snapStatus='Kamera noch nicht aktiv – erst Starten oder Datei wählen.';renderPhone();}
+   snapDraft=cv.toDataURL('image/jpeg',0.78);
+   stopSnapCamera();
+   renderPhone();
+  }else{snapStatus='Kamera noch nicht aktiv – Starten oder Foto wählen.';renderPhone();}
   return;
+ }
+ if(el.closest('#snapDiscard')){snapDraft=null;renderPhone();return;}
+ if(el.closest('#snapSaveOnly')||el.closest('#snapSendBtn')){
+  var pd=prof().phone;
+  var cap=((document.getElementById('snapCaptionInp')||{}).value||'').trim();
+  var pos=(document.getElementById('snapPosSel')||{}).value||'bottom';
+  var col=(document.getElementById('snapColSel')||{}).value||'#ffffff';
+  var fxObj=SNAP_FILTERS.find(function(x){return x.id===snapFilter;})||SNAP_FILTERS[0];
+  var ts=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  var item={id:'SN'+Date.now(),img:snapDraft,caption:cap,pos:pos,color:col,filterCss:fxObj.css,filterLabel:fxObj.label,time:ts};
+  pd.snaps.unshift(item);
+  if(el.closest('#snapSendBtn')){
+   pd.chats.unshift({id:'CH'+Date.now(),from:'Du',text:cap||'📷 Snap gesendet',img:snapDraft,filterCss:fxObj.css,time:ts});
+   snapTab='chat';
+  }else{
+   snapTab='stories';
+  }
+  snapDraft=null;
+  saveState(state);
+  renderPhone();
+  return;
+ }
+ var delSnap=el.closest('[data-delsnap]');
+ if(delSnap){
+  var pd=prof().phone;
+  pd.snaps=pd.snaps.filter(function(x){return x.id!==delSnap.dataset.delsnap;});
+  saveState(state);renderPhone();return;
+ }
+ if(el.closest('#snapClearAll')){
+  prof().phone.snaps=[];saveState(state);renderPhone();return;
  }
  if(el.closest('#gGo')){var q=encodeURIComponent((document.getElementById('gQ')||{}).value||'Homburg');window.open('https://www.google.com/search?q='+q,'_blank','noopener');return;}
  var on=el.closest('[data-opennote]');if(on){phoneNoteId=on.dataset.opennote;renderPhone();return;}
@@ -750,7 +892,7 @@ document.addEventListener('click',function(e){
   if(v){prof().secret.notes.unshift({id:'MP'+Date.now(),text:v,info:inf||'INFO: Eigener Eintrag.'});saveState(state);renderJane();}
   return;
  }
- var jd=el.closest('[data-jdel]');if(jd){prof().secret.notes=prof().secret.notes.filter(function(x){return x.id!==jd.dataset.jdel;});saveState(state);renderJane();return;}
+ var jd=el.closest('[data-jdel]');if(jd){prof().secret.notes=prof().secret.notes.filter(function(x){return x.id!==jd.dataset.jdel;});saveState(state);renderJane();}
 });
 
 document.addEventListener('change',function(e){
@@ -764,7 +906,7 @@ document.addEventListener('change',function(e){
  if(e.target.id==='psApp'){pd.appearance=e.target.value;saveState(state);renderPhone();}
  if(e.target.id==='psSz'){pd.iconSize=e.target.value;saveState(state);renderPhone();}
  if(e.target.id==='psPhoto'){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){pd.customPhoto=r.result;saveState(state);renderPhone();};r.readAsDataURL(f);}
- if(e.target.id==='snapFile'){var sf=e.target.files&&e.target.files[0];if(!sf)return;var sr=new FileReader();sr.onload=function(){pd.snaps.unshift({img:sr.result,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})});saveState(state);snapTab='stories';renderPhone();};sr.readAsDataURL(sf);}
+ if(e.target.id==='snapFile'){var sf=e.target.files&&e.target.files[0];if(!sf)return;var sr=new FileReader();sr.onload=function(){snapDraft=sr.result;stopSnapCamera();renderPhone();};sr.readAsDataURL(sf);}
  var ji=e.target.closest('[data-jinfo]');
  if(ji){var n=prof().secret.notes.find(function(x){return x.id===ji.dataset.jinfo;});if(n){n.info=ji.value;saveState(state);}}
 });
