@@ -34,10 +34,11 @@
  --radius:9px;
  --glow:none;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
-html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-wrap:break-word;word-wrap:break-word}
-button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
-button,[role="button"],.click,.untis-slot,.untis-empty,.cal-day,.globe-chip,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn{cursor:pointer;touch-action:manipulation}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(77,163,217,.22);min-width:0}
+html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font-family);font-size:var(--font-size);font-weight:var(--font-weight);line-height:1.45;overflow-wrap:break-word;word-wrap:break-word;touch-action:manipulation}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;touch-action:manipulation}
+button,[role="button"],.click,.untis-slot,.untis-empty,.cal-day,.globe-chip,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:auto;-webkit-user-select:auto}
 
 .kbd-focus{
  outline:2px solid var(--accent)!important;
@@ -192,8 +193,9 @@ button,[role="button"],.click,.untis-slot,.untis-empty,.cal-day,.globe-chip,.pro
 h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height:1.25}
 .sub{color:var(--muted);font-size:0.88em}
 .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;display:inline-flex;align-items:center;gap:6px;transition:.15s;line-height:1.3;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:calc(var(--radius) - 2px);font-size:0.86em;display:inline-flex;align-items:center;gap:6px;transition:.12s;line-height:1.3;max-width:100%}
 .btn:hover{border-color:var(--accent);background:var(--hover)}
+.btn:active{transform:scale(0.98)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700;box-shadow:var(--glow)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn.danger{background:rgba(228,119,119,.16);border-color:var(--red);color:var(--red)}
@@ -201,7 +203,7 @@ h1{font-size:1.55em;margin:3px 0;letter-spacing:.2px;font-weight:800;line-height
 
 .grid{display:grid;gap:12px}
 .stats{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:.15s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:.12s}
 .stat{padding:14px}
 .stat.click:hover{border-color:var(--accent);background:var(--hover);box-shadow:var(--glow)}
 .stat .label{font-size:0.72em;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
@@ -576,7 +578,7 @@ footer{padding:18px 0;color:var(--muted);font-size:0.75em;text-align:center}
   <strong id="cmdContextLabel">BEFEHL: LEITSTELLE</strong>
   <span id="cmdHintText">´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick · U Plan</span>
  </div>
- <div class="sidefoot">VERSION 2.6.1 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
+ <div class="sidefoot">VERSION 2.6.2 · 5 WFOSWI 11.1<br><span id="sideProfileFoot">PROFIL 1 · SCHULE</span></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -1063,9 +1065,7 @@ function updateHoverTargetAtCursor(){
  }
  lastHoverEl=null;
  if(!vMouseMode||!ch)return;
- ch.style.display='none';
  const target=document.elementFromPoint(vMouseX,vMouseY);
- ch.style.display='block';
  if(!target)return;
  const clickable=target.closest('button,a,input,select,textarea,[role="button"],.untis-slot,.untis-empty,.cal-day,.globe-chip,.rowitem.click,.stat.click,.minirow.click,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn');
  if(clickable&&clickable!==ch){
@@ -1125,10 +1125,7 @@ function virtualMouseLoop(ts){
   const hitBot=(vMouseY>=window.innerHeight-10&&vy>0);
   if(hitTop||hitBot){
    const step=(hitBot?1:-1)*speed*0.75*dt;
-   const ch=document.getElementById('vCrosshair');
-   if(ch)ch.style.display='none';
    const under=document.elementFromPoint(vMouseX,vMouseY);
-   if(ch)ch.style.display='block';
    const scroller=under&&under.closest('.iphone-body,.pdf-scroll,.modal,.jane-overlay,.sidebar');
    if(scroller&&scroller.scrollHeight>scroller.clientHeight){
     scroller.scrollTop+=step;
@@ -1174,19 +1171,20 @@ function triggerVirtualClick(){
  ch.classList.add('clicking');
  setTimeout(()=>ch.classList.remove('clicking'),140);
 
- ch.style.display='none';
  const target=document.elementFromPoint(vMouseX,vMouseY);
- ch.style.display='block';
  if(!target)return;
 
  const el=target.closest('button,a,input,select,textarea,[role="button"],.untis-slot,.untis-empty,.cal-day,.globe-chip,.rowitem.click,.stat.click,.minirow.click,.profilecard,.presetbtn,.ios-tab,.iphone-appbtn')||target;
+ if(el.tagName==='INPUT'&&el.type==='checkbox'){
+  el.checked=!el.checked;
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+  return;
+ }
  if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){
   if(typeof el.focus==='function'){try{el.focus({preventScroll:true});}catch(_){}}
-  el.click();
   return;
  }
  el.click();
- setTimeout(()=>renderVirtualCursor(),40);
 }
 
 function closeTopOverlayOrModal(){
@@ -1734,7 +1732,7 @@ function renderDashboard(c){
  const avg=d.learning.length?Math.round(d.learning.reduce((a,b)=>a+(+b.mastery||0),0)/d.learning.length):0;
  const cur=getCurrentPeriodInfo();
  const bannerHtml=cur.slot?`
-  <div class="live-period-banner" id="livePeriodBanner">
+  <div class="live-period-banner" id="livePeriodBanner" data-opensub="${esc(cur.slot.subject)}">
    <div>
     <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:var(--accent)">${cur.live?'JETZT IM UNTERRICHT':'HEUTIGER UNTERRICHT · '+esc(cur.day.toUpperCase())}</div>
     <div style="font-size:16px;font-weight:800;margin-top:2px">${esc(subjName(cur.slot.subject))} · ${esc(cur.slot.period||'')}. Std (${esc(cur.slot.time||'')})</div>
@@ -1748,10 +1746,10 @@ function renderDashboard(c){
   <div class="pagehead">
    <div><div class="eyebrow">COMMAND CENTER · ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div><h1>Leitstelle</h1><div class="sub">Aktuelle Übersicht für Aufgaben, Unterricht, Prüfungen und Lernstand.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="dashInfoBtn" title="Info zur Leitstelle">i</button>
+    <button type="button" class="kbd-item btn" data-info="dashboard" title="Info zur Leitstelle">i</button>
     <button type="button" class="kbd-item btn" data-go="timetable">⊞ Stundenplan</button>
     <button type="button" class="kbd-item btn" data-go="worldmap">◎ 3D-Länderkugel</button>
-    <button type="button" class="kbd-item btn primary" id="quickAddTask">+ Neue Aufgabe</button>
+    <button type="button" class="kbd-item btn primary" data-action="newTask">+ Neue Aufgabe</button>
    </div>
   </div>
   ${bannerHtml}
@@ -1772,13 +1770,6 @@ function renderDashboard(c){
    </div>
   </div>
  `;
- c.querySelector('#dashInfoBtn').addEventListener('click',()=>showPageInfo('LEITSTELLE','Die Leitstelle zeigt dir deinen aktuellen Unterricht, offene Aufgaben, Prüfungen und den durchschnittlichen Lernstand.'));
- const lpb=c.querySelector('#livePeriodBanner');
- if(lpb&&cur.slot)lpb.addEventListener('click',()=>openSubjectDossier(cur.slot.subject));
- c.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.getAttribute('data-go'))));
- c.querySelector('#quickAddTask').addEventListener('click',()=>openTaskModal());
- c.querySelectorAll('[data-opentask]').forEach(r=>r.addEventListener('click',()=>openTaskDossier(r.getAttribute('data-opentask'))));
- c.querySelectorAll('[data-openexam]').forEach(r=>r.addEventListener('click',()=>openExamDossier(r.getAttribute('data-openexam'))));
 }
 
 /* =====================================================================
@@ -1794,8 +1785,8 @@ function renderTimetable(c){
   <div class="pagehead">
    <div><div class="eyebrow">UNTIS-STUNDENPLAN · ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div><h1>Stundenplan</h1><div class="sub">Klicke auf eine Stunde zum Bearbeiten oder auf ein freies Feld zum Eintragen.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="ttInfoBtn" title="Info zum Stundenplan">i</button>
-    <button type="button" class="kbd-item btn primary" id="addSlotBtn">+ Stunde hinzufügen</button>
+    <button type="button" class="kbd-item btn" data-info="timetable" title="Info zum Stundenplan">i</button>
+    <button type="button" class="kbd-item btn primary" data-action="newSlot">+ Stunde hinzufügen</button>
    </div>
   </div>
   <div class="untis-wrap">
@@ -1824,13 +1815,6 @@ function renderTimetable(c){
    </table>
   </div>
  `;
- c.querySelector('#ttInfoBtn').addEventListener('click',()=>showPageInfo('STUNDENPLAN (UNTIS)','Jedes Fach hat seine feste Farbe. Klicke auf eine belegte Stunde zum Ändern oder auf „+“ für einen neuen Eintrag.'));
- c.querySelector('#addSlotBtn').addEventListener('click',()=>openSlotModal());
- c.querySelectorAll('[data-editslot]').forEach(b=>b.addEventListener('click',()=>openSlotModal(b.getAttribute('data-editslot'))));
- c.querySelectorAll('[data-newslot]').forEach(b=>{
-  const [day,period]=b.getAttribute('data-newslot').split('|');
-  b.addEventListener('click',()=>openSlotModal(null,{day,period}));
- });
 }
 
 function openSlotModal(id=null,preset={}){
@@ -1896,9 +1880,9 @@ function renderWorldMap(c){
   <div class="pagehead">
    <div><div class="eyebrow">LÄNDER-ATLAS · JEDEM LAND EIN FACH</div><h1>3D-Länderkugel</h1><div class="sub">Kräftige Weltkugel mit Länderzuordnung für jedes Fach. Ziehen zum Drehen, antippen zum Auswählen.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="wmInfoBtn" title="Info">i</button>
-    <button type="button" class="kbd-item btn" id="globeSpinLeft">↺ Drehen</button>
-    <button type="button" class="kbd-item btn" id="globeSpinRight">↻ Drehen</button>
+    <button type="button" class="kbd-item btn" data-info="worldmap" title="Info">i</button>
+    <button type="button" class="kbd-item btn" data-globe-spin="-0.35">↺ Drehen</button>
+    <button type="button" class="kbd-item btn" data-globe-spin="0.35">↻ Drehen</button>
    </div>
   </div>
   <div class="globe-layout">
@@ -1915,7 +1899,7 @@ function renderWorldMap(c){
      <div class="kv"><span>Unterricht</span><span>${esc(activeAssign.subject.schedule||'—')}</span></div>
      <div class="detailbox">${esc(activeAssign.subject.notes||'Keine weiteren Notizen.')}</div>
      <div class="actions" style="margin-top:12px">
-      <button type="button" class="kbd-item btn primary" id="openGlobeSubjectDossier">Fachakte öffnen →</button>
+      <button type="button" class="kbd-item btn primary" data-opensub="${esc(activeAssign.subject.id)}">Fachakte öffnen →</button>
       <button type="button" class="kbd-item btn" data-go="subjects">Alle Fächer</button>
      </div>
     `:'<div class="empty">Noch keine Fächer angelegt.</div>'}
@@ -1934,23 +1918,6 @@ function renderWorldMap(c){
    </div>
   </div>
  `;
-
- c.querySelector('#wmInfoBtn').addEventListener('click',()=>showPageInfo('3D-LÄNDERKUGEL','Jedes Fach ist fest einem Land auf der Weltkugel zugeordnet. Die Kugel ist blickdicht mit klaren Kontinenten und Ländermarkern gezeichnet.'));
- c.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.getAttribute('data-go'))));
- const openD=c.querySelector('#openGlobeSubjectDossier');
- if(openD&&activeAssign)openD.addEventListener('click',()=>openSubjectDossier(activeAssign.subject.id));
-
- c.querySelectorAll('[data-pickglobe]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-   selectedGlobeSubjectId=btn.getAttribute('data-pickglobe');
-   const found=assignments.find(a=>a.subject.id===selectedGlobeSubjectId);
-   if(found){
-    globeYaw=-(found.lon*Math.PI/180);
-    globePitch=(found.lat*Math.PI/180)*0.55;
-   }
-   renderWorldMap(c);
-  });
- });
 
  const canvas=c.querySelector('#globeCanvas');
  if(!canvas)return;
@@ -2097,16 +2064,11 @@ function renderWorldMap(c){
 
  drawGlobe();
 
- const sl=c.querySelector('#globeSpinLeft');
- const sr=c.querySelector('#globeSpinRight');
- if(sl)sl.addEventListener('click',()=>{globeYaw-=0.35;drawGlobe();});
- if(sr)sr.addEventListener('click',()=>{globeYaw+=0.35;drawGlobe();});
-
  let dragging=false,moved=false,lx=0,ly=0;
- canvas.addEventListener('pointerdown',e=>{
+ const onDown=e=>{
   dragging=true;moved=false;lx=e.clientX;ly=e.clientY;
- });
- window.addEventListener('pointermove',e=>{
+ };
+ const onMove=e=>{
   if(!dragging)return;
   const dx=e.clientX-lx,dy=e.clientY-ly;
   if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
@@ -2114,8 +2076,8 @@ function renderWorldMap(c){
   globeYaw+=dx*0.012;
   globePitch=Math.max(-1.1,Math.min(1.1,globePitch+dy*0.012));
   drawGlobe();
- });
- window.addEventListener('pointerup',e=>{
+ };
+ const onUp=e=>{
   if(!dragging)return;
   dragging=false;
   if(!moved){
@@ -2131,7 +2093,10 @@ function renderWorldMap(c){
     }
    }
   }
- });
+ };
+ canvas.addEventListener('pointerdown',onDown);
+ window.addEventListener('pointermove',onMove);
+ window.addEventListener('pointerup',onUp);
 }
 
 /* =====================================================================
@@ -2176,11 +2141,11 @@ function renderCalendar(c){
   <div class="pagehead">
    <div><div class="eyebrow">TERMINPLANER · MONATSANSICHT</div><h1>Kalender</h1><div class="sub">Aufgaben, Prüfungen und Protokolle nach Datum. Klicke auf einen Tag für einen neuen Eintrag.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="calInfoBtn" title="Info">i</button>
-    <button type="button" class="kbd-item btn" id="calPrev">←</button>
+    <button type="button" class="kbd-item btn" data-info="calendar" title="Info">i</button>
+    <button type="button" class="kbd-item btn" data-calnav="-1">←</button>
     <span class="badge" style="padding:7px 11px;font-size:12px">${esc(monthLabel.toUpperCase())}</span>
-    <button type="button" class="kbd-item btn" id="calNext">→</button>
-    <button type="button" class="kbd-item btn primary" id="calAddTask">+ Termin / Aufgabe</button>
+    <button type="button" class="kbd-item btn" data-calnav="1">→</button>
+    <button type="button" class="kbd-item btn primary" data-action="newTask">+ Termin / Aufgabe</button>
    </div>
   </div>
   <div class="card section">
@@ -2199,27 +2164,6 @@ function renderCalendar(c){
    </div>
   </div>
  `;
- c.querySelector('#calInfoBtn').addEventListener('click',()=>showPageInfo('KALENDER','Hier siehst du Fälligkeiten von Aufgaben, Prüfungstermine und Protokolldaten in einer Monatsübersicht.'));
- c.querySelector('#calPrev').addEventListener('click',()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCalendar(c);});
- c.querySelector('#calNext').addEventListener('click',()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCalendar(c);});
- c.querySelector('#calAddTask').addEventListener('click',()=>openTaskModal());
- c.querySelectorAll('[data-caldate]').forEach(el=>{
-  const ds=el.getAttribute('data-caldate');
-  if(!ds)return;
-  el.addEventListener('click',e=>{
-   const evEl=e.target.closest('[data-evkind]');
-   if(evEl){
-    e.stopPropagation();
-    const kind=evEl.getAttribute('data-evkind');
-    const id=evEl.getAttribute('data-evid');
-    if(kind==='task')openTaskDossier(id);
-    else if(kind==='exam')openExamDossier(id);
-    else if(kind==='lesson')openLessonDossier(id);
-    return;
-   }
-   openTaskModal(null,{due:ds});
-  });
- });
 }
 
 /* =====================================================================
@@ -2232,9 +2176,9 @@ function renderSubjects(c){
   <div class="pagehead">
    <div><div class="eyebrow">FACHAKTEN · ${esc(getPrefs().schoolClass||'5 WFOSWI 11.1')}</div><h1>Fachakten</h1><div class="sub">Klicke auf ein Fach, um die vollständige Fachakte zu öffnen.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="subInfoBtn" title="Info">i</button>
-    ${selectedSubjectFilter?'<button type="button" class="kbd-item btn ghost" id="clearSubFilter">Filter aufheben</button>':''}
-    <button type="button" class="kbd-item btn primary" id="addSubBtn">+ Fach anlegen</button>
+    <button type="button" class="kbd-item btn" data-info="subjects" title="Info">i</button>
+    ${selectedSubjectFilter?'<button type="button" class="kbd-item btn ghost" data-action="clearSubFilter">Filter aufheben</button>':''}
+    <button type="button" class="kbd-item btn primary" data-action="newSubject">+ Fach anlegen</button>
    </div>
   </div>
   <div class="grid two">
@@ -2259,10 +2203,6 @@ function renderSubjects(c){
    }).join(''):'<div class="card section empty">Noch keine Fächer angelegt.</div>'}
   </div>
  `;
- c.querySelector('#subInfoBtn').addEventListener('click',()=>showPageInfo('FACHAKTEN','Jede Fachakte bündelt Raum, Lehrkraft, Aufgaben, Protokolle, Lerneinheiten und Prüfungen zu deinem Fach.'));
- const cf=c.querySelector('#clearSubFilter');if(cf)cf.addEventListener('click',()=>{selectedSubjectFilter='';renderSubjects(c);});
- c.querySelector('#addSubBtn').addEventListener('click',()=>openSubjectModal());
- c.querySelectorAll('[data-opensub]').forEach(el=>el.addEventListener('click',()=>openSubjectDossier(el.getAttribute('data-opensub'))));
 }
 
 function openSubjectModal(id=null){
@@ -2338,8 +2278,8 @@ function renderLessons(c){
   <div class="pagehead">
    <div><div class="eyebrow">DOKUMENTATION</div><h1>Unterrichtsprotokoll</h1><div class="sub">Themen, Hausaufgaben und Nacharbeiten je Stunde.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="lesInfoBtn" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" id="addLessonBtn">+ Protokoll</button>
+    <button type="button" class="kbd-item btn" data-info="lessons" title="Info">i</button>
+    <button type="button" class="kbd-item btn primary" data-action="newLesson">+ Protokoll</button>
    </div>
   </div>
   <div class="card section">
@@ -2353,9 +2293,6 @@ function renderLessons(c){
    </div>
   </div>
  `;
- c.querySelector('#lesInfoBtn').addEventListener('click',()=>showPageInfo('UNTERRICHTSPROTOKOLL','Halte hier Unterrichtsinhalte und Hausaufgaben fest. Ein Klick öffnet das vollständige Protokoll.'));
- c.querySelector('#addLessonBtn').addEventListener('click',()=>openLessonModal());
- c.querySelectorAll('[data-openlesson]').forEach(tr=>tr.addEventListener('click',()=>openLessonDossier(tr.getAttribute('data-openlesson'))));
 }
 
 function openLessonModal(id=null,preset={}){
@@ -2425,8 +2362,8 @@ function renderTasks(c){
   <div class="pagehead">
    <div><div class="eyebrow">AUFGABEN · FÄLLIGKEITEN</div><h1>Aufgabenverwaltung</h1><div class="sub">Aufgaben abhaken, filtern oder im Detail öffnen.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="tskInfoBtn" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" id="addTaskBtn">+ Neue Aufgabe</button>
+    <button type="button" class="kbd-item btn" data-info="tasks" title="Info">i</button>
+    <button type="button" class="kbd-item btn primary" data-action="newTask">+ Neue Aufgabe</button>
    </div>
   </div>
   <div class="card section">
@@ -2453,27 +2390,8 @@ function renderTasks(c){
    `).join(''):'<div class="empty">Keine passenden Aufgaben.</div>'}
   </div>
  `;
- c.querySelector('#tskInfoBtn').addEventListener('click',()=>showPageInfo('AUFGABENVERWALTUNG','Hake erledigte Aufgaben direkt ab oder klicke auf den Titel für Details und Bearbeitung.'));
- c.querySelector('#addTaskBtn').addEventListener('click',()=>openTaskModal());
- c.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{taskFilter=b.getAttribute('data-tf');renderTasks(c);}));
  const tfi=c.querySelector('#taskFilterInp');
  if(tfi)tfi.addEventListener('input',()=>{taskSearch=tfi.value;renderTasks(c);});
- c.querySelectorAll('[data-toggledone]').forEach(cb=>{
-  cb.addEventListener('change',()=>{
-   const item=d.tasks.find(x=>x.id===cb.getAttribute('data-toggledone'));
-   if(!item)return;
-   item.done=cb.checked;
-   item.status=cb.checked?'Erledigt':'Offen';
-   save(db);
-   if(cb.checked)confetti();
-   renderTasks(c);
-  });
- });
- c.querySelectorAll('[data-opentask]').forEach(el=>el.addEventListener('click',()=>openTaskDossier(el.getAttribute('data-opentask'))));
- c.querySelectorAll('[data-archtask]').forEach(b=>b.addEventListener('click',()=>{
-  const item=d.tasks.find(x=>x.id===b.getAttribute('data-archtask'));
-  if(item){item.archived=true;save(db);renderTasks(c);}
- }));
 }
 
 function openTaskModal(id=null,preset={}){
@@ -2539,8 +2457,8 @@ function renderLearning(c){
   <div class="pagehead">
    <div><div class="eyebrow">LERNFORTSCHRITT</div><h1>Lernlabor</h1><div class="sub">Lernmethoden und Beherrschungsgrad deiner Themen.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="lrnInfoBtn" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" id="addLrnBtn">+ Lerneinheit</button>
+    <button type="button" class="kbd-item btn" data-info="learning" title="Info">i</button>
+    <button type="button" class="kbd-item btn primary" data-action="newLearning">+ Lerneinheit</button>
    </div>
   </div>
   <div class="grid two">
@@ -2558,9 +2476,6 @@ function renderLearning(c){
    `).join(''):'<div class="card section empty">Noch keine Lerneinheiten.</div>'}
   </div>
  `;
- c.querySelector('#lrnInfoBtn').addEventListener('click',()=>showPageInfo('LERNLABOR','Erfasse Themen, Lernmethode und deinen geschätzten Beherrschungsgrad in Prozent.'));
- c.querySelector('#addLrnBtn').addEventListener('click',()=>openLearningModal());
- c.querySelectorAll('[data-editlrn]').forEach(b=>b.addEventListener('click',()=>openLearningModal(b.getAttribute('data-editlrn'))));
 }
 
 function openLearningModal(id=null){
@@ -2602,8 +2517,8 @@ function renderExams(c){
   <div class="pagehead">
    <div><div class="eyebrow">LEISTUNGSNACHWEISE</div><h1>Prüfungsübersicht</h1><div class="sub">Klausuren, Tests, Termine und Noten.</div></div>
    <div class="actions">
-    <button type="button" class="kbd-item btn" id="exInfoBtn" title="Info">i</button>
-    <button type="button" class="kbd-item btn primary" id="addExamBtn">+ Prüfung eintragen</button>
+    <button type="button" class="kbd-item btn" data-info="exams" title="Info">i</button>
+    <button type="button" class="kbd-item btn primary" data-action="newExam">+ Prüfung eintragen</button>
    </div>
   </div>
   <div class="card section">
@@ -2617,9 +2532,6 @@ function renderExams(c){
    </div>
   </div>
  `;
- c.querySelector('#exInfoBtn').addEventListener('click',()=>showPageInfo('PRÜFUNGSÜBERSICHT','Behalte anstehende Klassenarbeiten, Tests und Ergebnisse übersichtlich im Blick.'));
- c.querySelector('#addExamBtn').addEventListener('click',()=>openExamModal());
- c.querySelectorAll('[data-openexam]').forEach(tr=>tr.addEventListener('click',()=>openExamDossier(tr.getAttribute('data-openexam'))));
 }
 
 function openExamModal(id=null){
@@ -2682,7 +2594,7 @@ function renderReports(c){
  c.innerHTML=`
   <div class="pagehead">
    <div><div class="eyebrow">AUSWERTUNG & EXPORT</div><h1>Berichte &amp; Auswertung</h1><div class="sub">Gesamtübersicht und PDF-Export für dein aktuelles Profil.</div></div>
-   <div class="actions"><button type="button" class="kbd-item btn primary" id="openPdfReportBtn">⇩ PDF-Bericht öffnen</button></div>
+   <div class="actions"><button type="button" class="kbd-item btn primary" data-action="openPdfReport">⇩ PDF-Bericht öffnen</button></div>
   </div>
   <div class="grid stats">
    <div class="card stat"><div class="label">Fächer</div><div class="num">${d.subjects.length}</div></div>
@@ -2691,7 +2603,6 @@ function renderReports(c){
    <div class="card stat"><div class="label">Prüfungen</div><div class="num">${d.exams.length}</div></div>
   </div>
  `;
- c.querySelector('#openPdfReportBtn').addEventListener('click',()=>openPdfView('NORTHSTAR · Gesamtbericht',buildReportHtml()));
 }
 
 function buildReportHtml(){
@@ -2724,14 +2635,6 @@ function renderArchive(c){
    `).join(''):'<div class="empty">Keine archivierten Aufgaben.</div>'}
   </div>
  `;
- c.querySelectorAll('[data-restoretask]').forEach(b=>b.addEventListener('click',()=>{
-  const item=d.tasks.find(x=>x.id===b.getAttribute('data-restoretask'));
-  if(item){item.archived=false;save(db);renderArchive(c);}
- }));
- c.querySelectorAll('[data-deltask]').forEach(b=>b.addEventListener('click',()=>{
-  d.tasks=d.tasks.filter(x=>x.id!==b.getAttribute('data-deltask'));
-  save(db);renderArchive(c);
- }));
 }
 
 function openPdfView(title,innerHtml){
@@ -2778,9 +2681,6 @@ function renderSettings(c){
    <div class="ios-pane" id="settingsPane"></div>
   </div>
  `;
- c.querySelectorAll('[data-stab]').forEach(b=>{
-  b.addEventListener('click',()=>{settingsTab=b.getAttribute('data-stab');renderSettings(c);});
- });
  renderSettingsPane(c.querySelector('#settingsPane'));
 }
 
@@ -2801,19 +2701,9 @@ function renderSettingsPane(pane){
     </div>
     <label class="checkrow"><input type="checkbox" id="s_glow" ${p.glow?'checked':''}> Sanfter Akzent-Schein</label>
     <label class="checkrow"><input type="checkbox" id="s_confetti" ${p.confetti?'checked':''}> Konfetti beim Erledigen</label>
-    <button type="button" class="btn primary" id="saveAppBtn">Einstellungen speichern</button>
+    <button type="button" class="btn primary" data-action="saveAppearance">Einstellungen speichern</button>
    </div>
   `;
-  pane.querySelectorAll('[data-settheme]').forEach(b=>b.addEventListener('click',()=>{p.theme=b.getAttribute('data-settheme');save(db);applyAppearance();renderSettingsPane(pane);}));
-  pane.querySelector('#saveAppBtn').addEventListener('click',()=>{
-   p.fontFamily=pane.querySelector('#s_font').value;
-   p.fontSize=parseInt(pane.querySelector('#s_fsize').value,10)||14;
-   p.navMode=pane.querySelector('#s_nav').value;
-   p.schoolClass=pane.querySelector('#s_class').value.trim()||'5 WFOSWI 11.1';
-   p.glow=pane.querySelector('#s_glow').checked;
-   p.confetti=pane.querySelector('#s_confetti').checked;
-   save(db);render();
-  });
  }else if(settingsTab==='mouse'){
   pane.innerHTML=`
    <div class="card section">
@@ -2823,14 +2713,9 @@ function renderSettingsPane(pane){
      <div class="field"><label>Geschwindigkeit (${p.mouseSpeed||780} px/s)</label><input type="range" min="350" max="1500" step="50" id="m_spd" value="${p.mouseSpeed||780}"></div>
      <div class="field"><label>Fadenkreuz-Stil</label><select id="m_sty"><option value="crosshair" ${p.cursorStyle==='crosshair'?'selected':''}>Fadenkreuz</option><option value="fine" ${p.cursorStyle==='fine'?'selected':''}>Fein</option><option value="dot" ${p.cursorStyle==='dot'?'selected':''}>Punkt-Ring</option></select></div>
     </div>
-    <button type="button" class="btn primary" id="saveMouseBtn">Maus-Einstellungen speichern</button>
+    <button type="button" class="btn primary" data-action="saveMouse">Maus-Einstellungen speichern</button>
    </div>
   `;
-  pane.querySelector('#saveMouseBtn').addEventListener('click',()=>{
-   p.mouseSpeed=parseInt(pane.querySelector('#m_spd').value,10)||780;
-   p.cursorStyle=pane.querySelector('#m_sty').value;
-   save(db);syncCrosshairStyle();renderSettingsPane(pane);
-  });
  }else{
   pane.innerHTML=`
    <div class="card section">
@@ -2842,21 +2727,198 @@ function renderSettingsPane(pane){
      }).join('')}
     </div>
     <div class="actions">
-     <button type="button" class="btn" id="loadSchoolBtn">Schul-Daten (5 WFOSWI 11.1) laden</button>
-     <button type="button" class="btn danger" id="resetAllBtn">Alles zurücksetzen</button>
+     <button type="button" class="btn" data-action="loadSchool">Schul-Daten (5 WFOSWI 11.1) laden</button>
+     <button type="button" class="btn danger" data-action="resetAll">Alles zurücksetzen</button>
     </div>
    </div>
   `;
-  pane.querySelectorAll('[data-swprof]').forEach(b=>b.addEventListener('click',()=>{db.activeProfile=b.getAttribute('data-swprof');save(db);render();}));
-  pane.querySelector('#loadSchoolBtn').addEventListener('click',()=>{
-   db.profiles[db.activeProfile].data=buildSchoolPreset();
-   save(db);render();
-  });
-  pane.querySelector('#resetAllBtn').addEventListener('click',()=>{
-   db=makeDefaultData();save(db);render();
-  });
  }
 }
+
+/* =====================================================================
+   ZENTRALE EVENT-DELEGATION FÜR #content
+   ===================================================================== */
+const PAGE_INFOS={
+ dashboard:['LEITSTELLE','Die Leitstelle zeigt dir deinen aktuellen Unterricht, offene Aufgaben, Prüfungen und den durchschnittlichen Lernstand.'],
+ timetable:['STUNDENPLAN (UNTIS)','Jedes Fach hat seine feste Farbe. Klicke auf eine belegte Stunde zum Ändern oder auf „+“ für einen neuen Eintrag.'],
+ worldmap:['3D-LÄNDERKUGEL','Jedes Fach ist fest einem Land auf der Weltkugel zugeordnet. Die Kugel ist blickdicht mit klaren Kontinenten und Ländermarkern gezeichnet.'],
+ calendar:['KALENDER','Hier siehst du Fälligkeiten von Aufgaben, Prüfungstermine und Protokolldaten in einer Monatsübersicht.'],
+ subjects:['FACHAKTEN','Jede Fachakte bündelt Raum, Lehrkraft, Aufgaben, Protokolle, Lerneinheiten und Prüfungen zu deinem Fach.'],
+ lessons:['UNTERRICHTSPROTOKOLL','Halte hier Unterrichtsinhalte und Hausaufgaben fest. Ein Klick öffnet das vollständige Protokoll.'],
+ tasks:['AUFGABENVERWALTUNG','Hake erledigte Aufgaben direkt ab oder klicke auf den Titel für Details und Bearbeitung.'],
+ learning:['LERNLABOR','Erfasse Themen, Lernmethode und deinen geschätzten Beherrschungsgrad in Prozent.'],
+ exams:['PRÜFUNGSÜBERSICHT','Behalte anstehende Klassenarbeiten, Tests und Ergebnisse übersichtlich im Blick.']
+};
+
+document.getElementById('content').addEventListener('click',e=>{
+ const d=getActiveData();
+ const p=getPrefs();
+
+ const infoBtn=e.target.closest('[data-info]');
+ if(infoBtn){
+  const key=infoBtn.getAttribute('data-info');
+  const pair=PAGE_INFOS[key];
+  if(pair)showPageInfo(pair[0],pair[1]);
+  return;
+ }
+
+ const goEl=e.target.closest('[data-go]');
+ if(goEl){go(goEl.getAttribute('data-go'));return;}
+
+ const actEl=e.target.closest('[data-action]');
+ if(actEl){
+  const act=actEl.getAttribute('data-action');
+  if(act==='newTask')openTaskModal();
+  else if(act==='newSlot')openSlotModal();
+  else if(act==='newSubject')openSubjectModal();
+  else if(act==='newLesson')openLessonModal();
+  else if(act==='newLearning')openLearningModal();
+  else if(act==='newExam')openExamModal();
+  else if(act==='openPdfReport')openPdfView('NORTHSTAR · Gesamtbericht',buildReportHtml());
+  else if(act==='clearSubFilter'){selectedSubjectFilter='';render();}
+  else if(act==='saveAppearance'){
+   p.fontFamily=document.getElementById('s_font').value;
+   p.fontSize=parseInt(document.getElementById('s_fsize').value,10)||14;
+   p.navMode=document.getElementById('s_nav').value;
+   p.schoolClass=document.getElementById('s_class').value.trim()||'5 WFOSWI 11.1';
+   p.glow=document.getElementById('s_glow').checked;
+   p.confetti=document.getElementById('s_confetti').checked;
+   save(db);render();
+  }else if(act==='saveMouse'){
+   p.mouseSpeed=parseInt(document.getElementById('m_spd').value,10)||780;
+   p.cursorStyle=document.getElementById('m_sty').value;
+   save(db);syncCrosshairStyle();render();
+  }else if(act==='loadSchool'){
+   db.profiles[db.activeProfile].data=buildSchoolPreset();
+   save(db);render();
+  }else if(act==='resetAll'){
+   db=makeDefaultData();save(db);render();
+  }
+  return;
+ }
+
+ const openSub=e.target.closest('[data-opensub]');
+ if(openSub){openSubjectDossier(openSub.getAttribute('data-opensub'));return;}
+
+ const openTask=e.target.closest('[data-opentask]');
+ if(openTask){openTaskDossier(openTask.getAttribute('data-opentask'));return;}
+
+ const openExam=e.target.closest('[data-openexam]');
+ if(openExam){openExamDossier(openExam.getAttribute('data-openexam'));return;}
+
+ const openLesson=e.target.closest('[data-openlesson]');
+ if(openLesson){openLessonDossier(openLesson.getAttribute('data-openlesson'));return;}
+
+ const editSlot=e.target.closest('[data-editslot]');
+ if(editSlot){openSlotModal(editSlot.getAttribute('data-editslot'));return;}
+
+ const newSlot=e.target.closest('[data-newslot]');
+ if(newSlot){
+  const [day,period]=newSlot.getAttribute('data-newslot').split('|');
+  openSlotModal(null,{day,period});
+  return;
+ }
+
+ const spinBtn=e.target.closest('[data-globe-spin]');
+ if(spinBtn){
+  globeYaw+=parseFloat(spinBtn.getAttribute('data-globe-spin'))||0;
+  render();
+  return;
+ }
+
+ const pickGlobe=e.target.closest('[data-pickglobe]');
+ if(pickGlobe){
+  selectedGlobeSubjectId=pickGlobe.getAttribute('data-pickglobe');
+  render();
+  return;
+ }
+
+ const calNav=e.target.closest('[data-calnav]');
+ if(calNav){
+  calMonth+=parseInt(calNav.getAttribute('data-calnav'),10)||0;
+  if(calMonth<0){calMonth=11;calYear--;}
+  else if(calMonth>11){calMonth=0;calYear++;}
+  render();
+  return;
+ }
+
+ const evEl=e.target.closest('[data-evkind]');
+ if(evEl){
+  const kind=evEl.getAttribute('data-evkind');
+  const id=evEl.getAttribute('data-evid');
+  if(kind==='task')openTaskDossier(id);
+  else if(kind==='exam')openExamDossier(id);
+  else if(kind==='lesson')openLessonDossier(id);
+  return;
+ }
+
+ const calDay=e.target.closest('[data-caldate]');
+ if(calDay){
+  const ds=calDay.getAttribute('data-caldate');
+  if(ds)openTaskModal(null,{due:ds});
+  return;
+ }
+
+ const tfBtn=e.target.closest('[data-tf]');
+ if(tfBtn){taskFilter=tfBtn.getAttribute('data-tf');render();return;}
+
+ const archBtn=e.target.closest('[data-archtask]');
+ if(archBtn){
+  const item=d.tasks.find(x=>x.id===archBtn.getAttribute('data-archtask'));
+  if(item){item.archived=true;save(db);render();}
+  return;
+ }
+
+ const restoreBtn=e.target.closest('[data-restoretask]');
+ if(restoreBtn){
+  const item=d.tasks.find(x=>x.id===restoreBtn.getAttribute('data-restoretask'));
+  if(item){item.archived=false;save(db);render();}
+  return;
+ }
+
+ const delBtn=e.target.closest('[data-deltask]');
+ if(delBtn){
+  d.tasks=d.tasks.filter(x=>x.id!==delBtn.getAttribute('data-deltask'));
+  save(db);render();
+  return;
+ }
+
+ const editLrn=e.target.closest('[data-editlrn]');
+ if(editLrn){openLearningModal(editLrn.getAttribute('data-editlrn'));return;}
+
+ const sTab=e.target.closest('[data-stab]');
+ if(sTab){settingsTab=sTab.getAttribute('data-stab');render();return;}
+
+ const setTheme=e.target.closest('[data-settheme]');
+ if(setTheme){
+  p.theme=setTheme.getAttribute('data-settheme');
+  save(db);
+  render();
+  return;
+ }
+
+ const swProf=e.target.closest('[data-swprof]');
+ if(swProf){
+  db.activeProfile=swProf.getAttribute('data-swprof');
+  save(db);
+  render();
+  return;
+ }
+});
+
+document.getElementById('content').addEventListener('change',e=>{
+ const cb=e.target.closest('[data-toggledone]');
+ if(cb){
+  const d=getActiveData();
+  const item=d.tasks.find(x=>x.id===cb.getAttribute('data-toggledone'));
+  if(!item)return;
+  item.done=cb.checked;
+  item.status=cb.checked?'Erledigt':'Offen';
+  save(db);
+  if(cb.checked)confetti();
+  render();
+ }
+});
 
 /* =====================================================================
    MODAL & SUCHLEISTE ("phone" & "Jane")
