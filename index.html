@@ -95,8 +95,13 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 .globe-chip.selected{border-color:var(--accent);background:var(--hover)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-dow{text-align:center;font-size:.72em;font-weight:800;color:var(--muted);padding:6px 4px}
-.cal-day{min-height:88px;background:var(--input);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
-.cal-ev{font-size:.7em;padding:2px 5px;border-radius:4px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day{min-height:94px;background:var(--input);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;align-items:stretch}
+.cal-day:hover{border-color:var(--accent);background:var(--hover)}
+.cal-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cal-day-top{display:flex;justify-content:space-between;align-items:center;font-size:.78em;font-weight:800}
+.cal-ev{font-size:.7em;padding:2px 6px;border-radius:4px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;border:0;width:100%}
+.cal-ev.exam{outline:1.5px solid #fffc00}
+.cal-ev.term{border-left:3px solid #fff}
 
 /* Kreuz-Maus */
 .v-crosshair{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;pointer-events:none;z-index:120;display:none}
@@ -233,7 +238,7 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
   </nav>
  </div>
  <div class="cmdbar"><strong>BEFEHL</strong>´ Kreuz-Maus · ↑↓←→ Gleiten · Enter Klick</div>
- <div class="sidefoot">VERSION 2.6.7 · <span id="sideProf">PROFIL 1</span></div>
+ <div class="sidefoot">VERSION 2.6.8 · <span id="sideProf">PROFIL 1</span></div>
 </aside>
 
 <main class="main">
@@ -297,7 +302,7 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 
 <script>
 (function(){
-var KEY='northstar_v267_clean';
+var KEY='northstar_v268_clean';
 var DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 var PERIOD_TIMES={'1':'07:30 - 08:15','2':'08:15 - 09:00','3':'09:15 - 10:00','4':'10:00 - 10:45','5':'11:05 - 11:50','6':'11:50 - 12:35','7':'12:35 - 13:20','8':'13:20 - 14:05'};
 var SNAP_FILTERS=[
@@ -383,6 +388,9 @@ function defaultState(){
    p1:{
     name:'Profil 1',theme:'dark',
     subjects:subjects,timetable:timetable,
+    events:[
+     {id:'EV1',title:'FOS Besprechung',date:'2026-12-18',time:'15:00',subject:'BWL',note:'Unterlagen mitnehmen',done:false}
+    ],
     lessons:[{id:'LS1',date:'2026-12-16',subject:'MAT',topic:'Kurvendiskussion',homework:'S. 42 Nr. 1–4'}],
     tasks:[
      {id:'TK1',title:'MAT Übungsblatt Kurvendiskussion',subject:'MAT',due:'2026-12-20',prio:'Hoch',done:false,archived:false},
@@ -394,7 +402,7 @@ function defaultState(){
     phone:defaultPhone()
    },
    p2:{
-    name:'Profil 2',theme:'ocean',subjects:[],timetable:[],lessons:[],tasks:[],learning:[],exams:[],
+    name:'Profil 2',theme:'ocean',subjects:[],timetable:[],events:[],lessons:[],tasks:[],learning:[],exams:[],
     secret:defaultSecret(),phone:defaultPhone()
    }
   },
@@ -411,7 +419,7 @@ function loadState(){
   if(!p||!p.profiles||!p.profiles.p1)return defaultState();
   ['p1','p2'].forEach(function(k){
    var pr=p.profiles[k];if(!pr)return;
-   pr.subjects=pr.subjects||[];pr.timetable=pr.timetable||[];pr.lessons=pr.lessons||[];
+   pr.subjects=pr.subjects||[];pr.timetable=pr.timetable||[];pr.events=pr.events||[];pr.lessons=pr.lessons||[];
    pr.tasks=pr.tasks||[];pr.learning=pr.learning||[];pr.exams=pr.exams||[];
    pr.secret=pr.secret||defaultSecret();
    pr.secret.notes=(pr.secret.notes||[]).map(function(n,i){
@@ -444,7 +452,7 @@ window.onerror=function(msg){showErr(msg);};
 
 var page='dashboard',taskFilter='all',selectedGlobe='',globeYaw=-0.45;
 var phoneOpen=false,phoneApp='home',phoneNoteId=null,phoneNoteSearch='',snapTab='camera',gameTab='menu';
-var snapFacing='environment',snapStream=null,snapStatus='',snapFilter='normal',snapDraft=null,snapCaptionColor='#ffffff',snapCaptionPos='bottom';
+var snapFacing='environment',snapStream=null,snapStatus='',snapFilter='normal',snapDraft=null;
 var modalSave=null;
 
 function stopSnapCamera(){
@@ -504,6 +512,58 @@ function openSubjectDossier(subId){
  };
 }
 
+function openEventModal(evId){
+ var d=prof(),ev=d.events.find(function(x){return x.id===evId;});
+ if(!ev)return;
+ document.getElementById('modalTitle').textContent='TERMIN · '+ev.date;
+ document.getElementById('modalBody').innerHTML=
+  '<div class="field"><label>Titel</label><input id="eTitle" value="'+esc(ev.title)+'"></div>'+
+  '<div class="field"><label>Datum</label><input type="date" id="eDate" value="'+esc(ev.date)+'"></div>'+
+  '<div class="field"><label>Uhrzeit</label><input type="time" id="eTime" value="'+esc(ev.time||'')+'"></div>'+
+  '<div class="field"><label>Fach</label><select id="eSub">'+d.subjects.map(function(s){return '<option value="'+esc(s.id)+'" '+(ev.subject===s.id?'selected':'')+'>'+esc(s.name)+'</option>';}).join('')+'</select></div>'+
+  '<div class="field"><label>Notiz</label><textarea id="eNote">'+esc(ev.note||'')+'</textarea></div>'+
+  '<div class="actions"><button type="button" class="btn sm danger" id="delEvBtn">Termin löschen</button></div>';
+ document.getElementById('saveModal').textContent='Änderungen speichern';
+ modalSave=function(){
+  ev.title=(document.getElementById('eTitle')||{}).value.trim()||ev.title;
+  ev.date=(document.getElementById('eDate')||{}).value||ev.date;
+  ev.time=(document.getElementById('eTime')||{}).value||'';
+  ev.subject=(document.getElementById('eSub')||{}).value||ev.subject;
+  ev.note=(document.getElementById('eNote')||{}).value||'';
+  saveState(state);render();
+ };
+ document.getElementById('modalback').classList.add('show');
+ var delBtn=document.getElementById('delEvBtn');
+ if(delBtn)delBtn.onclick=function(){
+  d.events=d.events.filter(function(x){return x.id!==ev.id;});
+  saveState(state);closeModal();render();
+ };
+}
+
+function openDayModal(dateStr){
+ var d=prof();
+ var dayEvents=d.events.filter(function(e){return e.date===dateStr;});
+ var dayTasks=d.tasks.filter(function(t){return t.due===dateStr&&!t.archived;});
+ var dayExams=d.exams.filter(function(e){return e.date===dateStr;});
+ document.getElementById('modalTitle').textContent='KALENDER · '+dateStr;
+ document.getElementById('modalBody').innerHTML=
+  '<div class="sectionhead"><h2>Termine ('+dayEvents.length+')</h2><button type="button" class="btn sm primary" data-modal="event" data-date="'+esc(dateStr)+'">+ Termin</button></div>'+
+  (dayEvents.length?dayEvents.map(function(e){
+   return '<div class="rowitem" data-openev="'+esc(e.id)+'"><div><div class="itemtitle">'+esc(e.title)+'</div><div class="itemmeta">'+(e.time?esc(e.time)+' · ':'')+esc(subjName(e.subject))+(e.note?' · '+esc(e.note):'')+'</div></div><span class="badge">Bearbeiten</span></div>';
+  }).join(''):'<div class="empty">Keine Termine an diesem Tag.</div>')+
+  '<div class="sectionhead" style="margin-top:12px"><h2>Aufgaben ('+dayTasks.length+')</h2></div>'+
+  (dayTasks.length?dayTasks.map(function(t){
+   return '<div class="rowitem" data-toggle="'+esc(t.id)+'"><div><div class="itemtitle" style="'+(t.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(t.title)+'</div><div class="itemmeta">'+esc(subjName(t.subject))+'</div></div><span class="badge">'+(t.done?'Erledigt':'Offen')+'</span></div>';
+  }).join(''):'<div class="empty">Keine Aufgaben.</div>')+
+  '<div class="sectionhead" style="margin-top:12px"><h2>Prüfungen ('+dayExams.length+')</h2></div>'+
+  (dayExams.length?dayExams.map(function(ex){
+   return '<div class="rowitem" data-opensub="'+esc(ex.subject)+'"><div><div class="itemtitle">'+esc(ex.title)+'</div><div class="itemmeta">'+esc(subjName(ex.subject))+'</div></div><span class="badge">'+esc(ex.status)+'</span></div>';
+  }).join(''):'<div class="empty">Keine Prüfungen.</div>');
+ document.getElementById('saveModal').textContent='Schließen';
+ modalSave=function(){};
+ document.getElementById('modalback').classList.add('show');
+}
+
 function closeModal(){
  modalSave=null;
  document.getElementById('saveModal').textContent='Speichern';
@@ -537,11 +597,12 @@ function render(){
   var open=d.tasks.filter(function(t){return !t.done&&!t.archived;});
   var slot=d.timetable[0];
   c.innerHTML=
-   '<div class="pagehead"><div><div class="eyebrow">5 WFOSWI 11.1</div><h1>Leitstelle</h1><div class="sub">Fachakten anklickbar · Snap mit Filtern, Text & Löschen · Mind Palace INFO.</div></div><div class="actions"><button type="button" class="btn" data-openphone="1">📱 phone öffnen</button><button type="button" class="btn primary" data-modal="task">+ Aufgabe</button></div></div>'+
+   '<div class="pagehead"><div><div class="eyebrow">5 WFOSWI 11.1</div><h1>Leitstelle</h1><div class="sub">Kalender anklickbar · Fachakten · Snap-Kamera · Mind Palace INFO.</div></div><div class="actions"><button type="button" class="btn" data-openphone="1">📱 phone öffnen</button><button type="button" class="btn primary" data-modal="task">+ Aufgabe</button></div></div>'+
    (slot?'<div class="live-banner" data-opensub="'+esc(slot.subject)+'"><div><div style="font-size:11px;font-weight:800;color:var(--accent)">NÄCHSTE STUNDE</div><div style="font-size:16px;font-weight:800">'+esc(subjName(slot.subject))+' · '+esc(slot.period)+'. Std ('+esc(slot.time)+')</div><div class="sub">Raum '+esc(slot.room)+' · '+esc(slot.note)+'</div></div><span class="btn primary sm">Akte öffnen →</span></div>':'')+
    '<div class="grid stats">'+
     '<div class="card stat" data-go="tasks"><div class="label">Offene Aufgaben</div><div class="num">'+open.length+'</div><div class="hint">'+d.tasks.length+' gesamt</div></div>'+
     '<div class="card stat" data-go="subjects"><div class="label">Fächer</div><div class="num">'+d.subjects.length+'</div><div class="hint">Akten öffnen</div></div>'+
+    '<div class="card stat" data-go="calendar"><div class="label">Termine</div><div class="num">'+d.events.length+'</div><div class="hint">Kalender öffnen</div></div>'+
     '<div class="card stat" data-go="exams"><div class="label">Prüfungen</div><div class="num">'+d.exams.length+'</div><div class="hint">Geplant</div></div>'+
    '</div>'+
    '<div class="grid two">'+
@@ -577,7 +638,23 @@ function render(){
    });
   }
  }else if(page==='calendar'){
-  c.innerHTML='<div class="pagehead"><h1>Kalender</h1></div><div class="card section"><div class="cal-grid">'+['MO','DI','MI','DO','FR','SA','SO'].map(function(w){return '<div class="cal-dow">'+w+'</div>';}).join('')+Array.from({length:31},function(_,i){var day=i+1;var ds='2026-12-'+(day<10?'0'+day:day);var evs=d.tasks.filter(function(t){return t.due===ds;});return '<div class="cal-day">'+day+evs.map(function(e){return '<div class="cal-ev" style="background:'+subjColor(e.subject)+'">'+esc(e.title)+'</div>';}).join('')+'</div>';}).join('')+'</div></div>';
+  var todayStr='2026-12-18';
+  c.innerHTML=
+   '<div class="pagehead"><div><h1>Kalender · Dezember 2026</h1><div class="sub">Tag anklicken zum Öffnen & Anlegen · Termin direkt anklicken zum Bearbeiten.</div></div><div class="actions"><button type="button" class="btn primary" data-modal="event" data-date="'+todayStr+'">+ Termin</button></div></div>'+
+   '<div class="card section"><div class="cal-grid">'+
+    ['MO','DI','MI','DO','FR','SA','SO'].map(function(w){return '<div class="cal-dow">'+w+'</div>';}).join('')+
+    Array.from({length:31},function(_,i){
+     var day=i+1,ds='2026-12-'+(day<10?'0'+day:day);
+     var evs=d.events.filter(function(e){return e.date===ds;});
+     var tks=d.tasks.filter(function(t){return t.due===ds&&!t.archived;});
+     var exs=d.exams.filter(function(e){return e.date===ds;});
+     var chips='';
+     evs.forEach(function(e){chips+='<button type="button" class="cal-ev term" style="background:'+subjColor(e.subject)+'" data-openev="'+esc(e.id)+'">'+(e.time?esc(e.time)+' ':'')+esc(e.title)+'</button>';});
+     exs.forEach(function(e){chips+='<button type="button" class="cal-ev exam" style="background:'+subjColor(e.subject)+'" data-opensub="'+esc(e.subject)+'">★ '+esc(e.title)+'</button>';});
+     tks.forEach(function(t){chips+='<button type="button" class="cal-ev" style="background:'+subjColor(t.subject)+';opacity:'+(t.done?'.55':'1')+'" data-toggle="'+esc(t.id)+'">'+(t.done?'✓ ':'')+esc(t.title)+'</button>';});
+     return '<div class="cal-day '+(ds===todayStr?'today':'')+'" data-day="'+ds+'"><div class="cal-day-top"><span>'+day+'</span><span class="itemmeta">'+(evs.length+tks.length+exs.length||'')+'</span></div>'+chips+'</div>';
+    }).join('')+
+   '</div></div>';
  }else if(page==='lessons'){
   c.innerHTML='<div class="pagehead"><h1>Unterrichtsprotokoll</h1><button type="button" class="btn primary" data-modal="lesson">+ Protokoll</button></div><div class="card section"><table><thead><tr><th>Datum</th><th>Fach</th><th>Thema</th><th>Hausaufgabe</th></tr></thead><tbody>'+d.lessons.map(function(l){return '<tr><td class="mono">'+esc(l.date)+'</td><td>'+esc(subjName(l.subject))+'</td><td>'+esc(l.topic)+'</td><td>'+esc(l.homework)+'</td></tr>';}).join('')+'</tbody></table></div>';
  }else if(page==='tasks'){
@@ -590,7 +667,7 @@ function render(){
  }else if(page==='exams'){
   c.innerHTML='<div class="pagehead"><h1>Prüfungsübersicht</h1><button type="button" class="btn primary" data-modal="exam">+ Prüfung</button></div><div class="card section"><table><thead><tr><th>Datum</th><th>Fach</th><th>Prüfung</th><th>Status</th></tr></thead><tbody>'+d.exams.map(function(e){return '<tr><td class="mono">'+esc(e.date)+'</td><td>'+esc(subjName(e.subject))+'</td><td>'+esc(e.title)+'</td><td>'+esc(e.status)+'</td></tr>';}).join('')+'</tbody></table></div>';
  }else if(page==='reports'){
-  c.innerHTML='<div class="pagehead"><h1>Berichte & Auswertung</h1><button type="button" class="btn primary" id="openPdfBtn">⇩ PDF öffnen</button></div><div class="card section">Fächer: '+d.subjects.length+' · Aufgaben: '+d.tasks.length+' · Prüfungen: '+d.exams.length+'</div>';
+  c.innerHTML='<div class="pagehead"><h1>Berichte & Auswertung</h1><button type="button" class="btn primary" id="openPdfBtn">⇩ PDF öffnen</button></div><div class="card section">Fächer: '+d.subjects.length+' · Aufgaben: '+d.tasks.length+' · Termine: '+d.events.length+' · Prüfungen: '+d.exams.length+'</div>';
  }else if(page==='archive'){
   var ar=d.tasks.filter(function(t){return t.archived;});
   c.innerHTML='<div class="pagehead"><h1>Archiv</h1></div><div class="card section">'+(ar.length?ar.map(function(t){return '<div class="rowitem">'+esc(t.title)+'</div>';}).join(''):'<div class="empty">Leer.</div>')+'</div>';
@@ -783,15 +860,17 @@ document.addEventListener('click',function(e){
  if(el.closest('#iphoneCloseBtn')){closePhone();return;}
  if(el.closest('#iphoneHomeBtn')){stopSnapCamera();snapDraft=null;phoneApp='home';phoneNoteId=null;renderPhone();return;}
  if(el.closest('#janeExitBtn')){document.getElementById('janeOverlay').classList.remove('show');return;}
- if(el.closest('#openPdfBtn')){document.getElementById('pdfSheet').innerHTML='<h1>NORTHSTAR BERICHT</h1><p>Aufgaben: '+prof().tasks.length+' · Fächer: '+prof().subjects.length+'</p>';document.getElementById('pdfOverlay').classList.add('show');return;}
+ if(el.closest('#openPdfBtn')){document.getElementById('pdfSheet').innerHTML='<h1>NORTHSTAR BERICHT</h1><p>Aufgaben: '+prof().tasks.length+' · Fächer: '+prof().subjects.length+' · Termine: '+prof().events.length+'</p>';document.getElementById('pdfOverlay').classList.add('show');return;}
  if(el.closest('#pdfCloseBtn')){document.getElementById('pdfOverlay').classList.remove('show');return;}
  if(el.closest('#pdfPrintBtn')){window.print();return;}
  if(el.closest('#timerBtn')){state.timer.running=!state.timer.running;saveState(state);return;}
 
- var openSub=el.closest('[data-opensub]');if(openSub){openSubjectDossier(openSub.dataset.opensub);return;}
+ var openEv=el.closest('[data-openev]');if(openEv){e.stopPropagation();openEventModal(openEv.dataset.openev);return;}
+ var openSub=el.closest('[data-opensub]');if(openSub){e.stopPropagation();openSubjectDossier(openSub.dataset.opensub);return;}
+ var tgEl=el.closest('[data-toggle]');if(tgEl){e.stopPropagation();var t=prof().tasks.find(function(x){return x.id===tgEl.dataset.toggle;});if(t){t.done=!t.done;saveState(state);render();}return;}
+ var dayEl=el.closest('[data-day]');if(dayEl){openDayModal(dayEl.dataset.day);return;}
  var goEl=el.closest('[data-go]');if(goEl){go(goEl.dataset.go);return;}
  var tfEl=el.closest('[data-tf]');if(tfEl){taskFilter=tfEl.dataset.tf;render();return;}
- var tgEl=el.closest('[data-toggle]');if(tgEl){var t=prof().tasks.find(function(x){return x.id===tgEl.dataset.toggle;});if(t){t.done=!t.done;saveState(state);render();}return;}
  var thEl=el.closest('[data-theme]');if(thEl){prof().theme=thEl.dataset.theme;saveState(state);render();return;}
  var prEl=el.closest('[data-prof]');if(prEl){state.activeProfile=prEl.dataset.prof;saveState(state);render();return;}
  var spEl=el.closest('[data-spin]');if(spEl){globeYaw+=parseFloat(spEl.dataset.spin);render();return;}
@@ -800,8 +879,31 @@ document.addEventListener('click',function(e){
  var modEl=el.closest('[data-modal]');
  if(modEl){
   var kind=modEl.dataset.modal,d=prof();
+  document.getElementById('saveModal').textContent='Speichern';
   document.getElementById('modalback').classList.add('show');
-  if(kind==='task'){
+  if(kind==='event'){
+   var preDate=modEl.dataset.date||'2026-12-18';
+   document.getElementById('modalTitle').textContent='Neuer Termin';
+   document.getElementById('modalBody').innerHTML=
+    '<div class="field"><label>Titel</label><input id="mEvTitle" placeholder="z. B. Arzt, Abgabe, Treffen"></div>'+
+    '<div class="field"><label>Datum</label><input type="date" id="mEvDate" value="'+esc(preDate)+'"></div>'+
+    '<div class="field"><label>Uhrzeit</label><input type="time" id="mEvTime" value="14:00"></div>'+
+    '<div class="field"><label>Fach</label><select id="mEvSub">'+d.subjects.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label>Notiz</label><textarea id="mEvNote"></textarea></div>';
+   modalSave=function(){
+    var v=(document.getElementById('mEvTitle')||{}).value.trim();
+    if(!v)return;
+    var evDate=(document.getElementById('mEvDate')||{}).value||preDate;
+    d.events.unshift({
+     id:'EV'+Date.now(),title:v,date:evDate,
+     time:(document.getElementById('mEvTime')||{}).value||'',
+     subject:(document.getElementById('mEvSub')||{}).value||'MAT',
+     note:(document.getElementById('mEvNote')||{}).value||'',
+     done:false
+    });
+    saveState(state);render();
+   };
+  }else if(kind==='task'){
    document.getElementById('modalTitle').textContent='Neue Aufgabe';
    document.getElementById('modalBody').innerHTML='<div class="field"><label>Titel</label><input id="mTitle"></div><div class="field"><label>Fällig</label><input type="date" id="mDue" value="2026-12-23"></div>';
    modalSave=function(){var v=document.getElementById('mTitle').value.trim();if(!v)return;d.tasks.unshift({id:'TK'+Date.now(),title:v,subject:'MAT',due:document.getElementById('mDue').value,done:false,archived:false});saveState(state);render();};
