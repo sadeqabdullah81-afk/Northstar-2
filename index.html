@@ -35,6 +35,7 @@ button{cursor:pointer}
 .content{padding:18px 20px;max-width:1260px;width:100%;margin:0 auto}
 .pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 h1{font-size:1.55em;margin:3px 0;font-weight:800}
+h2{font-size:1.05em;margin:0 0 10px;font-weight:800}
 .sub{color:var(--muted);font-size:.88em}
 .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:7px;font-size:.86em;display:inline-flex;align-items:center;gap:6px}
@@ -48,9 +49,13 @@ h1{font-size:1.55em;margin:3px 0;font-weight:800}
 .section{padding:15px}
 .grid{display:grid;gap:12px}
 .two{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi strong{display:block;font-size:1.35em;color:var(--accent)}
 .rowitem{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);margin-bottom:6px;align-items:center;border-radius:8px;background:var(--input)}
 .badge{font-size:.7em;border:1px solid var(--line);color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:6px;font-weight:700}
 input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;outline:none;min-height:38px}
+textarea{min-height:92px;resize:vertical}
 .field{display:grid;gap:4px;margin-bottom:10px}
 .field label{font-size:.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
 .auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:18px}
@@ -61,6 +66,21 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 .snap-chip{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
 .snap-chip.active{background:#fffc00;color:#000;border-color:#fffc00}
 .mobilemenu{display:none}
+.timetable{width:100%;border-collapse:collapse;font-size:.82em}
+.timetable th,.timetable td{border:1px solid var(--line);padding:7px 8px;text-align:left;background:var(--input)}
+.timetable th{background:var(--panel2);color:var(--accent)}
+
+/* Eingebauter Handy-Frame (iOS-Stil in der Website) */
+.phone-stage{display:grid;place-items:center;padding:8px 0 20px}
+.phone-frame{width:min(395px,100%);background:#05080c;border:2px solid #354a5c;border-radius:36px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.phone-notch{width:120px;height:22px;background:#000;border-radius:0 0 14px 14px;margin:0 auto 10px}
+.phone-screen{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:610px;display:flex;flex-direction:column}
+.phone-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);font-size:.82em;font-weight:700}
+.phone-body{padding:12px;flex:1;overflow-y:auto}
+.phone-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--surface)}
+.phone-tabs button{border:0;background:transparent;color:var(--muted);padding:9px 4px;font-size:.72em;font-weight:700;display:grid;gap:2px;place-items:center}
+.phone-tabs button.active{color:var(--accent);background:var(--accent-soft)}
+
 @media(max-width:680px){.app{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:255px;transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}.mobilemenu{display:inline-flex}}
 </style>
 </head>
@@ -91,8 +111,10 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
  <aside class="sidebar" id="sidebar">
   <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small>5 WFOSWI 11.1</small></div></div>
   <nav class="nav" id="mainNav">
+   <button type="button" data-tab="leitstelle">🧭 Leitstelle</button>
    <button type="button" class="active" data-tab="chat">💬 Snap-Chat & Gruppe</button>
    <button type="button" data-tab="subjects">▤ Fachakten & Plan</button>
+   <button type="button" data-tab="phone">📱 Handy-Modus</button>
    <button type="button" data-tab="admin" id="adminNavBtn" style="display:none">🛡 Admin-Freigabe</button>
   </nav>
   <div class="sidefoot">
@@ -106,7 +128,10 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
     <button type="button" class="btn ghost mobilemenu" id="menuBtn">☰</button>
     <div class="crumb" id="crumb">NORTHSTAR / SNAP-CHAT</div>
    </div>
-   <div class="topright"><span class="badge" id="roleBadge">USER</span></div>
+   <div class="topright">
+    <button type="button" class="btn sm" id="togglePhoneBtn">📱 Handy-Ansicht</button>
+    <span class="badge" id="roleBadge">USER</span>
+   </div>
   </header>
   <div class="content" id="content"></div>
  </main>
@@ -129,13 +154,39 @@ var SNAP_FILTERS = [
  {id:'cyber',label:'Cyber',css:'hue-rotate(155deg) saturate(1.9) contrast(1.25)'}
 ];
 
-var me = null, profile = null, activeTab = 'chat';
+var SUBJECTS = ['MAT','DEU','BWL','SOA','INF','FSP_ENG','REWE','REL','LIF','FSP_FRZ'];
+var STORAGE_KEY = 'northstar_leitstelle_v1';
+
+var me = null, profile = null, activeTab = 'leitstelle', phoneSubTab = 'snap';
 var conversations = [], activeConvId = null, messages = [], pendingProfiles = [];
 var snapFilter = 'normal', snapFileData = null, snapFileBlob = null;
 var realtimeChannel = null;
 
+var localState = loadLocalState();
+
+function loadLocalState(){
+ try{
+  var raw = localStorage.getItem(STORAGE_KEY);
+  var parsed = raw ? JSON.parse(raw) : {};
+  return {
+   notes: parsed.notes || {},
+   tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [
+    {id:'t1',text:'BWL/REWE Lernzettel prüfen',done:false},
+    {id:'t2',text:'Snap-Gruppe mit Mitschülern testen',done:true}
+   ],
+   activeSubject: parsed.activeSubject || 'INF'
+  };
+ }catch(_){
+  return {notes:{},tasks:[],activeSubject:'INF'};
+ }
+}
+function saveLocalState(){
+ try{localStorage.setItem(STORAGE_KEY, JSON.stringify(localState));}catch(_){}
+}
+
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function filterCss(id){var f=SNAP_FILTERS.find(function(x){return x.id===id;});return f?f.css:'none';}
+function isAdmin(){return !!(profile && profile.role === 'admin' && profile.status === 'approved');}
 
 function showAuth(msg, isPending){
  document.getElementById('authScreen').style.display='grid';
@@ -162,12 +213,20 @@ async function bootAuth(){
  document.getElementById('appRoot').style.display='grid';
  document.getElementById('meLabel').textContent = profile.username + ' (' + profile.status + ')';
  document.getElementById('roleBadge').textContent = profile.role.toUpperCase();
- document.getElementById('adminNavBtn').style.display = profile.role === 'admin' ? 'flex' : 'none';
+ document.getElementById('adminNavBtn').style.display = isAdmin() ? 'flex' : 'none';
 
  await ensureClassMembership();
  await loadConversations();
+ if(isAdmin()) await loadPendingProfiles();
  subscribeRealtime();
+ syncNavActive();
  render();
+}
+
+function syncNavActive(){
+ document.querySelectorAll('#mainNav button').forEach(function(b){
+  b.classList.toggle('active', b.dataset.tab === activeTab);
+ });
 }
 
 async function ensureClassMembership(){
@@ -199,7 +258,7 @@ async function loadMessages(){
 }
 
 async function loadPendingProfiles(){
- if(!profile || profile.role !== 'admin')return;
+ if(!isAdmin())return;
  var r = await sb.from('profiles').select('*').order('created_at',{ascending:false});
  pendingProfiles = r.data || [];
 }
@@ -208,7 +267,7 @@ function subscribeRealtime(){
  if(realtimeChannel){sb.removeChannel(realtimeChannel);}
  realtimeChannel = sb.channel('northstar-live')
   .on('postgres_changes',{event:'*',schema:'public',table:'messages'},function(){loadMessages().then(render);})
-  .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){if(profile&&profile.role==='admin')loadPendingProfiles().then(render);})
+  .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){if(isAdmin())loadPendingProfiles().then(render);})
   .subscribe();
 }
 
@@ -217,70 +276,145 @@ function publicSnapUrl(path){
  return sb.storage.from('snaps').getPublicUrl(path).data.publicUrl;
 }
 
-function render(){
- var c = document.getElementById('content');
- if(activeTab === 'admin'){
-  document.getElementById('crumb').textContent='NORTHSTAR / ADMIN-FREIGABE';
-  c.innerHTML =
-   '<div class="pagehead"><div><h1>Admin-Freigabe</h1><div class="sub">Neue Accounts akzeptieren (werden automatisch in 5 WFOSWI 11.1 eingetragen) oder sperren.</div></div></div>'+
-   '<div class="card section">'+
-   (pendingProfiles.map(function(p){
-    return '<div class="rowitem"><div><strong>'+esc(p.username)+'</strong><div class="sub">Rolle: '+esc(p.role)+' · Status: <span class="badge">'+esc(p.status)+'</span></div></div>'+
-     '<div class="actions">'+
-      '<button type="button" class="btn sm ok" data-approve="'+esc(p.id)+'">Akzeptieren</button>'+
-      '<button type="button" class="btn sm danger" data-block="'+esc(p.id)+'">Sperren</button>'+
-     '</div></div>';
-   }).join('') || '<div class="sub">Keine Profile gefunden.</div>')+'</div>';
-  return;
- }
+function renderAdminListHtml(compact){
+ return (pendingProfiles.map(function(p){
+  return '<div class="rowitem"><div><strong>'+esc(p.username)+'</strong><div class="sub">'+esc(p.role)+' · <span class="badge">'+esc(p.status)+'</span></div></div>'+
+   '<div class="actions">'+
+    '<button type="button" class="btn sm ok" data-approve="'+esc(p.id)+'">OK</button>'+
+    '<button type="button" class="btn sm danger" data-block="'+esc(p.id)+'">Sperren</button>'+
+   '</div></div>';
+ }).join('') || '<div class="sub">'+(compact?'Keine Einträge.':'Keine Profile gefunden.')+'</div>');
+}
 
- if(activeTab === 'subjects'){
-  document.getElementById('crumb').textContent='NORTHSTAR / FACHAKTEN & PLAN';
-  c.innerHTML =
-   '<div class="pagehead"><div><h1>5 WFOSWI 11.1 · Fächer</h1><div class="sub">MAT, DEU, BWL, SOA, INF, FSP_ENG, REWE, REL, LIF, FSP_FRZ</div></div></div>'+
-   '<div class="card section"><div class="sub">Dein Stundenplan- und Akten-Modul ist mit deinem Account verbunden.</div></div>';
-  return;
- }
-
- document.getElementById('crumb').textContent='NORTHSTAR / SNAP-CHAT';
- var convOpts = conversations.map(function(cv){
-  return '<option value="'+esc(cv.id)+'" '+(cv.id===activeConvId?'selected':'')+'>'+esc(cv.name || 'Direktchat')+'</option>';
- }).join('');
-
+function renderSnapComposerHtml(){
  var fxHtml = SNAP_FILTERS.map(function(f){
   return '<button type="button" class="snap-chip '+(snapFilter===f.id?'active':'')+'" data-fx="'+f.id+'">'+f.label+'</button>';
  }).join('');
+ return '<h2>Nachricht / Snap senden</h2>'+
+  '<div class="field"><label>Text</label><input id="msgText" placeholder="Nachricht oder Snap-Text…"></div>'+
+  '<div class="field"><label>Snap-Foto (optional)</label><input type="file" id="snapInput" accept="image/*"></div>'+
+  '<div class="snap-filters">'+fxHtml+'</div>'+
+  (snapFileData?'<img src="'+snapFileData+'" alt="Vorschau" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:8px;filter:'+filterCss(snapFilter)+'">':'')+
+  '<div class="field"><label>Ablaufzeit (wenn nicht gespeichert)</label><select id="ttlSel"><option value="1">1 Stunde</option><option value="24" selected>24 Stunden</option><option value="168">7 Tage</option></select></div>'+
+  '<div class="actions"><button type="button" class="btn primary" id="sendMsgBtn">➤ Senden</button>'+(snapFileData?'<button type="button" class="btn sm danger" id="clearSnapBtn">Foto entfernen</button>':'')+'</div>';
+}
 
- var msgHtml = messages.map(function(m){
+function renderMessagesHtml(){
+ return messages.map(function(m){
   var isMine = m.sender_id === me.id;
   var imgUrl = m.type === 'snap' && m.image_path ? publicSnapUrl(m.image_path) : '';
   return '<div class="msg-bubble '+(m.is_saved?'saved':'')+'">'+
    '<div style="display:flex;justify-content:space-between;gap:8px"><span class="badge">'+(m.type==='snap'?'SNAP':'CHAT')+'</span><span class="sub">'+(m.is_saved?'💾 Gespeichert':'Läuft ab')+'</span></div>'+
-   (imgUrl?'<img src="'+imgUrl+'" alt="Snap" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-top:8px;filter:'+filterCss(snapFilter)+'">':'')+
+   (imgUrl?'<img src="'+imgUrl+'" alt="Snap" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-top:8px;filter:'+filterCss(snapFilter)+'">':'')+
    (m.content?'<div style="margin-top:6px">'+esc(m.content)+'</div>':'')+
    '<div class="actions" style="margin-top:8px">'+
     '<button type="button" class="btn sm" data-save-msg="'+esc(m.id)+'" data-saved="'+(m.is_saved?'1':'0')+'">'+(m.is_saved?'Unsave':'💾 Speichern')+'</button>'+
     (isMine?'<button type="button" class="btn sm danger" data-del-msg="'+esc(m.id)+'">Löschen</button>':'')+
    '</div></div>';
+ }).join('') || '<div class="sub">Noch keine Nachrichten oder Snaps.</div>';
+}
+
+function render(){
+ var c = document.getElementById('content');
+ var convOpts = conversations.map(function(cv){
+  return '<option value="'+esc(cv.id)+'" '+(cv.id===activeConvId?'selected':'')+'>'+esc(cv.name || 'Direktchat')+'</option>';
  }).join('');
 
+ if(activeTab === 'leitstelle'){
+  document.getElementById('crumb').textContent='NORTHSTAR / LEITSTELLE';
+  var openTasks = localState.tasks.filter(function(t){return !t.done;}).length;
+  var tasksHtml = localState.tasks.map(function(t){
+   return '<div class="rowitem"><div><input type="checkbox" data-task-toggle="'+esc(t.id)+'" '+(t.done?'checked':'')+' style="width:auto;min-height:auto;margin-right:8px"><span style="'+(t.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(t.text)+'</span></div><button type="button" class="btn sm danger" data-task-del="'+esc(t.id)+'">×</button></div>';
+  }).join('') || '<div class="sub">Keine Aufgaben.</div>';
+
+  c.innerHTML =
+   '<div class="pagehead"><div><h1>Leitstelle · 5 WFOSWI 11.1</h1><div class="sub">Zentrale Übersicht, Stundenplan, Aufgaben & direkter Snap-Zugriff.</div></div>'+
+   '<div class="actions"><button type="button" class="btn primary" data-jump="phone">📱 Handy-Modus öffnen</button><button type="button" class="btn" data-jump="chat">💬 Snap-Chat</button></div></div>'+
+   '<div class="grid three" style="margin-bottom:14px">'+
+    '<div class="kpi"><span class="sub">Aktive Chats</span><strong>'+conversations.length+'</strong></div>'+
+    '<div class="kpi"><span class="sub">Offene Aufgaben</span><strong>'+openTasks+'</strong></div>'+
+    '<div class="kpi"><span class="sub">Status</span><strong>'+(isAdmin()?'ADMIN':'USER')+'</strong></div>'+
+   '</div>'+
+   '<div class="grid two">'+
+    '<div class="card section"><h2>Aufgaben & Fokus</h2>'+
+     '<div style="display:flex;gap:8px;margin-bottom:10px"><input id="newTaskInput" placeholder="Neue Aufgabe…"><button type="button" class="btn primary sm" id="addTaskBtn">+</button></div>'+
+     tasksHtml+
+    '</div>'+
+    '<div class="card section"><h2>Wochenplan (Auszug)</h2>'+
+     '<table class="timetable"><tr><th>Zeit</th><th>Mo</th><th>Di</th><th>Mi</th></tr>'+
+     '<tr><td>07:45</td><td>BWL</td><td>MAT</td><td>INF</td></tr>'+
+     '<tr><td>09:30</td><td>REWE</td><td>DEU</td><td>SOA</td></tr>'+
+     '<tr><td>11:15</td><td>FSP_ENG</td><td>REL</td><td>LIF</td></tr></table>'+
+    '</div>'+
+   '</div>';
+  return;
+ }
+
+ if(activeTab === 'phone'){
+  document.getElementById('crumb').textContent='NORTHSTAR / HANDY-MODUS';
+  var phoneInner = '';
+  if(phoneSubTab === 'snap'){
+   phoneInner = '<div class="field"><label>Gruppe / Chat</label><select id="convSelect">'+convOpts+'</select></div>'+
+    '<div class="card section" style="margin-bottom:10px">'+renderSnapComposerHtml()+'</div>'+
+    '<div class="card section"><h2>Verlauf</h2>'+renderMessagesHtml()+'</div>';
+  } else if(phoneSubTab === 'leitstelle'){
+   phoneInner = '<div class="card section"><h2>Leitstelle</h2><div class="sub">Klasse 5 WFOSWI 11.1 · '+messages.length+' sichtbare Einträge</div><div class="actions" style="margin-top:10px"><button type="button" class="btn sm primary" data-jump="subjects">Akten öffnen</button></div></div>';
+  } else if(phoneSubTab === 'akten'){
+   var subj = localState.activeSubject || 'INF';
+   phoneInner = '<div class="card section"><h2>Akte: '+esc(subj)+'</h2><textarea id="phoneNoteArea" placeholder="Notizen zu '+esc(subj)+'…">'+esc(localState.notes[subj]||'')+'</textarea><button type="button" class="btn sm primary" style="margin-top:8px" id="saveNoteBtn">Speichern</button></div>';
+  } else {
+   phoneInner = isAdmin()
+    ? '<div class="card section"><h2>Admin im Handy</h2>'+renderAdminListHtml(true)+'</div>'
+    : '<div class="card section"><div class="sub">Nur für Admins freigeschaltet.</div></div>';
+  }
+
+  c.innerHTML =
+   '<div class="pagehead"><div><h1>Eingebautes Handy</h1><div class="sub">iOS-Ansicht direkt in Northstar – inklusive Snap & Admin-Steuerung.</div></div>'+
+   '<div class="actions"><button type="button" class="btn" data-jump="leitstelle">← Zurück zur Leitstelle</button></div></div>'+
+   '<div class="phone-stage"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen">'+
+    '<div class="phone-top"><span>NORTHSTAR</span><span>'+(isAdmin()?'🛡 ADMIN':'USER')+'</span></div>'+
+    '<div class="phone-body">'+phoneInner+'</div>'+
+    '<div class="phone-tabs">'+
+     '<button type="button" class="'+(phoneSubTab==='snap'?'active':'')+'" data-ptab="snap">👻<span>Snap</span></button>'+
+     '<button type="button" class="'+(phoneSubTab==='leitstelle'?'active':'')+'" data-ptab="leitstelle">🧭<span>Leit</span></button>'+
+     '<button type="button" class="'+(phoneSubTab==='akten'?'active':'')+'" data-ptab="akten">▤<span>Akten</span></button>'+
+     '<button type="button" class="'+(phoneSubTab==='admin'?'active':'')+'" data-ptab="admin">🛡<span>Admin</span></button>'+
+    '</div>'+
+   '</div></div></div>';
+  return;
+ }
+
+ if(activeTab === 'admin'){
+  document.getElementById('crumb').textContent='NORTHSTAR / ADMIN-FREIGABE';
+  c.innerHTML =
+   '<div class="pagehead"><div><h1>Admin-Freigabe</h1><div class="sub">Neue Accounts akzeptieren (werden automatisch in 5 WFOSWI 11.1 eingetragen) oder sperren.</div></div></div>'+
+   '<div class="card section">'+renderAdminListHtml(false)+'</div>';
+  return;
+ }
+
+ if(activeTab === 'subjects'){
+  document.getElementById('crumb').textContent='NORTHSTAR / FACHAKTEN & PLAN';
+  var cur = localState.activeSubject || 'INF';
+  var chips = SUBJECTS.map(function(s){
+   return '<button type="button" class="snap-chip '+(cur===s?'active':'')+'" data-subj="'+s+'">'+s+'</button>';
+  }).join('');
+  c.innerHTML =
+   '<div class="pagehead"><div><h1>5 WFOSWI 11.1 · Fächer</h1><div class="sub">MAT, DEU, BWL, SOA, INF, FSP_ENG, REWE, REL, LIF, FSP_FRZ</div></div></div>'+
+   '<div class="card section">'+
+    '<div class="snap-filters">'+chips+'</div>'+
+    '<div class="field"><label>Akte für '+esc(cur)+'</label><textarea id="subjNoteArea" placeholder="Lernstoff, Klausuren, Links…">'+esc(localState.notes[cur]||'')+'</textarea></div>'+
+    '<button type="button" class="btn primary" id="saveNoteBtn">Akte speichern</button>'+
+   '</div>';
+  return;
+ }
+
+ document.getElementById('crumb').textContent='NORTHSTAR / SNAP-CHAT';
  c.innerHTML =
   '<div class="pagehead"><div><h1>Snap-Chat & Gruppe</h1><div class="sub">Gemeinsamer Link für alle · Snaps mit Ablaufzeit & Speichern-Button.</div></div>'+
   '<div style="min-width:220px"><select id="convSelect">'+convOpts+'</select></div></div>'+
   '<div class="grid two">'+
-   '<div class="card section">'+
-    '<h2>Verlauf</h2>'+
-    (msgHtml || '<div class="sub">Noch keine Nachrichten oder Snaps.</div>')+
-   '</div>'+
-   '<div class="card section">'+
-    '<h2>Nachricht / Snap senden</h2>'+
-    '<div class="field"><label>Text</label><input id="msgText" placeholder="Nachricht oder Snap-Text…"></div>'+
-    '<div class="field"><label>Snap-Foto (optional)</label><input type="file" id="snapInput" accept="image/*"></div>'+
-    '<div class="snap-filters">'+fxHtml+'</div>'+
-    (snapFileData?'<img src="'+snapFileData+'" alt="Vorschau" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:8px;filter:'+filterCss(snapFilter)+'">':'')+
-    '<div class="field"><label>Ablaufzeit (wenn nicht gespeichert)</label><select id="ttlSel"><option value="1">1 Stunde</option><option value="24" selected>24 Stunden</option><option value="168">7 Tage</option></select></div>'+
-    '<div class="actions"><button type="button" class="btn primary" id="sendMsgBtn">➤ Senden</button>'+(snapFileData?'<button type="button" class="btn sm danger" id="clearSnapBtn">Foto entfernen</button>':'')+'</div>'+
-   '</div>'+
+   '<div class="card section"><h2>Verlauf</h2>'+renderMessagesHtml()+'</div>'+
+   '<div class="card section">'+renderSnapComposerHtml()+'</div>'+
   '</div>';
 }
 
@@ -305,10 +439,73 @@ document.addEventListener('click', async function(e){
  if(el.closest('#logoutBtn1')||el.closest('#logoutBtn2')){await sb.auth.signOut();location.reload();}
  if(el.closest('#menuBtn')){document.getElementById('sidebar').classList.toggle('open');}
 
+ if(el.closest('#togglePhoneBtn')){
+  activeTab = activeTab === 'phone' ? 'leitstelle' : 'phone';
+  syncNavActive();
+  render();
+ }
+
+ var jump = el.closest('[data-jump]');
+ if(jump){
+  activeTab = jump.dataset.jump;
+  if(activeTab === 'admin') await loadPendingProfiles();
+  syncNavActive();
+  render();
+ }
+
+ var ptab = el.closest('[data-ptab]');
+ if(ptab){
+  phoneSubTab = ptab.dataset.ptab;
+  if(phoneSubTab === 'admin') await loadPendingProfiles();
+  render();
+ }
+
+ var subjBtn = el.closest('[data-subj]');
+ if(subjBtn){
+  localState.activeSubject = subjBtn.dataset.subj;
+  saveLocalState();
+  render();
+ }
+
+ if(el.closest('#saveNoteBtn')){
+  var area = document.getElementById('subjNoteArea') || document.getElementById('phoneNoteArea');
+  if(area){
+   var key = localState.activeSubject || 'INF';
+   localState.notes[key] = area.value;
+   saveLocalState();
+  }
+ }
+
+ if(el.closest('#addTaskBtn')){
+  var inp = document.getElementById('newTaskInput');
+  var val = inp && inp.value.trim();
+  if(val){
+   localState.tasks.unshift({id:'t_'+Date.now(),text:val,done:false});
+   saveLocalState();
+   render();
+  }
+ }
+
+ var tToggle = el.closest('[data-task-toggle]');
+ if(tToggle){
+  var tid = tToggle.dataset.taskToggle;
+  localState.tasks = localState.tasks.map(function(t){return t.id===tid?Object.assign({},t,{done:!t.done}):t;});
+  saveLocalState();
+  render();
+ }
+
+ var tDel = el.closest('[data-task-del]');
+ if(tDel){
+  var did = tDel.dataset.taskDel;
+  localState.tasks = localState.tasks.filter(function(t){return t.id!==did;});
+  saveLocalState();
+  render();
+ }
+
  var navBtn = el.closest('#mainNav button[data-tab]');
  if(navBtn){
   activeTab = navBtn.dataset.tab;
-  document.querySelectorAll('#mainNav button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===activeTab);});
+  syncNavActive();
   if(activeTab==='admin')await loadPendingProfiles();
   render();
  }
