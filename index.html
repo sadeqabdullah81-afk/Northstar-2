@@ -202,9 +202,16 @@ async function bootAuth(){
  me = sessRes.data && sessRes.data.session ? sessRes.data.session.user : null;
  if(!me){showAuth('Bitte einloggen oder registrieren.', false);return;}
 
- var pRes = await sb.from('profiles').select('*').eq('id', me.id).single();
+ var pRes = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle();
+ if(pRes.error){
+  showAuth('Profil-Ladefehler: ' + pRes.error.message + ' (' + (pRes.error.code || '') + ')', false);
+  return;
+ }
  profile = pRes.data;
- if(!profile){showAuth('Profil wird geladen – bitte kurz warten.', true);return;}
+ if(!profile){
+  showAuth('Kein Profil für deine ID (' + me.id + ') gefunden.', false);
+  return;
+ }
  if(profile.status !== 'approved'){
   showAuth('Dein Account ist aktuell "' + profile.status + '".', true);
   return;
@@ -467,12 +474,16 @@ document.addEventListener('click', async function(e){
   render();
  }
 
- if(el.closest('#saveNoteBtn')){
+ var saveNoteBtn = el.closest('#saveNoteBtn');
+ if(saveNoteBtn){
   var area = document.getElementById('subjNoteArea') || document.getElementById('phoneNoteArea');
   if(area){
    var key = localState.activeSubject || 'INF';
    localState.notes[key] = area.value;
    saveLocalState();
+   var prevText = saveNoteBtn.textContent;
+   saveNoteBtn.textContent = 'Gespeichert ✓';
+   setTimeout(function(){if(saveNoteBtn.isConnected)saveNoteBtn.textContent = prevText;}, 1400);
   }
  }
 
