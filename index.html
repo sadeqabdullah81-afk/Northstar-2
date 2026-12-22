@@ -58,8 +58,6 @@ input,select,textarea{background:var(--input);color:var(--text);border:1px solid
 textarea{min-height:92px;resize:vertical}
 .field{display:grid;gap:4px;margin-bottom:10px}
 .field label{font-size:.72em;color:var(--muted);text-transform:uppercase;font-weight:700}
-.auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:18px}
-.auth-card{width:min(430px,100%);padding:22px}
 .msg-bubble{border:1px solid var(--line);background:var(--input);border-radius:10px;padding:10px;margin-bottom:8px}
 .msg-bubble.saved{border-color:var(--green)}
 .snap-filters{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
@@ -86,51 +84,29 @@ textarea{min-height:92px;resize:vertical}
 </head>
 <body>
 
-<div class="auth-wrap" id="authScreen">
- <div class="card auth-card">
-  <div style="font-size:12px;color:var(--accent);font-weight:800">NORTHSTAR · 5 WFOSWI 11.1</div>
-  <h1 style="margin:4px 0 6px">Konto & Snap-Chat</h1>
-  <div class="sub" id="authStatus">Melde dich an oder erstelle einen Account.</div>
-  <div id="authForms" style="margin-top:14px">
-   <div class="field"><label>Username (bei Registrierung)</label><input id="authUser" placeholder="z. B. abdullah"></div>
-   <div class="field"><label>E-Mail</label><input id="authEmail" type="email" placeholder="name@schule.de"></div>
-   <div class="field"><label>Passwort</label><input id="authPass" type="password" placeholder="Mind. 6 Zeichen"></div>
-   <div class="actions" style="margin-top:10px">
-    <button type="button" class="btn primary" id="loginBtn">Einloggen</button>
-    <button type="button" class="btn" id="signupBtn">Registrieren</button>
-   </div>
-  </div>
-  <div id="pendingBox" style="display:none;margin-top:14px">
-   <div class="rowitem"><div><strong>Warte auf Admin-Freigabe</strong><div class="sub">Dein Account hat den Status <code>pending</code>. Sobald der Admin dich akzeptiert, wirst du freigeschaltet.</div></div></div>
-   <div class="actions"><button type="button" class="btn" id="refreshProfileBtn">Status prüfen</button><button type="button" class="btn danger" id="logoutBtn1">Logout</button></div>
-  </div>
- </div>
-</div>
-
-<div class="app" id="appRoot" style="display:none">
+<div class="app" id="appRoot">
  <aside class="sidebar" id="sidebar">
   <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small>5 WFOSWI 11.1</small></div></div>
   <nav class="nav" id="mainNav">
-   <button type="button" data-tab="leitstelle">🧭 Leitstelle</button>
-   <button type="button" class="active" data-tab="chat">💬 Snap-Chat & Gruppe</button>
+   <button type="button" class="active" data-tab="leitstelle">🧭 Leitstelle</button>
+   <button type="button" data-tab="chat">💬 Snap-Chat & Gruppe</button>
    <button type="button" data-tab="subjects">▤ Fachakten & Plan</button>
    <button type="button" data-tab="phone">📱 Handy-Modus</button>
-   <button type="button" data-tab="admin" id="adminNavBtn" style="display:none">🛡 Admin-Freigabe</button>
+   <button type="button" data-tab="admin" id="adminNavBtn">🛡 Admin-Freigabe</button>
   </nav>
   <div class="sidefoot">
-   <div id="meLabel">—</div>
-   <button type="button" class="btn sm danger" style="margin-top:8px" id="logoutBtn2">Logout</button>
+   <div id="meLabel">Abdullah (admin)</div>
   </div>
  </aside>
  <main class="main">
   <header class="topbar">
    <div style="display:flex;align-items:center;gap:8px">
     <button type="button" class="btn ghost mobilemenu" id="menuBtn">☰</button>
-    <div class="crumb" id="crumb">NORTHSTAR / SNAP-CHAT</div>
+    <div class="crumb" id="crumb">NORTHSTAR / LEITSTELLE</div>
    </div>
    <div class="topright">
     <button type="button" class="btn sm" id="togglePhoneBtn">📱 Handy-Ansicht</button>
-    <span class="badge" id="roleBadge">USER</span>
+    <span class="badge" id="roleBadge">ADMIN</span>
    </div>
   </header>
   <div class="content" id="content"></div>
@@ -157,12 +133,15 @@ var SNAP_FILTERS = [
 var SUBJECTS = ['MAT','DEU','BWL','SOA','INF','FSP_ENG','REWE','REL','LIF','FSP_FRZ'];
 var STORAGE_KEY = 'northstar_leitstelle_v1';
 
-var me = null, profile = null, activeTab = 'leitstelle', phoneSubTab = 'snap';
-var conversations = [], activeConvId = null, messages = [], pendingProfiles = [];
+var me = {id:'local-admin'};
+var profile = {id:'local-admin', username:'Abdullah', role:'admin', status:'approved'};
+var activeTab = 'leitstelle', phoneSubTab = 'snap';
+var conversations = [{id:'local-5wfoswi', name:'5 WFOSWI 11.1', is_group:true}];
+var activeConvId = 'local-5wfoswi', messages = [], pendingProfiles = [];
 var snapFilter = 'normal', snapFileData = null, snapFileBlob = null;
-var realtimeChannel = null;
 
 var localState = loadLocalState();
+messages = localState.messages || [];
 
 function loadLocalState(){
  try{
@@ -174,61 +153,23 @@ function loadLocalState(){
     {id:'t1',text:'BWL/REWE Lernzettel prüfen',done:false},
     {id:'t2',text:'Snap-Gruppe mit Mitschülern testen',done:true}
    ],
+   messages: Array.isArray(parsed.messages) ? parsed.messages : [],
    activeSubject: parsed.activeSubject || 'INF'
   };
  }catch(_){
-  return {notes:{},tasks:[],activeSubject:'INF'};
+  return {notes:{},tasks:[],messages:[],activeSubject:'INF'};
  }
 }
 function saveLocalState(){
- try{localStorage.setItem(STORAGE_KEY, JSON.stringify(localState));}catch(_){}
+ try{
+  localState.messages = messages;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(localState));
+ }catch(_){}
 }
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function filterCss(id){var f=SNAP_FILTERS.find(function(x){return x.id===id;});return f?f.css:'none';}
-function isAdmin(){return !!(profile && profile.role === 'admin' && profile.status === 'approved');}
-
-function showAuth(msg, isPending){
- document.getElementById('authScreen').style.display='grid';
- document.getElementById('appRoot').style.display='none';
- document.getElementById('authStatus').textContent=msg||'Melde dich an oder erstelle einen Account.';
- document.getElementById('authForms').style.display=isPending?'none':'block';
- document.getElementById('pendingBox').style.display=isPending?'block':'none';
-}
-
-async function bootAuth(){
- if(!sb){showAuth('Supabase konnte nicht initialisiert werden.', false);return;}
- var sessRes = await sb.auth.getSession();
- me = sessRes.data && sessRes.data.session ? sessRes.data.session.user : null;
- if(!me){showAuth('Bitte einloggen oder registrieren.', false);return;}
-
- var pRes = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle();
- if(pRes.error){
-  showAuth('Profil-Ladefehler: ' + pRes.error.message + ' (' + (pRes.error.code || '') + ')', false);
-  return;
- }
- profile = pRes.data;
- if(!profile){
-  showAuth('Kein Profil für deine ID (' + me.id + ') gefunden.', false);
-  return;
- }
- if(profile.status !== 'approved'){
-  showAuth('Dein Account ist aktuell "' + profile.status + '".', true);
-  return;
- }
- document.getElementById('authScreen').style.display='none';
- document.getElementById('appRoot').style.display='grid';
- document.getElementById('meLabel').textContent = profile.username + ' (' + profile.status + ')';
- document.getElementById('roleBadge').textContent = profile.role.toUpperCase();
- document.getElementById('adminNavBtn').style.display = isAdmin() ? 'flex' : 'none';
-
- await ensureClassMembership();
- await loadConversations();
- if(isAdmin()) await loadPendingProfiles();
- subscribeRealtime();
- syncNavActive();
- render();
-}
+function isAdmin(){return true;}
 
 function syncNavActive(){
  document.querySelectorAll('#mainNav button').forEach(function(b){
@@ -236,51 +177,12 @@ function syncNavActive(){
  });
 }
 
-async function ensureClassMembership(){
- var gRes = await sb.from('conversations').select('id').eq('name','5 WFOSWI 11.1').eq('is_group',true).maybeSingle();
- if(gRes.data && gRes.data.id){
-  await sb.from('conversation_members').upsert({conversation_id:gRes.data.id, user_id:me.id}, {onConflict:'conversation_id,user_id'});
- }
-}
-
-async function loadConversations(){
- var mRes = await sb.from('conversation_members').select('conversation_id').eq('user_id', me.id);
- var ids = (mRes.data||[]).map(function(x){return x.conversation_id;});
- if(!ids.length){conversations=[];return;}
- var cRes = await sb.from('conversations').select('*').in('id', ids).order('created_at',{ascending:true});
- conversations = cRes.data || [];
- if(!activeConvId && conversations.length) activeConvId = conversations[0].id;
- await loadMessages();
-}
-
-async function loadMessages(){
- if(!activeConvId){messages=[];return;}
- var nowIso = new Date().toISOString();
- var r = await sb.from('messages')
-  .select('*')
-  .eq('conversation_id', activeConvId)
-  .or('is_saved.eq.true,expires_at.gt.' + nowIso)
-  .order('created_at', {ascending:true});
- messages = r.data || [];
-}
-
-async function loadPendingProfiles(){
- if(!isAdmin())return;
- var r = await sb.from('profiles').select('*').order('created_at',{ascending:false});
- pendingProfiles = r.data || [];
-}
-
-function subscribeRealtime(){
- if(realtimeChannel){sb.removeChannel(realtimeChannel);}
- realtimeChannel = sb.channel('northstar-live')
-  .on('postgres_changes',{event:'*',schema:'public',table:'messages'},function(){loadMessages().then(render);})
-  .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){if(isAdmin())loadPendingProfiles().then(render);})
-  .subscribe();
-}
-
-function publicSnapUrl(path){
- if(!path)return '';
- return sb.storage.from('snaps').getPublicUrl(path).data.publicUrl;
+async function tryLoadPendingProfiles(){
+ if(!sb)return;
+ try{
+  var r = await sb.from('profiles').select('*').order('created_at',{ascending:false});
+  if(r.data) pendingProfiles = r.data;
+ }catch(_){}
 }
 
 function renderAdminListHtml(compact){
@@ -290,7 +192,7 @@ function renderAdminListHtml(compact){
     '<button type="button" class="btn sm ok" data-approve="'+esc(p.id)+'">OK</button>'+
     '<button type="button" class="btn sm danger" data-block="'+esc(p.id)+'">Sperren</button>'+
    '</div></div>';
- }).join('') || '<div class="sub">'+(compact?'Keine Einträge.':'Keine Profile gefunden.')+'</div>');
+ }).join('') || '<div class="sub">'+(compact?'Keine Einträge geladen.':'Keine offenen Profile in Supabase gefunden (Lokal-Modus aktiv).')+'</div>');
 }
 
 function renderSnapComposerHtml(){
@@ -308,15 +210,14 @@ function renderSnapComposerHtml(){
 
 function renderMessagesHtml(){
  return messages.map(function(m){
-  var isMine = m.sender_id === me.id;
-  var imgUrl = m.type === 'snap' && m.image_path ? publicSnapUrl(m.image_path) : '';
+  var imgUrl = m.image_data || '';
   return '<div class="msg-bubble '+(m.is_saved?'saved':'')+'">'+
    '<div style="display:flex;justify-content:space-between;gap:8px"><span class="badge">'+(m.type==='snap'?'SNAP':'CHAT')+'</span><span class="sub">'+(m.is_saved?'💾 Gespeichert':'Läuft ab')+'</span></div>'+
-   (imgUrl?'<img src="'+imgUrl+'" alt="Snap" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-top:8px;filter:'+filterCss(snapFilter)+'">':'')+
+   (imgUrl?'<img src="'+imgUrl+'" alt="Snap" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-top:8px;filter:'+filterCss(m.filter||'normal')+'">':'')+
    (m.content?'<div style="margin-top:6px">'+esc(m.content)+'</div>':'')+
    '<div class="actions" style="margin-top:8px">'+
     '<button type="button" class="btn sm" data-save-msg="'+esc(m.id)+'" data-saved="'+(m.is_saved?'1':'0')+'">'+(m.is_saved?'Unsave':'💾 Speichern')+'</button>'+
-    (isMine?'<button type="button" class="btn sm danger" data-del-msg="'+esc(m.id)+'">Löschen</button>':'')+
+    '<button type="button" class="btn sm danger" data-del-msg="'+esc(m.id)+'">Löschen</button>'+
    '</div></div>';
  }).join('') || '<div class="sub">Noch keine Nachrichten oder Snaps.</div>';
 }
@@ -335,12 +236,12 @@ function render(){
   }).join('') || '<div class="sub">Keine Aufgaben.</div>';
 
   c.innerHTML =
-   '<div class="pagehead"><div><h1>Leitstelle · 5 WFOSWI 11.1</h1><div class="sub">Zentrale Übersicht, Stundenplan, Aufgaben & direkter Snap-Zugriff.</div></div>'+
+   '<div class="pagehead"><div><h1>Leitstelle · 5 WFOSWI 11.1</h1><div class="sub">Direktzugang aktiv (ohne Anmeldung) · Übersicht, Aufgaben, Stundenplan & Snap.</div></div>'+
    '<div class="actions"><button type="button" class="btn primary" data-jump="phone">📱 Handy-Modus öffnen</button><button type="button" class="btn" data-jump="chat">💬 Snap-Chat</button></div></div>'+
    '<div class="grid three" style="margin-bottom:14px">'+
-    '<div class="kpi"><span class="sub">Aktive Chats</span><strong>'+conversations.length+'</strong></div>'+
+    '<div class="kpi"><span class="sub">Nachrichten</span><strong>'+messages.length+'</strong></div>'+
     '<div class="kpi"><span class="sub">Offene Aufgaben</span><strong>'+openTasks+'</strong></div>'+
-    '<div class="kpi"><span class="sub">Status</span><strong>'+(isAdmin()?'ADMIN':'USER')+'</strong></div>'+
+    '<div class="kpi"><span class="sub">Status</span><strong>ADMIN</strong></div>'+
    '</div>'+
    '<div class="grid two">'+
     '<div class="card section"><h2>Aufgaben & Fokus</h2>'+
@@ -365,21 +266,19 @@ function render(){
     '<div class="card section" style="margin-bottom:10px">'+renderSnapComposerHtml()+'</div>'+
     '<div class="card section"><h2>Verlauf</h2>'+renderMessagesHtml()+'</div>';
   } else if(phoneSubTab === 'leitstelle'){
-   phoneInner = '<div class="card section"><h2>Leitstelle</h2><div class="sub">Klasse 5 WFOSWI 11.1 · '+messages.length+' sichtbare Einträge</div><div class="actions" style="margin-top:10px"><button type="button" class="btn sm primary" data-jump="subjects">Akten öffnen</button></div></div>';
+   phoneInner = '<div class="card section"><h2>Leitstelle</h2><div class="sub">Klasse 5 WFOSWI 11.1 · '+messages.length+' Einträge</div><div class="actions" style="margin-top:10px"><button type="button" class="btn sm primary" data-jump="subjects">Akten öffnen</button></div></div>';
   } else if(phoneSubTab === 'akten'){
    var subj = localState.activeSubject || 'INF';
    phoneInner = '<div class="card section"><h2>Akte: '+esc(subj)+'</h2><textarea id="phoneNoteArea" placeholder="Notizen zu '+esc(subj)+'…">'+esc(localState.notes[subj]||'')+'</textarea><button type="button" class="btn sm primary" style="margin-top:8px" id="saveNoteBtn">Speichern</button></div>';
   } else {
-   phoneInner = isAdmin()
-    ? '<div class="card section"><h2>Admin im Handy</h2>'+renderAdminListHtml(true)+'</div>'
-    : '<div class="card section"><div class="sub">Nur für Admins freigeschaltet.</div></div>';
+   phoneInner = '<div class="card section"><h2>Admin im Handy</h2>'+renderAdminListHtml(true)+'</div>';
   }
 
   c.innerHTML =
-   '<div class="pagehead"><div><h1>Eingebautes Handy</h1><div class="sub">iOS-Ansicht direkt in Northstar – inklusive Snap & Admin-Steuerung.</div></div>'+
+   '<div class="pagehead"><div><h1>Eingebautes Handy</h1><div class="sub">iOS-Ansicht direkt in Northstar – ohne Anmeldung sofort nutzbar.</div></div>'+
    '<div class="actions"><button type="button" class="btn" data-jump="leitstelle">← Zurück zur Leitstelle</button></div></div>'+
    '<div class="phone-stage"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen">'+
-    '<div class="phone-top"><span>NORTHSTAR</span><span>'+(isAdmin()?'🛡 ADMIN':'USER')+'</span></div>'+
+    '<div class="phone-top"><span>NORTHSTAR</span><span>🛡 ADMIN</span></div>'+
     '<div class="phone-body">'+phoneInner+'</div>'+
     '<div class="phone-tabs">'+
      '<button type="button" class="'+(phoneSubTab==='snap'?'active':'')+'" data-ptab="snap">👻<span>Snap</span></button>'+
@@ -394,7 +293,7 @@ function render(){
  if(activeTab === 'admin'){
   document.getElementById('crumb').textContent='NORTHSTAR / ADMIN-FREIGABE';
   c.innerHTML =
-   '<div class="pagehead"><div><h1>Admin-Freigabe</h1><div class="sub">Neue Accounts akzeptieren (werden automatisch in 5 WFOSWI 11.1 eingetragen) oder sperren.</div></div></div>'+
+   '<div class="pagehead"><div><h1>Admin-Freigabe</h1><div class="sub">Du bist lokal direkt als Admin aktiv.</div></div><button type="button" class="btn sm" id="reloadProfilesBtn">Supabase aktualisieren</button></div>'+
    '<div class="card section">'+renderAdminListHtml(false)+'</div>';
   return;
  }
@@ -417,7 +316,7 @@ function render(){
 
  document.getElementById('crumb').textContent='NORTHSTAR / SNAP-CHAT';
  c.innerHTML =
-  '<div class="pagehead"><div><h1>Snap-Chat & Gruppe</h1><div class="sub">Gemeinsamer Link für alle · Snaps mit Ablaufzeit & Speichern-Button.</div></div>'+
+  '<div class="pagehead"><div><h1>Snap-Chat & Gruppe</h1><div class="sub">Snaps mit Filter, Ablaufzeit & Speichern-Button (lokal gespeichert).</div></div>'+
   '<div style="min-width:220px"><select id="convSelect">'+convOpts+'</select></div></div>'+
   '<div class="grid two">'+
    '<div class="card section"><h2>Verlauf</h2>'+renderMessagesHtml()+'</div>'+
@@ -427,23 +326,6 @@ function render(){
 
 document.addEventListener('click', async function(e){
  var el = e.target;
- if(el.closest('#loginBtn')){
-  var em = document.getElementById('authEmail').value.trim();
-  var pw = document.getElementById('authPass').value;
-  var r = await sb.auth.signInWithPassword({email:em,password:pw});
-  if(r.error){showAuth(r.error.message,false);return;}
-  bootAuth();
- }
- if(el.closest('#signupBtn')){
-  var us = document.getElementById('authUser').value.trim() || 'schueler';
-  var em = document.getElementById('authEmail').value.trim();
-  var pw = document.getElementById('authPass').value;
-  var r = await sb.auth.signUp({email:em,password:pw,options:{data:{username:us}}});
-  if(r.error){showAuth(r.error.message,false);return;}
-  showAuth('Account erstellt! Warte auf Freigabe durch den Admin.', true);
- }
- if(el.closest('#refreshProfileBtn')){bootAuth();}
- if(el.closest('#logoutBtn1')||el.closest('#logoutBtn2')){await sb.auth.signOut();location.reload();}
  if(el.closest('#menuBtn')){document.getElementById('sidebar').classList.toggle('open');}
 
  if(el.closest('#togglePhoneBtn')){
@@ -455,7 +337,7 @@ document.addEventListener('click', async function(e){
  var jump = el.closest('[data-jump]');
  if(jump){
   activeTab = jump.dataset.jump;
-  if(activeTab === 'admin') await loadPendingProfiles();
+  if(activeTab === 'admin') await tryLoadPendingProfiles();
   syncNavActive();
   render();
  }
@@ -463,7 +345,12 @@ document.addEventListener('click', async function(e){
  var ptab = el.closest('[data-ptab]');
  if(ptab){
   phoneSubTab = ptab.dataset.ptab;
-  if(phoneSubTab === 'admin') await loadPendingProfiles();
+  if(phoneSubTab === 'admin') await tryLoadPendingProfiles();
+  render();
+ }
+
+ if(el.closest('#reloadProfilesBtn')){
+  await tryLoadPendingProfiles();
   render();
  }
 
@@ -517,7 +404,7 @@ document.addEventListener('click', async function(e){
  if(navBtn){
   activeTab = navBtn.dataset.tab;
   syncNavActive();
-  if(activeTab==='admin')await loadPendingProfiles();
+  if(activeTab==='admin') await tryLoadPendingProfiles();
   render();
  }
 
@@ -527,65 +414,58 @@ document.addEventListener('click', async function(e){
  if(el.closest('#clearSnapBtn')){snapFileData=null;snapFileBlob=null;render();}
 
  if(el.closest('#sendMsgBtn')){
-  if(!activeConvId)return;
   var txt = (document.getElementById('msgText').value || '').trim();
   var hours = parseInt(document.getElementById('ttlSel').value,10) || 24;
-  var expiresAt = new Date(Date.now() + hours*3600*1000).toISOString();
-  var imagePath = null;
-  if(snapFileBlob){
-   var ext = (snapFileBlob.type||'image/jpeg').split('/')[1] || 'jpg';
-   imagePath = me.id + '/' + Date.now() + '.' + ext;
-   var up = await sb.storage.from('snaps').upload(imagePath, snapFileBlob, {upsert:false});
-   if(up.error){alert('Upload-Fehler: '+up.error.message);return;}
-  }
-  var ins = await sb.from('messages').insert({
+  var newMsg = {
+   id: 'm_' + Date.now(),
    conversation_id: activeConvId,
    sender_id: me.id,
-   type: imagePath ? 'snap' : 'text',
-   content: txt || (imagePath ? '📷 Snap' : ''),
-   image_path: imagePath,
+   type: snapFileData ? 'snap' : 'text',
+   content: txt || (snapFileData ? '📷 Snap' : ''),
+   image_data: snapFileData || null,
+   filter: snapFilter,
    is_saved: false,
-   expires_at: expiresAt
-  });
-  if(ins.error){alert(ins.error.message);return;}
+   expires_at: new Date(Date.now() + hours*3600*1000).toISOString()
+  };
+  if(!newMsg.content && !newMsg.image_data) return;
+  messages.push(newMsg);
   snapFileData=null;snapFileBlob=null;
-  await loadMessages();render();
+  saveLocalState();
+  render();
  }
 
  var saveBtn = el.closest('[data-save-msg]');
  if(saveBtn){
   var id = saveBtn.dataset.saveMsg;
   var nextSaved = saveBtn.dataset.saved !== '1';
-  await sb.from('messages').update({is_saved:nextSaved}).eq('id',id);
-  await loadMessages();render();
+  messages = messages.map(function(m){return m.id===id?Object.assign({},m,{is_saved:nextSaved}):m;});
+  saveLocalState();
+  render();
  }
 
  var delBtn = el.closest('[data-del-msg]');
  if(delBtn){
-  await sb.from('messages').delete().eq('id',delBtn.dataset.delMsg);
-  await loadMessages();render();
+  var delId = delBtn.dataset.delMsg;
+  messages = messages.filter(function(m){return m.id!==delId;});
+  saveLocalState();
+  render();
  }
 
  var appBtn = el.closest('[data-approve]');
- if(appBtn){
-  var uid = appBtn.dataset.approve;
-  await sb.from('profiles').update({status:'approved'}).eq('id',uid);
-  var gRes = await sb.from('conversations').select('id').eq('name','5 WFOSWI 11.1').eq('is_group',true).maybeSingle();
-  if(gRes.data&&gRes.data.id){
-   await sb.from('conversation_members').upsert({conversation_id:gRes.data.id,user_id:uid},{onConflict:'conversation_id,user_id'});
-  }
-  await loadPendingProfiles();render();
+ if(appBtn && sb){
+  await sb.from('profiles').update({status:'approved'}).eq('id',appBtn.dataset.approve);
+  await tryLoadPendingProfiles();render();
  }
 
  var blkBtn = el.closest('[data-block]');
- if(blkBtn){
+ if(blkBtn && sb){
   await sb.from('profiles').update({status:'blocked'}).eq('id',blkBtn.dataset.block);
-  await loadPendingProfiles();render();
+  await tryLoadPendingProfiles();render();
  }
 });
 
-document.addEventListener('change', async function(e){
- if(e.target.id === 'convSelect'){activeConvId = e.target.value;await loadMessages();render();}
+document.addEventListener('change', function(e){
+ if(e.target.id === 'convSelect'){activeConvId = e.target.value;render();}
  if(e.target.id === 'snapInput'){
   var f = e.target.files && e.target.files[0];
   if(!f)return;
@@ -596,7 +476,7 @@ document.addEventListener('change', async function(e){
  }
 });
 
-bootAuth();
+render();
 })();
 </script>
 </body>
